@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore.Infrastructure;
+using CsvHelper;
 using Microsoft.OpenApi;
 
 namespace Api.Database;
@@ -156,33 +156,59 @@ public static class ApiSeeder {
         ctx.Database.EnsureCreated();
         Municipality? anyMunicipality = ctx.Municipalities.FirstOrDefault();
 
-        // TODO: bulk form CSV
-        // TODO: FE filter out those without POI + future work POI ~600
         if (anyMunicipality == null) {
-
-          // 16,01,051,3,Agurain/Salvatierra,"42,85162","-2,39123",Cfb,"winter, spring, summer, fall",ES
-          Municipality agurain = new() {
-            CodeState = EnumDictionary.stateES[StateES.Euskadi].Code,
-            CodeCounty = "01", // admin 1
-            CodeMunicipality = "051", // admin 2
-            CodeControl = "3",
-            Name = "Agurain/Salvatierra",
-            Lat = "42,85162",
-            Lon = "-2,39123",
-            Clima = Clima.Cfb.GetDisplayName(),
-            Seasons = [
-              EnumDictionary.seasonEN[Season.Winter],
-              EnumDictionary.seasonEN[Season.Spring],
-              EnumDictionary.seasonEN[Season.Summer],
-              EnumDictionary.seasonEN[Season.Fall]
-            ],
-            Country = Country.ES.GetDisplayName(),
-            //
-            Id = Guid.CreateVersion7(),
-            Created = DateTimeOffset.UtcNow
+          var csvReadOptions = new CsvReaderOptions {
+            SkipLines = 0, // skip header row
+            Separator = ',',
+            Quote = '"',
+            TrimWhitespace = true,
+            SkipEmptyLines = false,
+            AllowLineBreaksInQuotes = false,
+            MalformedData = CsvMalformedDataHandling.Throw,
+            FieldCountMismatch = CsvFieldCountHandling.Throw,
+            MissingField = CsvMissingFieldHandling.Throw,
+            // hook on bad quoting or field count mismatch
+            OnMalformedRecord = error => Console.WriteLine(
+              $"Record {error.RecordNumber}: {error.Reason} at byte {error.ByteOffset}, skipped: {error.Skipped}: {error.RawRecord}"
+            ),
+            // hook on types unable to map, such as a field that does not parse
+            OnRecordError = error => {
+              Console.WriteLine($"ERROR: CSV Parse on Row '{error.RowNumber}', Byte '{error.ByteOffset}'");
+              return false; // 'false' -> throw exception
+            },
           };
+          using var reader = CsvReader.FromFile("Database/Municipalities_ES.csv", csvReadOptions);
+          List<Municipality> municipalities = [];
 
-          ctx.Municipalities.AddRange(agurain);
+          // 1. CSV read + Model
+          try {
+            foreach (CsvMunicipality csv in reader.GetRecords<CsvMunicipality>()) {
+              Municipality municipality = new() {
+                CodeState = csv.CodeState,
+                CodeCounty = csv.CodeCounty, // admin 1
+                CodeMunicipality = csv.CodeMunicipality, // admin 2
+                CodeControl = csv.CodeControl,
+                Name = csv.Name,
+                Lat = csv.Lat,
+                Lon = csv.Lon,
+                Clima = csv.Clima,
+                Seasons = [.. csv.Seasons.Split(',').Select(s => s.Trim())],
+                Country = csv.Country,
+                //
+                Id = Guid.CreateVersion7(),
+                Created = DateTimeOffset.UtcNow
+              };
+
+              municipalities.Add(municipality);
+            }
+
+          }
+          catch (CsvFormatException e) {
+            Console.WriteLine($"{e.Message} (record {e.RecordNumber}, byte {e.ByteOffset})");
+          }
+
+          // 2. Model save to DB
+          ctx.Municipalities.AddRange(municipalities);
           ctx.SaveChanges();
         }
       }

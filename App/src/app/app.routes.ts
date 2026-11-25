@@ -72,6 +72,8 @@ const routes: AppRotes = [
     loadComponent: () => import('@agenda/agenda-list/agenda-list').then((m) => m.AgendaList), // lazy
     canActivate: [authenticated, authUser],
   },
+  // TODO: AGENDA NEW SELECT CITY + CDK optimized + filter out those without POI + future work POI ~600
+  // TODO: Dont' use alert. Use Snakcbar service!
   {
     title: `${title} | Agenda de Usuario`,
     path: 'agendas/:id',

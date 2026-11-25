@@ -1,5 +1,6 @@
 
 using System.ComponentModel.DataAnnotations.Schema;
+using CsvHelper;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Models;
@@ -24,3 +25,27 @@ public class Municipality : Audit {
 }
 
 // NOTE: "EF Core" uses class props syntax (no fields)
+
+[CsvRecord]
+public partial class CsvMunicipality {
+  [CsvColumn(Index = 0)]
+  public string CodeState { get; set; } = "";
+  [CsvColumn(Index = 1)]
+  public string CodeCounty { get; set; } = "";
+  [CsvColumn(Index = 2)]
+  public string CodeMunicipality { get; set; } = "";
+  [CsvColumn(Index = 3)]
+  public string CodeControl { get; set; } = "";
+  [CsvColumn(Index = 4)]
+  public string Name { get; set; } = "";
+  [CsvColumn(Index = 5)]
+  public string Lon { get; set; } = "";
+  [CsvColumn(Index = 6)]
+  public string Lat { get; set; } = "";
+  [CsvColumn(Index = 7)]
+  public string Clima { get; set; } = "";
+  [CsvColumn(Index = 8)]
+  public string Seasons { get; set; } = "";
+  [CsvColumn(Index = 9)]
+  public string Country { get; set; } = "";
+}
