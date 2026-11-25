@@ -1,0 +1,10 @@
+### <- HTTPS only
+@Api = https://api.open-meteo.com/v1
+
+@POI_Esparreguera = latitude=41.5381&longitude=1.8702
+
+### GET "/forecast"
+################
+
+GET {{Api}}/forecast?{{POI_Esparreguera}}&daily=et0_fao_evapotranspiration,precipitation_sum&timezone=Europe%2FBerlin
+Content-Type: application/json

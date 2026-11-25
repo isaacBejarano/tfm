@@ -7,4 +7,4 @@ public enum Season {
   Fall,
 }
 
-// Usa tablas en FE para traducirlas a ES, CAT, etc.
+// TODO: use Map() in FE to translate to ES

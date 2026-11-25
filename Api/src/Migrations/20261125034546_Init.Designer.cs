@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Api.Migrations
 {
     [DbContext(typeof(SessionContext))]
-    [Migration("20261102212557_Init")]
+    [Migration("20261125034546_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -24,6 +24,65 @@ namespace Api.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("Api.Models.Municipality", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("Archived")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Clima")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodeControl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodeCounty")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodeMunicipality")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodeState")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Lat")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Lon")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.PrimitiveCollection<string[]>("Seasons")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.Property<DateTimeOffset?>("Updated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tfm_municipalities");
+                });
 
             modelBuilder.Entity("Api.Models.User", b =>
                 {

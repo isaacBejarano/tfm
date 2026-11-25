@@ -11,7 +11,7 @@ public class User : Audit {
   public required Guid Id { get; set; } // Guid.CreateVersion7()
   public required string Email { get; set; }
   public required string Password { get; set; }
-  public required string[] Roles { get; set; } = [];
+  public required string[] Roles { get; set; } = []; // Roles
   public string? Name { get; set; } = "Anónimo";
 }
 

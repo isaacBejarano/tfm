@@ -10,4 +10,5 @@ public class SessionContext(IConfiguration config) : DbContext {
 
   // DB ENTITIES
   public DbSet<User> Users { get; set; }
+  public DbSet<Municipality> Municipalities { get; set; }
 }

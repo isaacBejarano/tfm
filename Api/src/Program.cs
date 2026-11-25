@@ -1,4 +1,5 @@
 global using Api.Database;
+global using Api.Dictionaries;
 global using Api.Dto;
 global using Api.Enums;
 global using Api.Interfaces;
@@ -187,6 +188,9 @@ if (api.Environment.IsDevelopment()) {
 api.MapControllers();
 
 
-// 6. API SEEDING & RUN
-api.UserSeed(); // ad-hoc custom static method to avoid sensitive data tracked in migration snapshots
+// 6. API SEEDING (order matters)
+api.SeedUser();
+api.SeedMunicipality();
+
+// 7. RUN
 api.Run();
