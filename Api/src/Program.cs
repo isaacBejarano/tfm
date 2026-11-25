@@ -28,6 +28,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services
   .AddDbContext<SessionContext>()
   .AddScoped<IUserRepositoryService, UserRepositoryService>() // IoC/DI container
+  .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>() // IoC/DI container
+  .AddMemoryCache(options => options.SizeLimit = 1000) // Logic Limit (100%) -> Inject 'IMemoryCache'
   .AddOpenApi() // https://aka.ms/aspnet/openapi
   .AddCors(opts => // policy headers
     opts.AddPolicy("CorsAllowedOrigins", policy => {

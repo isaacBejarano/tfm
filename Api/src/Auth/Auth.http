@@ -1,4 +1,3 @@
-### <- HTTPS only
 @Api = https://localhost:7247/api/v1
 
 

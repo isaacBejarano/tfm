@@ -1,0 +1,44 @@
+@Api = https://localhost:7247/api/v1
+
+
+
+### POST "/auth" - Login (SEED ADMIN 11; Role 'Admin')
+POST {{Api}}/auth
+Content-Type: application/json
+
+{
+  "email":"{{$dotenv USER_11_EMAIL}}",
+  "password":"{{$dotenv USER_11_PASS}}"
+}
+
+
+
+### POST "/auth" - Login (SEED USER 1; Role 'User')
+POST {{Api}}/auth
+Content-Type: application/json
+
+{
+  "email":"{{$dotenv USER_1_EMAIL}}",
+  "password":"{{$dotenv USER_1_PASS}}"
+}
+
+
+
+### GET "/municipalities"
+#########################
+
+
+
+### GET "/municipalities" - Role 'Admin' -> Forbidden 403
+@TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIxMGQwLTNkZmItNzRiYy05MDRlLTJiYTVmMzFhMThhOSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjE0MzktZDkyOC03ZmViLWFlZTYtYmI0MzJlZmEzOGJiIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTU2MzU2NjUsImV4cCI6MTc5NTYzNjU2NSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.YUM90TdtzOfFqSmqMfzKM0ecYwNy-3FPMzZWCOaLOp4
+
+GET {{Api}}/municipalities
+Content-Type: application/json
+Authorization: {{TokenAdmin}}
+
+### GET "/municipalities" - Role 'User' -> OK 200
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIxMGQwLTNkZmItNzUzYy1iOTVkLTc0ZjZmMTdlNWZjYyIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMTQ5OC01Y2M4LTdhNTktYThiNS0zMjY5ZTYxYWZiZDgiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk1NjQxODU5LCJleHAiOjE3OTU2NDI3NTksImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.K1Yx8X1QuJ7LpjdvLnQGfWDZuQgOvWy-xgBFn1Z8Jo8
+
+GET {{Api}}/municipalities
+Content-Type: application/json
+Authorization: {{TokenUser}}

@@ -29,13 +29,13 @@ public interface IUserRepositoryService {
 // REST resources
 ////
 
-// Create a new user        -> POST   /api/users
+// Create (new record)          -> POST   /api/users
 
-// Read the list of users   -> GET    /api/users
-// Read a user by ID        -> GET    /api/users/:id
+// Read (list of records)       -> GET    /api/users
+// Read (record by ID)          -> GET    /api/users/:id
 
-// Update a user            -> PATCH  /api/users/:id
-// Replace a user           -> PUT    /api/users/:id
+// Update (record by ID)        -> PATCH  /api/users/:id
+// Replace (record by ID)       -> PUT    /api/users/:id
 
-// Delete (Hard) a user     -> DELETE /api/users/:id
-// Delete (Soft) a user     -> PATCH  /api/users/:id
+// Delete (Hard) (record by ID) -> DELETE /api/users/:id
+// Delete (Soft) (record by ID) -> PATCH  /api/users/:id

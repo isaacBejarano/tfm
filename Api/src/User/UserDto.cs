@@ -7,11 +7,3 @@ public record UserDto(
   string[] Roles,
   string? Name = null
 );
-
-
-
-
-
-
-
-

@@ -102,7 +102,7 @@ public class UserController(
 
     // dto
 
-    // TODO: enxtarct to SRV utility fun (also used i Progrm.cs)
+    // TODO: enxtarct to SRV utility fun (also used in Progrm.cs)
     string[] userRoles = [.. lowerRoles.Select(r => r.ToString())];
     string userRolesSubstr = userRoles.Length == 1
         ? $"con rol '{userRoles[0]}'"
