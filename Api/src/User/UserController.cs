@@ -102,14 +102,9 @@ public class UserController(
 
     // dto
 
-    // TODO: enxtarct to SRV utility fun (also used in Progrm.cs)
+    // TODO: extract to SRV utility fun (also used in Progrm.cs)
     string[] userRoles = [.. lowerRoles.Select(r => r.ToString())];
-    string userRolesSubstr = userRoles.Length == 1
-        ? $"con rol '{userRoles[0]}'"
-        : userRoles.Length > 1
-        ? $"con roles '{string.Join("', '", userRoles)}'"
-        : "sin roles";
-    var dto = new ResponseDto<UserDto>(items, $"Aceso exitoso a la lista de usuarios {userRolesSubstr}.");
+    var dto = new ResponseDto<UserDto>(items, "");
     return StatusCode(StatusCodes.Status200OK, dto);
   }
 
@@ -167,7 +162,7 @@ public class UserController(
     ////
 
     // dto
-    var dto = new ResponseDto<UserDto>(items, $"Aceso exitoso al perfil de usuario '{targetUser.Name}'.");
+    var dto = new ResponseDto<UserDto>(items, "");
     return StatusCode(StatusCodes.Status200OK, dto);
   }
 

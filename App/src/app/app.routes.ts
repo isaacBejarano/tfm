@@ -72,9 +72,6 @@ const routes: AppRotes = [
     loadComponent: () => import('@agenda/agenda-list/agenda-list').then((m) => m.AgendaList), // lazy
     canActivate: [authenticated, authUser],
   },
-  // TODO: 1. unnecesary MSG from API don'¡t call Snackbar. e.g. municipality datasource fetched
-  // TODO: 2. Dont' use alert. Use Snakcbar service!
-  // TODO: 3. AGENDA NEW SELECT CITY + CDK optimized + filter out those without POI + future work POI ~600
   {
     title: `${title} | Agenda de Usuario`,
     path: 'agendas/:id',

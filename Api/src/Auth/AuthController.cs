@@ -89,7 +89,7 @@ public class AuthController(
     Response.Headers.Append("Authorization", $"Bearer {jwt}");
 
     // dto
-    var dto = new ResponseDto<UserDto>([item], "Usuario autenticado.");
+    var dto = new ResponseDto<UserDto>([item], "");
     return StatusCode(StatusCodes.Status200OK, dto);
   }
 }

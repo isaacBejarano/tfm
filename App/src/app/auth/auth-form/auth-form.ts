@@ -5,6 +5,7 @@ import { BehaviorSubject, distinctUntilChanged, filter, tap } from 'rxjs';
 
 import { Btn } from '@app/shared/components/btn';
 import { User } from '@app/user/user-model.type';
+import { SnackbarService } from '@common/snackbar/snackbar.service';
 import { REGEX_EMAIL, REGEX_PASSWORD } from '@shared/constants/regex';
 import { validationBorder } from '@shared/utils/form-field.util';
 import { UserPayloadLogin, UserPayloadSignup } from '@user/user-dto.type';
@@ -26,6 +27,7 @@ export class AuthForm implements OnInit {
 
   // DI
   private readonly _destroyRef = inject(DestroyRef);
+  private readonly _snackbarSrv = inject(SnackbarService);
 
   // MODEL
   private readonly _defaultUser = signal<User & { hasRgpd: boolean }>({
@@ -115,9 +117,13 @@ export class AuthForm implements OnInit {
     }
 
     if (this.hasPrivacyPolicy() && !this.form.hasRgpd().value()) {
-      alert(
-        'Para poder usar la aplicación, lee la "Política de Protección de Datos" y acepta haciendo clic en el checkbox del formulario de registro',
-      );
+      this._snackbarSrv
+        .setIcon('icon-info')
+        .setMsg(
+          'Para poder usar la aplicación, lee la "Política de Protección de Datos" y acepta haciendo clic en el checkbox del formulario de registro',
+        )
+        .notify()
+        .during(4000);
       return;
     }
 

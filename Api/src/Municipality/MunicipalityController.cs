@@ -56,7 +56,7 @@ namespace MyApp.Namespace {
         });
       }
 
-      var dto = new ResponseDto<MunicipalityDataSrc>(items, $"Aceso exitoso a la lista de municipios");
+      var dto = new ResponseDto<MunicipalityDataSrc>(items, "");
       return StatusCode(StatusCodes.Status200OK, dto);
     }
   }

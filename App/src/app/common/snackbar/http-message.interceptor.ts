@@ -31,6 +31,8 @@ export const httpResponseMessageInterceptor: HttpInterceptorFn = (req, next) => 
 // AUX
 
 const snackbarNotify = (msg: string, isOk: boolean, snackbarSrv: SnackbarService) => {
+  if (msg === '') return;
+
   snackbarSrv
     .setIcon(isOk ? 'icon-check' : 'icon-warning')
     .setMsg(msg)

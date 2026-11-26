@@ -7,6 +7,7 @@ import { AgendaPayload } from '@agenda/agenda-dto.type';
 import { Agenda } from '@agenda/agenda-model.type';
 import { Season } from '@agenda/agenda.enum';
 import { AgendaService } from '@agenda/agenda.service';
+import { SnackbarService } from '@common/snackbar/snackbar.service';
 import { Btn } from '@shared/components/btn';
 import { OptionSelector } from '@shared/components/selector';
 import { Store, StoreService } from '@shared/services/store.service';
@@ -28,6 +29,7 @@ export class AgendaForm implements OnInit {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _storeSrv = inject(StoreService);
   private readonly _agendaSrv = inject(AgendaService);
+  private readonly _snackbarSrv = inject(SnackbarService);
 
   // FIXME: peristelos en memoria (STORE)
   readonly hasId = signal(false); // router
@@ -114,11 +116,13 @@ export class AgendaForm implements OnInit {
   // custom selector
   protected setMunicipality(id: string) {
     const municipality = this.municipalities().find((m) => m.id === id);
-    console.warn(municipality?.clima === '');
-
     if (municipality?.clima === '')
-      alert(
-        `Todavía no hay datos climáticos para '${municipality.name}'. Por favor, selecciona otro municipio colindante.`,
-      );
+      this._snackbarSrv
+        .setIcon('icon-info')
+        .setMsg(
+          `Todavía no hay datos climáticos para '${municipality.name}'. Por favor, selecciona otro municipio colindante.`,
+        )
+        .notify()
+        .during(4000);
   }
 }
