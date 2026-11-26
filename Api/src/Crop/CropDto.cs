@@ -1,6 +1,5 @@
 namespace Api.Dto;
 
-// TODO: Create a Model and Migration
 public record Crop {
   public Guid Id { get; init; }
   // taxonomy
@@ -9,7 +8,6 @@ public record Crop {
   public string Species { get; init; } = "";
   // health
   public string HealthBenefit { get; init; } = "";
-  public string[] FitoElements { get; init; } = [nameof(FitoElement.Empty)];
   // desc
   public string Habitat { get; init; } = "";
   public string SoilType { get; init; } = "";

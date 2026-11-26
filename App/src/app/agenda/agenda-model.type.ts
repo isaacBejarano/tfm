@@ -1,66 +1,45 @@
-import { FitoElement, Season } from '@agenda/agenda.enum';
+import { Season } from '@agenda/agenda.enum';
 
 type Agenda = {
   id: string; // guuid
-  userId: string; // guuid -> 1 user has many agendas
   title: string;
   created: string; // agenda's TODAY Date
   seasonStart: Season; // Season
-  gardenTasks: GardenTask[];
+  userId: string; // FK -> 1 user has many agendas
+  gardenTasks: GardenTask[]; // DAPI DTO
 };
 
 type GardenTask = {
   id: string; // guuid
-  agendaId: string; // guuid -> 1 agenda has many tasks
   date: Date;
   action: GardenAction;
-  crops: Crop[];
+  agendaId: string; // FK -> 1 agenda has many tasks
+  crops: Crop[]; // DAPI DTO
 };
 
 type Crop = {
   id: string; // guuid
-  // taxonomy
-  vernacular: string;
-  taxonList?: string;
-  species?: string;
-  // health
-  healthBenefit?: string;
-  fitoElements?: FitoElement;
-  // desc
-  habitat?: string;
-  soilType?: string;
-  soilComposition?: string;
-  stem?: string;
-  leaves?: string;
-  roots?: string;
-  buds?: string;
-  flowers?: string;
-  fruits?: string;
-  // care
-  exposureSun?: string;
-  exposureHeat?: string;
-  exposureCold?: string;
-  exposureMoist?: string;
-  exposureWind?: string;
-  exposureRain?: string;
-  watering?: string;
-  pollination?: string;
-  fertilization?: string;
-  fruitCare?: string;
-  evapoCoeficient?: string;
-  // menaces
-  plagueVertebrates?: string[];
-  plagueBugs?: string[];
-  plagueFungae?: string[];
-  plagueUnicellular?: string[];
-  // friends
-  predators: string[];
-  fitoVaccines: string[];
-  cleaning: string[]; // Potasic Soap, etc.
+  species: string;
+  vernacular: string; // DTO API Locale
+  cultivar: string; // DTO API Locale
+  kc: string;
+  clima: string;
+  daysToHarvest: string;
+  waterEvery: string;
+  seedingSeason: string;
+  seedingInit: string;
+  seedingEnd: string;
+  seedBed: boolean;
+  thinning: boolean;
+  harvestSeason: string;
+  harvestInit: string;
+  harvestEnd: string;
+
+  // FK
+  agendaId: string; // FK -> 1 GardenTask has many Crops
 };
 
-type GardenAction =
-  'watering' | 'seeding' | 'harvest' | 'rain' | 'blossom' | 'snow' | 'sun' | 'clouds';
+type GardenAction = 'watering' | 'seeding' | 'harvest';
 
 export type { Agenda, GardenAction, GardenTask };
 
