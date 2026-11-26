@@ -1,12 +1,13 @@
 import { Component, DestroyRef, inject, OnInit, output, Signal, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { form, FormField, maxLength, required } from '@angular/forms/signals';
 import { BehaviorSubject, distinctUntilChanged, filter, tap } from 'rxjs';
 
 import { AgendaPayload } from '@agenda/agenda-dto.type';
 import { Agenda } from '@agenda/agenda-model.type';
 import { Season } from '@agenda/agenda.enum';
-import { Btn } from '@app/shared/components/btn';
+import { AgendaService } from '@agenda/agenda.service';
+import { Btn } from '@shared/components/btn';
 import { OptionSelector } from '@shared/components/selector';
 import { Store, StoreService } from '@shared/services/store.service';
 import { validationBorder } from '@shared/utils/form-field.util';
@@ -26,41 +27,21 @@ export class AgendaForm implements OnInit {
   // DI
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _storeSrv = inject(StoreService);
+  private readonly _agendaSrv = inject(AgendaService);
 
   // FIXME: peristelos en memoria (STORE)
   readonly hasId = signal(false); // router
-  readonly municipalities = signal([
-    { name: 'M1' },
-    { name: 'M2' },
-    { name: 'M3' },
-    { name: 'M4' },
-    { name: 'M5' },
-    { name: 'M6' },
-    { name: 'M7' },
-    { name: 'M8' },
-    { name: 'M9' },
-    { name: 'M10' },
-    { name: 'M11' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-    { name: 'M12' },
-  ]); // router
+  readonly municipalities = toSignal(this._agendaSrv.municipalityList(), { initialValue: [] });
 
   // MODEL
-  private readonly _defaultAgenda = signal<Agenda & { municipality: string }>({
+  private readonly _defaultAgenda = signal<Agenda & { municipalityId: string }>({
     id: '',
     userId: '',
     title: '',
     created: '',
     seasonStart: Season.Winter,
     gardenTasks: [],
-    municipality: '',
+    municipalityId: '',
   });
 
   constructor() {
@@ -79,7 +60,7 @@ export class AgendaForm implements OnInit {
     required(field.title, { message: "El campo 'Título' es obligatorio." });
     maxLength(field.title, 50); // Adds MAX_LENGTH property to HTML
     // municipality
-    required(field.municipality, { message: "El campo 'Municipio' es obligatorio." });
+    required(field.municipalityId, { message: "El campo 'Municipio' es obligatorio." });
     // required(field.seasonStart, { message: "El campo 'Título' es obligatorio." });
     // TODO: selector de Season
     // TODO: selector de gardenTasks
@@ -121,7 +102,7 @@ export class AgendaForm implements OnInit {
 
     if (this.form().invalid()) {
       this.form.title().markAsDirty();
-      this.form.municipality().markAsDirty();
+      this.form.municipalityId().markAsDirty();
       // ...
       return;
     }
@@ -130,7 +111,14 @@ export class AgendaForm implements OnInit {
     this._debounceForm$$.next(form);
   }
 
-  protected setMunicipality(v: string) {
-    this.form.municipality().controlValue.set(v);
+  // custom selector
+  protected setMunicipality(id: string) {
+    const municipality = this.municipalities().find((m) => m.id === id);
+    console.warn(municipality?.clima === '');
+
+    if (municipality?.clima === '')
+      alert(
+        `Todavía no hay datos climáticos para '${municipality.name}'. Por favor, selecciona otro municipio colindante.`,
+      );
   }
 }

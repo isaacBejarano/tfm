@@ -10,10 +10,10 @@ import { FieldTree, form } from '@angular/forms/signals';
     <!-- selector -->
     <div
       class="p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200/75"
-      [class]="css()"
+      [class]="cssSelector()"
       (click)="toggleSelector()"
     >
-      <span class="block"> {{ form.selection().controlValue() }} </span>
+      <span class="block"> {{ slectedName() }} </span>
       <span
         class="block -rotate-90"
         [class]="{
@@ -29,16 +29,16 @@ import { FieldTree, form } from '@angular/forms/signals';
     <!-- options -->
     @if (dropdown()) {
       <cdk-virtual-scroll-viewport
-        class="h-[125px]"
+        class="mt-1.5 h-[250px]"
         [itemSize]="25"
-        [minBufferPx]="25"
-        [maxBufferPx]="30"
+        [minBufferPx]="10"
+        [maxBufferPx]="12"
       >
-        <ol class="border border-mauve-500/50">
+        <ol [class]="cssOptions()">
           <li
             class="h-[25px] px-2 cursor-pointer rounded-sm hover:bg-stone-500/15 text-mauve-200 hover:text-amber-200/75 active:text-amber-200"
             *cdkVirtualFor="let option of datasrc()"
-            (click)="setOption(option.name)"
+            (click)="setOption(option.id)"
           >
             {{ option.name }}
           </li>
@@ -46,17 +46,36 @@ import { FieldTree, form } from '@angular/forms/signals';
       </cdk-virtual-scroll-viewport>
     }
   `,
+  styles: `
+    cdk-virtual-scroll-viewport::-webkit-scrollbar {
+      width: 0.5rem;
+      border-radius: 0.5rem;
+    }
+    cdk-virtual-scroll-viewport::-webkit-scrollbar-track {
+      background: var(--color-stone-900);
+      border-radius: 0.5rem;
+    }
+    cdk-virtual-scroll-viewport::-webkit-scrollbar-thumb {
+      background: var(--color-stone-600);
+      border-radius: 0.5rem;
+    }
+    cdk-virtual-scroll-viewport::-webkit-scrollbar-thumb:hover {
+      background: var(--color-stone-500);
+    }
+  `,
 })
 export class OptionSelector {
   // I/O
-  readonly css = input.required<string>();
+  readonly cssSelector = input.required<string>();
+  readonly cssOptions = input.required<string>();
   readonly field = input.required<FieldTree<string | number, string>>();
-  readonly datasrc = input.required<{ name: string }[]>();
-  readonly $selection = output<string>();
+  readonly datasrc = input.required<{ name: string; id: string }[]>();
+  readonly $selectionId = output<string>();
 
   // DUMMY FORM
-  private readonly _selector = signal<{ selection: string }>({ selection: '' });
-  protected readonly form = form(this._selector);
+  private readonly _selector = signal<{ id: string }>({ id: '' });
+  protected readonly formSelector = form(this._selector);
+  protected readonly slectedName = signal('');
 
   // DUMMY
   ////
@@ -68,8 +87,11 @@ export class OptionSelector {
   }
 
   protected setOption(v: string) {
-    this.form['selection']().controlValue.set(v);
+    this.formSelector.id().value.set(v);
     this.toggleSelector();
-    this.$selection.emit(this.form.selection().value());
+    const slectedName =
+      this.datasrc().find((m) => m.id === this.formSelector.id().value())?.name ?? '';
+    this.slectedName.set(slectedName);
+    this.$selectionId.emit(this.formSelector.id().value());
   }
 }

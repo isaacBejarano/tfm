@@ -7,7 +7,7 @@ import { Btn } from '@app/shared/components/btn';
 import { User } from '@app/user/user-model.type';
 import { REGEX_EMAIL, REGEX_PASSWORD } from '@shared/constants/regex';
 import { validationBorder } from '@shared/utils/form-field.util';
-import { UserPayloadLogin, UserPayloadSignup } from '../../user/user-dto.type';
+import { UserPayloadLogin, UserPayloadSignup } from '@user/user-dto.type';
 
 @Component({
   selector: 'app-auth-form',

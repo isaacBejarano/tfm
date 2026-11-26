@@ -34,7 +34,7 @@ namespace MyApp.Namespace {
         if (entities.Length > 0) {
           items = [.. entities.Select(municipality =>
             new MunicipalityDataSrc(
-              // Id: municipality.Id,
+              Id: municipality.Id,
               Name: municipality.Name,
               // Country: municipality.Country,
               Clima: municipality.Clima,

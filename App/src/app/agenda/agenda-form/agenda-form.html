@@ -30,18 +30,19 @@
     }
   </div>
 
-  @if (!hasId()) {
+  @if (!hasId() && municipalities().length > 0) {
     <!-- Municipality -->
     <div>
       <label class="inline-block mb-1"> Municipio </label>
       <app-selector
         [datasrc]="municipalities()"
-        ($selection)="setMunicipality($event)"
-        [field]="form.municipality"
-        [css]="validationBorder(form.municipality)"
+        [field]="form.municipalityId"
+        [cssSelector]="validationBorder(form.municipalityId)"
+        [cssOptions]="validationBorder(form.municipalityId, 'border-l')"
+        ($selectionId)="setMunicipality($event)"
       />
-      @let errorsMunicipality = form.municipality().errors();
-      @if (form.municipality().dirty() && errorsMunicipality) {
+      @let errorsMunicipality = form.municipalityId().errors();
+      @if (form.municipalityId().dirty() && errorsMunicipality) {
         <ul>
           @for (error of errorsMunicipality; track error.kind) {
             <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">

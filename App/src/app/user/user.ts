@@ -127,7 +127,7 @@ export class User {
   }
 }
 
-/* CRUD PERMISSIONS TODO: test all positiva cases
+/* CRUD PERMISSIONS
  *
  * Role 'User'  can -RUD itself -✅✅✅
  * Role 'Admin' can -RUD role 'User' -✅✅✅
