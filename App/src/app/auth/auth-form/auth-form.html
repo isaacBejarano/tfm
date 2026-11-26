@@ -100,5 +100,13 @@
   }
 
   <!-- Submit -->
-  <app-btn type="submit" label="Enviar" [css]="`mt-4 mx-auto block ${btnGray}`" />
+  <!-- <app-btn type="submit" label="Enviar" [css]="`mt-4 mx-auto block ${btnGray}`" /> -->
+
+  <!-- FIXME: -->
+  <app-btn
+    type="submit"
+    label="AUTOLOGIN"
+    ($click)="autoLogin()"
+    [css]="`mt-4 mx-auto block ${btnRedSlim}`"
+  />
 </form>

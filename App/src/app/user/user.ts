@@ -3,7 +3,7 @@ import { distinctUntilChanged, filter, map, switchMap, takeUntil, tap, timer } f
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { Btn } from '@shared/components/btn/btn';
+import { Btn } from '@app/shared/components/btn';
 import { SnackbarService } from '../common/snackbar/snackbar.service';
 import { Store, StoreService } from '../shared/services/store.service';
 import { checkGuidv7 } from '../shared/utils/params.util';

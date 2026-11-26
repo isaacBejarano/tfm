@@ -5,16 +5,17 @@ import { BehaviorSubject, distinctUntilChanged, filter, tap } from 'rxjs';
 
 import { AgendaPayload } from '@agenda/agenda-dto.type';
 import { Agenda } from '@agenda/agenda-model.type';
-import { Btn } from '@shared/components/btn/btn';
+import { Season } from '@agenda/agenda.enum';
+import { Btn } from '@app/shared/components/btn';
+import { OptionSelector } from '@shared/components/selector';
+import { Store, StoreService } from '@shared/services/store.service';
 import { validationBorder } from '@shared/utils/form-field.util';
-import { Store, StoreService } from '../../shared/services/store.service';
-import { Season } from '../agenda.enum';
 // TODO: cerate barrels to import all files from @agenda for example
 
 @Component({
   selector: 'app-agenda-form',
   templateUrl: './agenda-form.html',
-  imports: [Btn, FormField],
+  imports: [OptionSelector, Btn, FormField],
   styles: `
     :host {
       display: block;
@@ -26,14 +27,40 @@ export class AgendaForm implements OnInit {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _storeSrv = inject(StoreService);
 
+  // FIXME: peristelos en memoria (STORE)
+  readonly hasId = signal(false); // router
+  readonly municipalities = signal([
+    { name: 'M1' },
+    { name: 'M2' },
+    { name: 'M3' },
+    { name: 'M4' },
+    { name: 'M5' },
+    { name: 'M6' },
+    { name: 'M7' },
+    { name: 'M8' },
+    { name: 'M9' },
+    { name: 'M10' },
+    { name: 'M11' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+    { name: 'M12' },
+  ]); // router
+
   // MODEL
-  private readonly _defaultAgenda = signal<Agenda>({
+  private readonly _defaultAgenda = signal<Agenda & { municipality: string }>({
     id: '',
     userId: '',
     title: '',
     created: '',
     seasonStart: Season.Winter,
     gardenTasks: [],
+    municipality: '',
   });
 
   constructor() {
@@ -51,7 +78,8 @@ export class AgendaForm implements OnInit {
     // title
     required(field.title, { message: "El campo 'Título' es obligatorio." });
     maxLength(field.title, 50); // Adds MAX_LENGTH property to HTML
-    // title
+    // municipality
+    required(field.municipality, { message: "El campo 'Municipio' es obligatorio." });
     // required(field.seasonStart, { message: "El campo 'Título' es obligatorio." });
     // TODO: selector de Season
     // TODO: selector de gardenTasks
@@ -93,11 +121,16 @@ export class AgendaForm implements OnInit {
 
     if (this.form().invalid()) {
       this.form.title().markAsDirty();
+      this.form.municipality().markAsDirty();
       // ...
       return;
     }
 
     const form: Agenda = this.form().value();
     this._debounceForm$$.next(form);
+  }
+
+  protected setMunicipality(v: string) {
+    this.form.municipality().controlValue.set(v);
   }
 }

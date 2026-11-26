@@ -7,7 +7,7 @@ import { filter, map, tap } from 'rxjs';
 import { DtoAgenda } from '@agenda/agenda-dto.type';
 import { GardenAction, GardenTask } from '@agenda/agenda-model.type';
 import { Season } from '@agenda/agenda.enum';
-import { Btn } from '@shared/components/btn/btn';
+import { Btn } from '@app/shared/components/btn';
 import { LanguageService } from '@shared/services/lang.service';
 import { sameDate } from '@shared/utils/date.util';
 // TODO: cerate barrels to import all files from @agenda for example

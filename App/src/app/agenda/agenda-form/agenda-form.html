@@ -11,15 +11,15 @@
       class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
       #title
       id="js-name"
+      [formField]="form.title"
       type="text"
       [class]="validationBorder(form.title)"
-      [formField]="form.title"
       autocomplete="off"
     />
-    @let titlePassword = form.title().errors();
-    @if (form.title().dirty() && titlePassword) {
+    @let errorsTitle = form.title().errors();
+    @if (form.title().dirty() && errorsTitle) {
       <ul>
-        @for (error of titlePassword; track error.kind) {
+        @for (error of errorsTitle; track error.kind) {
           <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
             @if (['required', 'maxLength'].includes(error.kind)) {
               {{ error.message }}
@@ -29,6 +29,31 @@
       </ul>
     }
   </div>
+
+  @if (!hasId()) {
+    <!-- Municipality -->
+    <div>
+      <label class="inline-block mb-1"> Municipio </label>
+      <app-selector
+        [datasrc]="municipalities()"
+        ($selection)="setMunicipality($event)"
+        [field]="form.municipality"
+        [css]="validationBorder(form.municipality)"
+      />
+      @let errorsMunicipality = form.municipality().errors();
+      @if (form.municipality().dirty() && errorsMunicipality) {
+        <ul>
+          @for (error of errorsMunicipality; track error.kind) {
+            <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+              @if (['required'].includes(error.kind)) {
+                {{ error.message }}
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
 
   <!-- Submit -->
   <app-btn

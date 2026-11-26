@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Btn } from '@shared/components/btn/btn';
+import { Btn } from '@app/shared/components/btn';
 
 @Component({
   imports: [Btn],

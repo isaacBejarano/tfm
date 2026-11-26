@@ -1,5 +1,5 @@
 import { FieldTree } from '@angular/forms/signals';
-import { Btn } from '../components/btn/btn';
+import { Btn } from '../components/btn';
 
 /** Return Tailwind border color classes to style validation on form fields */
 const validationBorder = (field: FieldTree<string | number, string>): string => {

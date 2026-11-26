@@ -3,8 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, FormField, maxLength, minLength, pattern } from '@angular/forms/signals';
 import { BehaviorSubject, distinctUntilChanged, filter, tap } from 'rxjs';
 
+import { Btn } from '@app/shared/components/btn';
 import { User } from '@app/user/user-model.type';
-import { Btn } from '@shared/components/btn/btn';
 import { REGEX_PASSWORD } from '@shared/constants/regex';
 import { StoreService } from '@shared/services/store.service';
 import { validationBorder } from '@shared/utils/form-field.util';

@@ -6,7 +6,11 @@
   ($click)="agendaNew()"
 >
   <svg class="size-5 fill-current" viewBox="0 0 100 100">
-    <use xlink:href="svg/icon-sprite.xml#icon-agenda-new" />
+    <use
+      [attr.xlink:href]="
+        formNew() ? 'svg/icon-sprite.xml#icon-agenda' : 'svg/icon-sprite.xml#icon-agenda-new'
+      "
+    />
   </svg>
 </app-btn>
 
@@ -16,7 +20,7 @@
     <app-agenda-form class="mt-8" ($agendaPayload)="onCreate($event)" />
   </div>
 } @else {
-  <!-- TODO: CDK virtual scroll -->
+  <!-- TODO: Virtual Scroll:50 items -->
   <ol class="p-2">
     @for (agenda of agendas(); track agenda.id; let idx = $index) {
       <li

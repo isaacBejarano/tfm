@@ -2,9 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { AgendaPayload, DtoAgenda } from '@agenda/agenda-dto.type';
-import { Season } from '@agenda/agenda.enum';
+import { Btn } from '@app/shared/components/btn';
 import { GUID_EMPTY } from '@app/shared/constants/guuid-unit';
-import { Btn } from '@shared/components/btn/btn';
 import { LanguageService } from '@shared/services/lang.service';
 import { checkGuidv7 } from '@shared/utils/params.util';
 import { AgendaForm } from '../agenda-form/agenda-form';
@@ -41,24 +40,26 @@ export class AgendaList {
   // Model src
   // FIXME: get real Agenda by User Id & remove MOCKS
   private readonly _guidMock = GUID_EMPTY.slice(0, GUID_EMPTY.length - 1);
-  protected readonly agendas = signal<DtoAgenda[]>([
-    {
-      id: this._guidMock + '1',
-      created: new Date().toISOString(), // ~today
-      userId: '00000000-0000-0000-0000-000000000001',
-      title: 'Agenda 1',
-      seasonStart: Season.Fall,
-      gardenTasks: [],
-    },
-    {
-      id: this._guidMock + '2',
-      created: new Date().toISOString(), // ~today
-      userId: '00000000-0000-0000-0000-000000000001',
-      title: 'Agenda 2',
-      seasonStart: Season.Winter,
-      gardenTasks: [],
-    },
-  ]);
+  // TODO:
+  protected readonly agendas = signal<DtoAgenda[]>([]);
+  // protected readonly agendas = signal<DtoAgenda[]>([
+  //   {
+  //     id: this._guidMock + '1',
+  //     created: new Date().toISOString(), // ~today
+  //     userId: '00000000-0000-0000-0000-000000000001',
+  //     title: 'Agenda 1',
+  //     seasonStart: Season.Fall,
+  //     gardenTasks: [],
+  //   },
+  //   {
+  //     id: this._guidMock + '2',
+  //     created: new Date().toISOString(), // ~today
+  //     userId: '00000000-0000-0000-0000-000000000001',
+  //     title: 'Agenda 2',
+  //     seasonStart: Season.Winter,
+  //     gardenTasks: [],
+  //   },
+  // ]);
 
   protected agendaManagment(id: string): never | void {
     checkGuidv7(id);
