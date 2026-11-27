@@ -22,14 +22,21 @@ var builder = WebApplication.CreateBuilder(args);
 // 2. SERVICES (Add)
 ////
 
-// chainable when 'IServiceCollection' returned
+
+// IServiceCollection chains
 builder.Services
+  // IoC containers
+  .AddScoped<IUserRepositoryService, UserRepositoryService>()
+  .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>()
+  .AddScoped<ICropRepositoryService, CropRepositoryService>()
+  .AddScoped<IVernacularRepositoryService, VernacularRepositoryService>()
+  // DB ctx
   .AddDbContext<SessionContext>()
-  .AddScoped<IUserRepositoryService, UserRepositoryService>() // IoC container
-  .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>() // IoC container
-  .AddScoped<ICropRepositoryService, CropRepositoryService>() // IoC container
-  .AddMemoryCache(options => options.SizeLimit = 1000) // Logic Limit (100%) -> Inject 'IMemoryCache'
-  .AddOpenApi() // https://aka.ms/aspnet/openapi
+  // Cache - Logic Limit (100%) -> Inject 'IMemoryCache'
+  .AddMemoryCache(options => options.SizeLimit = 1000)
+  // Docu
+  .AddOpenApi()
+  // SOP / CORS
   .AddCors(opts => // policy headers
     opts.AddPolicy("CorsAllowedOrigins", policy => {
       string[] allowedOrigins = builder.Configuration
@@ -45,6 +52,7 @@ builder.Services
           .WithExposedHeaders("Authorization"); // res Access-Control-Expose-Headers --> So Angular can access them
       }
     }))
+  // Auth
   .AddAuthorization()
   .AddAuthentication(opts => {
     // default scheme to use in authentication
@@ -110,8 +118,7 @@ builder.Services
     }
   );
 
-
-// chainable when 'IMvcBuilder ' returned <- last!
+// IMvcBuilder chains
 builder.Services
   .AddControllers() // MVC
   .ConfigureApiBehaviorOptions(opts =>

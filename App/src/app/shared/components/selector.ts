@@ -36,6 +36,7 @@ import { SnackbarService } from '@common/snackbar/snackbar.service';
         [maxBufferPx]="15"
       >
         <ol [class]="cssOptions()">
+          <!-- FIXME: add multioptin selector  where <li> is checkbox setMultiOption -->
           <li
             class="h-[25px] px-2 cursor-pointer rounded-sm hover:bg-stone-500/15 text-mauve-200 hover:text-amber-200/75 active:text-amber-200"
             *cdkVirtualFor="let option of datasrc()"
@@ -113,4 +114,6 @@ export class OptionSelector {
     this.$selectionId.emit(this.formSelector.id().value());
     this.toggleSelector();
   }
+
+  // TODO: setMultiOption()
 }

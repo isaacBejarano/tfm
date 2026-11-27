@@ -24,21 +24,26 @@ Content-Type: application/json
 
 
 
-### GET "/crops"
-#########################
+### POST "/crops"
+#################
 
 
 
-### GET "/crops" - Role 'Admin' -> Forbidden 403
+### POST "/crops" - Role 'Admin' -> Forbidden 403
 @TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIxMGQwLTNkZmItNzRiYy05MDRlLTJiYTVmMzFhMThhOSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjFhZWYtNzU5OC03MjFhLTkwMzYtMGVlYzBiMmM0MzA0IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTU3NDgyMzAsImV4cCI6MTc5NTc0OTEzMCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.t_IvP_iJFGQHCC2lJJ4BhJz2k8VOiVDjC7CdkpVAYQE
 
 GET {{Api}}/crops
 Content-Type: application/json
 Authorization: {{TokenAdmin}}
 
-### GET "/crops" - Role 'User' -> OK 200
-@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIxMGQwLTNkZmItNzUzYy1iOTVkLTc0ZjZmMTdlNWZjYyIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMWFmMC0xNDJkLTc4MGYtOTAxYS1kYzI3MWQ2YjhiYjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk1NzQ4MjcxLCJleHAiOjE3OTU3NDkxNzEsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.8k-EUyfWGJuL7obA0FTRW5gwsMyI9RIJW5B2TYWkerE
+### POST "/crops" - Role 'User' -> OK 200
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIxMGQwLTNkZmItNzUzYy1iOTVkLTc0ZjZmMTdlNWZjYyIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMWMzYi1lZDAyLTdlZTgtYmY1Mi1kMWUwNTllY2I1NjMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk1NzcwMDE5LCJleHAiOjE3OTU3NzA5MTksImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.CCePEF-nAnGpPzW8lty9PEYgKFg_EjNiUyz7ZjruHhk
 
-GET {{Api}}/crops
+POST {{Api}}/crops
 Content-Type: application/json
 Authorization: {{TokenUser}}
+
+{
+    "clima": "Cfb",
+    "season": "winter"
+}

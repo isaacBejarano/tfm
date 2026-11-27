@@ -30,18 +30,55 @@
     }
   </div>
 
-  @if (!hasId() && municipalities().length > 0) {
+  <!-- Estación -->
+  <div class="pb-2">
+    <label class="inline-block mb-1" for="js-season"> Estación </label>
+    <input
+      class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-mauve-300/75"
+      #season
+      id="js-season"
+      [formField]="form.seedingSeason"
+      type="text"
+      [class]="validationBorder(form.seedingSeason)"
+      autocomplete="off"
+    />
+    @let errorsSeason = form.seedingSeason().errors();
+    @if (form.title().dirty() && errorsSeason) {
+      <ul>
+        @for (error of errorsSeason; track error.kind) {
+          <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+            @if (['required'].includes(error.kind)) {
+              {{ error.message }}
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  @if (!hasId()) {
     <!-- Municipality -->
-    <div>
-      <label class="inline-block mb-1"> Municipio </label>
-      <app-selector
-        [datasrc]="municipalities()"
-        [field]="form.municipalityId"
-        [cssSelector]="validationBorder(form.municipalityId)"
-        [cssOptions]="validationBorder(form.municipalityId, 'border-l')"
-        [uncomputableIds]="uncomputableIds"
-        ($selectionId)="setMunicipality($event)"
-      />
+    <div class="pb-2">
+      <label class="inline-block mb-1" for="js-municipality"> Municipio </label>
+      @if (municipalities().length > 0) {
+        <app-selector
+          id="js-municipality"
+          [datasrc]="municipalities()"
+          [field]="form.municipalityId"
+          [cssSelector]="validationBorder(form.municipalityId)"
+          [cssOptions]="validationBorder(form.municipalityId, 'border-l')"
+          [uncomputableIds]="uncomputableIds"
+          ($selectionId)="setMunicipality($event)"
+        />
+      } @else {
+        <!-- Placeholder Input to avoid container div shift -->
+        <input
+          class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+          type="text"
+          autocomplete="off"
+          disabled
+        />
+      }
       @let errorsMunicipality = form.municipalityId().errors();
       @if (form.municipalityId().dirty() && errorsMunicipality) {
         <ul>
@@ -55,6 +92,34 @@
         </ul>
       }
     </div>
+
+    <!-- Crop -->
+    @if (showCropSelector() && crops().length > 0) {
+      <div>
+        <label class="inline-block mb-1" for="js-crops"> Cultivos </label>
+        <!-- TODO: multiselector -->
+        <app-selector
+          id="js-crops"
+          [datasrc]="crops()"
+          [field]="form.cropIds"
+          [cssSelector]="validationBorder(form.cropIds)"
+          [cssOptions]="validationBorder(form.cropIds, 'border-l')"
+          ($selectionId)="setCrop($event)"
+        />
+        @let errorsCrops = form.cropIds().errors();
+        @if (form.cropIds().dirty() && errorsCrops) {
+          <ul>
+            @for (error of errorsCrops; track error.kind) {
+              <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+                @if (['required'].includes(error.kind)) {
+                  {{ error.message }}
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
   }
 
   <!-- Submit -->

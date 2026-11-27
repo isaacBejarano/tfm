@@ -86,8 +86,10 @@ export class Agenda {
             userId: '10000000-0000-0000-0000-000000000000',
             title: agendaId === '00000000-0000-0000-0000-000000000001' ? 'Agenda 1' : 'Agenda 2',
             created: new Date('2026-11-01T19:08:35.429Z').toISOString(), // ~today
-            seasonStart:
-              agendaId === '00000000-0000-0000-0000-000000000001' ? Season.Fall : Season.Winter,
+            seedingSeason:
+              Season[
+                agendaId === '00000000-0000-0000-0000-000000000001' ? Season.Fall : Season.Winter
+              ],
             gardenTasks: [
               // irrigation
               {

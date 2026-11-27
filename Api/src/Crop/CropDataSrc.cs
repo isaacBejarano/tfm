@@ -17,6 +17,6 @@ public record CropDataSrc(
   string HarvestEnd,
   // Guid GardenTaskId,
   // Vernacular
-  string VernacularName,
+  string Name,
   string Cultivar
 );

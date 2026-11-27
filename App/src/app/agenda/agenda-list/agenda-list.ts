@@ -48,7 +48,7 @@ export class AgendaList {
   //     created: new Date().toISOString(), // ~today
   //     userId: '00000000-0000-0000-0000-000000000001',
   //     title: 'Agenda 1',
-  //     seasonStart: Season.Fall,
+  //     seedingSeason: Season.Fall,
   //     gardenTasks: [],
   //   },
   //   {
@@ -56,7 +56,7 @@ export class AgendaList {
   //     created: new Date().toISOString(), // ~today
   //     userId: '00000000-0000-0000-0000-000000000001',
   //     title: 'Agenda 2',
-  //     seasonStart: Season.Winter,
+  //     seedingSeason: Season.Winter,
   //     gardenTasks: [],
   //   },
   // ]);

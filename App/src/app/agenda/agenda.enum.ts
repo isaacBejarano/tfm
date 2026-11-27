@@ -1,15 +1,3 @@
-enum FitoElement {
-  capsaicine,
-  alicine,
-  antocianine,
-  flavonoids,
-  polyphenols,
-  carotenoids,
-  fitoestrogens,
-  phytosterols,
-  empty,
-}
-
 enum Season {
   Winter,
   Spring,
@@ -17,4 +5,4 @@ enum Season {
   Fall,
 }
 
-export { FitoElement, Season };
+export { Season };

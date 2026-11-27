@@ -1,10 +1,8 @@
-import { Season } from '@agenda/agenda.enum';
-
 type Agenda = {
   id: string; // guuid
   title: string;
   created: string; // agenda's TODAY Date
-  seasonStart: Season; // Season
+  seedingSeason: string; // Season
   userId: string; // FK -> 1 user has many agendas
   gardenTasks: GardenTask[]; // DAPI DTO
 };

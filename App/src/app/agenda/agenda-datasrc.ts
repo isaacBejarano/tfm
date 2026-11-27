@@ -22,8 +22,9 @@ type CropDataSrc = {
   harvestSeason: string;
   harvestInit: string;
   harvestEnd: string;
-  vernacular: string; // DTO API Locale
-  cultivar: string; // DTO API Locale
+  // DTO
+  name: string; // 'vernacular'
+  cultivar: string;
 };
 
 export type { CropDataSrc, MunicipalityDataSrc };

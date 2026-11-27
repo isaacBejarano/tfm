@@ -7,6 +7,10 @@ public interface ICropRepositoryService {
   public IEnumerable<Crop> ReadAll();
 }
 
+public interface IVernacularRepositoryService {
+  public IEnumerable<Vernacular> ReadAll();
+}
+
 
 // REST resources
 ////

@@ -30,9 +30,9 @@ export class AgendaService {
       );
   }
 
-  cropList(): Observable<CropDataSrc[]> {
+  cropList(payload: { clima: string; season: string }): Observable<CropDataSrc[]> {
     return this._http
-      .get<ResponseDto<CropDataSrc>>(this._webSrv.API.get() + '/crops', {
+      .post<ResponseDto<CropDataSrc>>(this._webSrv.API.get() + '/crops', payload, {
         responseType: 'json',
         observe: 'response',
       })
