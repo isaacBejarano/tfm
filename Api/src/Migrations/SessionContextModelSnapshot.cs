@@ -42,9 +42,8 @@ namespace Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("GardenTaskId")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("GardenTaskId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("HarvestEnd")
                         .IsRequired()

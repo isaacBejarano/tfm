@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Api.Migrations
 {
     [DbContext(typeof(SessionContext))]
-    [Migration("20261127012846_CropVernacular")]
-    partial class CropVernacular
+    [Migration("20261127022155_Crop_and_Vernacular")]
+    partial class Crop_and_Vernacular
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -45,9 +45,8 @@ namespace Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("GardenTaskId")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("GardenTaskId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("HarvestEnd")
                         .IsRequired()

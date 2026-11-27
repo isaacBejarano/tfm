@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Api.Migrations
 {
     /// <inheritdoc />
-    public partial class CropVernacular : Migration
+    public partial class Crop_and_Vernacular : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -29,7 +29,7 @@ namespace Api.Migrations
                     HarvestSeason = table.Column<string>(type: "text", nullable: false),
                     HarvestInit = table.Column<string>(type: "text", nullable: false),
                     HarvestEnd = table.Column<string>(type: "text", nullable: false),
-                    GardenTaskId = table.Column<string>(type: "text", nullable: false),
+                    GardenTaskId = table.Column<Guid>(type: "uuid", nullable: false),
                     Created = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     Updated = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
                     Archived = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true)

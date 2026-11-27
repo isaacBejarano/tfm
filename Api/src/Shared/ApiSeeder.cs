@@ -4,6 +4,28 @@ using Microsoft.OpenApi;
 namespace Api.Database;
 
 public static class ApiSeeder {
+  // CsvHelper Opts
+  private static readonly CsvReaderOptions _csvReadOptions = new() {
+    SkipLines = 0, // skip header row
+    Separator = ',',
+    Quote = '"',
+    TrimWhitespace = true,
+    SkipEmptyLines = false,
+    AllowLineBreaksInQuotes = false,
+    MalformedData = CsvMalformedDataHandling.Throw,
+    FieldCountMismatch = CsvFieldCountHandling.Throw,
+    MissingField = CsvMissingFieldHandling.Throw,
+    // hook on bad quoting or field count mismatch
+    OnMalformedRecord = error => Console.WriteLine(
+      $"Record {error.RecordNumber}: {error.Reason} at byte {error.ByteOffset}, skipped: {error.Skipped}: {error.RawRecord}"
+    ),
+    // hook on types unable to map, such as a field that does not parse
+    OnRecordError = error => {
+      Console.WriteLine($"ERROR: CSV Parse on Row '{error.RowNumber}', Byte '{error.ByteOffset}'");
+      return false; // 'false' -> throw exception
+    },
+  };
+
   // Seed USER
   // ad-hoc custom static methods to avoid sensitive data tracked in migration snapshots
   public static WebApplication SeedUser(this WebApplication api) {
@@ -157,32 +179,12 @@ public static class ApiSeeder {
         Municipality? anyMunicipality = ctx.Municipalities.FirstOrDefault();
 
         if (anyMunicipality == null) {
-          var csvReadOptions = new CsvReaderOptions {
-            SkipLines = 0, // skip header row
-            Separator = ',',
-            Quote = '"',
-            TrimWhitespace = true,
-            SkipEmptyLines = false,
-            AllowLineBreaksInQuotes = false,
-            MalformedData = CsvMalformedDataHandling.Throw,
-            FieldCountMismatch = CsvFieldCountHandling.Throw,
-            MissingField = CsvMissingFieldHandling.Throw,
-            // hook on bad quoting or field count mismatch
-            OnMalformedRecord = error => Console.WriteLine(
-              $"Record {error.RecordNumber}: {error.Reason} at byte {error.ByteOffset}, skipped: {error.Skipped}: {error.RawRecord}"
-            ),
-            // hook on types unable to map, such as a field that does not parse
-            OnRecordError = error => {
-              Console.WriteLine($"ERROR: CSV Parse on Row '{error.RowNumber}', Byte '{error.ByteOffset}'");
-              return false; // 'false' -> throw exception
-            },
-          };
-          using var reader = CsvReader.FromFile("Database/Municipalities_ES.csv", csvReadOptions);
+          using var reader = CsvReader.FromFile("Database/Municipalities_ES.csv", _csvReadOptions);
           List<Municipality> municipalities = [];
 
           // 1. CSV read + Model
           try {
-            foreach (CsvMunicipality csv in reader.GetRecords<CsvMunicipality>()) {
+            foreach (var csv in reader.GetRecords<CsvMunicipality>()) {
               Municipality municipality = new() {
                 CodeState = csv.CodeState,
                 CodeCounty = csv.CodeCounty, // admin 1
@@ -220,10 +222,106 @@ public static class ApiSeeder {
     }
   }
 
-  // TODO: Seed CROP datasrc
+  // Seed VERNACULAR datasrc
+  public static WebApplication SeedVernacular(this WebApplication api) {
+    using (var scope = api.Services.CreateScope()) {
+      using var ctx = scope.ServiceProvider.GetRequiredService<SessionContext>();
+
+      try {
+        ctx.Database.EnsureCreated();
+        Vernacular? anyVernacular = ctx.Vernaculars.FirstOrDefault();
+
+        if (anyVernacular == null) {
+          using var reader = CsvReader.FromFile("Database/Vernacular.csv", _csvReadOptions);
+          List<Vernacular> vernaculars = [];
+
+          // 1. CSV read + Model
+          try {
+            foreach (var csv in reader.GetRecords<CsvVernacular>()) {
+              Vernacular vernacular = new() {
+                Species = csv.Species,
+                VernacularName = csv.Name,
+                Cultivar = csv.Cultivar,
+                Locale = csv.Locale,
+                //
+                Id = Guid.CreateVersion7(),
+                Created = DateTimeOffset.UtcNow
+              };
+
+              vernaculars.Add(vernacular);
+            }
+
+          }
+          catch (CsvFormatException e) {
+            Console.WriteLine($"{e.Message} (record {e.RecordNumber}, byte {e.ByteOffset})");
+          }
+
+          // 2. Model save to DB
+          ctx.Vernaculars.AddRange(vernaculars);
+          ctx.SaveChanges();
+        }
+      }
+      catch (Exception) {
+        throw;
+      }
+
+      return api;
+    }
+  }
+
+  // Seed CROP datasrc
   public static WebApplication SeedCrop(this WebApplication api) {
     using (var scope = api.Services.CreateScope()) {
       using var ctx = scope.ServiceProvider.GetRequiredService<SessionContext>();
+
+      try {
+        ctx.Database.EnsureCreated();
+        Crop? anyCrop = ctx.Crops.FirstOrDefault();
+
+        if (anyCrop == null) {
+          using var reader = CsvReader.FromFile("Database/Crops.csv", _csvReadOptions);
+          List<Crop> crops = [];
+
+          // 1. CSV read + Model
+          try {
+            foreach (var csv in reader.GetRecords<CsvCrop>()) {
+              Crop crop = new() {
+                Species = csv.Species,
+                Kc = csv.Kc,
+                Clima = csv.Clima,
+                DaysToHarvest = csv.DaysToHarvest,
+                Irrigation = csv.Irrigation,
+                SeedingSeason = csv.SeedingSeason,
+                SeedingInit = csv.SeedingInit,
+                SeedingEnd = csv.SeedingEnd,
+                SeedBed = csv.SeedBed,
+                Thinning = csv.Thinning,
+                HarvestSeason = csv.HarvestSeason,
+                HarvestInit = csv.HarvestInit,
+                HarvestEnd = csv.HarvestEnd,
+                //
+                Id = Guid.CreateVersion7(),
+                GardenTaskId = Guid.Empty, // FK
+                Created = DateTimeOffset.UtcNow
+              };
+
+              crops.Add(crop);
+            }
+
+          }
+          catch (CsvFormatException e) {
+            Console.WriteLine($"{e.Message} (record {e.RecordNumber}, byte {e.ByteOffset})");
+          }
+
+          // 2. Model save to DB
+          ctx.Crops.AddRange(crops);
+          ctx.SaveChanges();
+        }
+      }
+      catch (Exception) {
+        throw;
+      }
+
       return api;
     }
   }

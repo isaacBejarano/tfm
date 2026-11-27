@@ -23,7 +23,7 @@ public class Crop : Audit {
   public required string HarvestSeason { get; set; }
   public required string HarvestInit { get; set; }
   public required string HarvestEnd { get; set; }
-  public required string GardenTaskId { get; set; } // FK -> 1 GardenTask has many Crops
+  public required Guid GardenTaskId { get; set; } // FK -> 1 GardenTask has many Crops
 }
 
 [CsvRecord]

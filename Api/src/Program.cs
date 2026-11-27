@@ -1,5 +1,4 @@
 global using Api.Database;
-global using Api.Dictionaries;
 global using Api.Dto;
 global using Api.Enums;
 global using Api.Interfaces;
@@ -16,8 +15,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 
-
-// 1. BUILDER (pattern) //
+// 1. BUILDER (pattern) ////
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -27,8 +25,9 @@ var builder = WebApplication.CreateBuilder(args);
 // chainable when 'IServiceCollection' returned
 builder.Services
   .AddDbContext<SessionContext>()
-  .AddScoped<IUserRepositoryService, UserRepositoryService>() // IoC/DI container
-  .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>() // IoC/DI container
+  .AddScoped<IUserRepositoryService, UserRepositoryService>() // IoC container
+  .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>() // IoC container
+  .AddScoped<ICropRepositoryService, CropRepositoryService>() // IoC container
   .AddMemoryCache(options => options.SizeLimit = 1000) // Logic Limit (100%) -> Inject 'IMemoryCache'
   .AddOpenApi() // https://aka.ms/aspnet/openapi
   .AddCors(opts => // policy headers
@@ -108,13 +107,8 @@ builder.Services
           await ctx.Response.WriteAsJsonAsync(dto);
         }
       };
-    });
-// .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme,
-//   opts => builder.Configuration.Bind("RefreshToken", opts)
-// ); // 'AuthenticationBuilder' returned
-
-// TODO: JWT -> https://learn.microsoft.com/es-es/aspnet/core/security/authentication/?view=aspnetcore-8.0
-// TODO: JWT validations --> https://devblogs.microsoft.com/dotnet/jwt-validation-and-authorization-in-asp-net-core/
+    }
+  );
 
 
 // chainable when 'IMvcBuilder ' returned <- last!
@@ -140,11 +134,11 @@ builder.Services
   );
 
 
-// 3. API build //
+// 3. API ////
 var api = builder.Build();
 
+// Apply migrations on prod
 if (!api.Environment.IsDevelopment()) {
-  // Apply migrations on prod
   using var scope = api.Services.CreateScope();
   var ctx = scope.ServiceProvider.GetRequiredService<SessionContext>();
   ctx.Database.Migrate();
@@ -168,10 +162,6 @@ api
   .UseStatusCodePagesWithReExecute("/error/{0}"); // 4. last -> "/error/404" (unexisting endpoints...)
 
 
-// .UseRequestLocalization() // TODO: Locale
-
-
-
 // 5. ROUTING (Map)
 ////
 
@@ -179,15 +169,15 @@ api
 if (api.Environment.IsDevelopment()) {
   api.MapOpenApi("swagger/openapi/v1.yaml"); // ctrl (doc) --> route '/swagger/openapi/v1.yaml'
 }
-// TIP -> debug HTTP with HTTP files instead
 
 api.MapControllers();
 
 
-// 6. API SEEDING (order matters)
+// 6. API SEEDING (order matters) ////
 api.SeedUser();
 api.SeedMunicipality();
-api.SeedCrop(); // TODO:
+api.SeedVernacular();
+api.SeedCrop();
 
-// 7. RUN
+// 7. RUN ////
 api.Run();
