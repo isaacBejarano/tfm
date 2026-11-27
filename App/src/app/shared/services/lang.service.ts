@@ -27,14 +27,9 @@ export class LanguageService {
 
   private gardenActionToES(action: GardenAction): string {
     const actionES: Record<GardenAction, string> = {
-      watering: 'Riego',
+      irrigation: 'Riego',
       seeding: 'Siembra',
       harvest: 'Cosecha',
-      blossom: 'Floración',
-      rain: 'Lluvia',
-      snow: 'Nieve',
-      sun: 'Sol',
-      clouds: 'Nubles',
     };
     return actionES[action];
   }

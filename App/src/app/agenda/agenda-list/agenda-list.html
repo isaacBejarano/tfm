@@ -20,7 +20,7 @@
     <app-agenda-form class="mt-8" ($agendaPayload)="onCreate($event)" />
   </div>
 } @else {
-  <!-- TODO: Virtual Scroll:50 items -->
+  <!-- TODO: FUTURE: pagination -->
   <ol class="p-2">
     @for (agenda of agendas(); track agenda.id; let idx = $index) {
       <li

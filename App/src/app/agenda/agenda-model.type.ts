@@ -20,12 +20,10 @@ type GardenTask = {
 type Crop = {
   id: string; // guuid
   species: string;
-  vernacular: string; // DTO API Locale
-  cultivar: string; // DTO API Locale
   kc: string;
   clima: string;
   daysToHarvest: string;
-  waterEvery: string;
+  irrigation: string;
   seedingSeason: string;
   seedingInit: string;
   seedingEnd: string;
@@ -34,10 +32,12 @@ type Crop = {
   harvestSeason: string;
   harvestInit: string;
   harvestEnd: string;
+  vernacular: string; // DTO API Locale
+  cultivar: string; // DTO API Locale
   gardenTaskId: string; // FK -> 1 GardenTask has many Crops
 };
 
-type GardenAction = 'watering' | 'seeding' | 'harvest';
+type GardenAction = 'irrigation' | 'seeding' | 'harvest';
 
 export type { Agenda, GardenAction, GardenTask };
 

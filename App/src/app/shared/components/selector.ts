@@ -1,6 +1,7 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
-import { Component, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FieldTree, form } from '@angular/forms/signals';
+import { SnackbarService } from '@common/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-selector',
@@ -29,10 +30,10 @@ import { FieldTree, form } from '@angular/forms/signals';
     <!-- options -->
     @if (dropdown()) {
       <cdk-virtual-scroll-viewport
-        class="mt-1.5 h-[250px]"
+        class="mt-1.5 h-[275px]"
         [itemSize]="25"
         [minBufferPx]="10"
-        [maxBufferPx]="12"
+        [maxBufferPx]="15"
       >
         <ol [class]="cssOptions()">
           <li
@@ -65,11 +66,15 @@ import { FieldTree, form } from '@angular/forms/signals';
   `,
 })
 export class OptionSelector {
+  // DI
+  private readonly _snackbarSrv = inject(SnackbarService);
+
   // I/O
   readonly cssSelector = input.required<string>();
   readonly cssOptions = input.required<string>();
   readonly field = input.required<FieldTree<string | number, string>>();
   readonly datasrc = input.required<{ name: string; id: string }[]>();
+  readonly uncomputableIds = input<string[]>([]);
   readonly $selectionId = output<string>();
 
   // DUMMY FORM
@@ -86,12 +91,26 @@ export class OptionSelector {
     this.dropdown.update((s) => !s);
   }
 
-  protected setOption(v: string) {
-    this.formSelector.id().value.set(v);
-    this.toggleSelector();
-    const slectedName =
-      this.datasrc().find((m) => m.id === this.formSelector.id().value())?.name ?? '';
-    this.slectedName.set(slectedName);
+  protected setOption(id: string) {
+    const name = this.datasrc().find((m) => m.id === id)?.name ?? '';
+    this.slectedName.set(name);
+
+    if (this.uncomputableIds().includes(id)) {
+      this._snackbarSrv
+        .setIcon('icon-info')
+        .setMsg(
+          `Todavía no hay datos climáticos para '${this.slectedName()}'. Por favor, selecciona otro municipio colindante.`,
+        )
+        .notify()
+        .during(4000);
+
+      this.formSelector.id().controlValue.set('');
+      this.$selectionId.emit(this.formSelector.id().value());
+      return;
+    }
+
+    this.formSelector.id().controlValue.set(id);
     this.$selectionId.emit(this.formSelector.id().value());
+    this.toggleSelector();
   }
 }

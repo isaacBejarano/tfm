@@ -39,6 +39,7 @@
         [field]="form.municipalityId"
         [cssSelector]="validationBorder(form.municipalityId)"
         [cssOptions]="validationBorder(form.municipalityId, 'border-l')"
+        [uncomputableIds]="uncomputableIds"
         ($selectionId)="setMunicipality($event)"
       />
       @let errorsMunicipality = form.municipalityId().errors();

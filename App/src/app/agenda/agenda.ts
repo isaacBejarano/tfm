@@ -50,23 +50,13 @@ export class Agenda {
   protected readonly currentWeekMonday = signal<Date | null>(null);
   protected readonly icons: Record<GardenAction, GardenIcon> = {
     seeding: '🌱',
-    watering: '💧',
-    rain: '☔',
+    irrigation: '💧',
     harvest: '🚜',
-    blossom: '🌼',
-    snow: '⛄',
-    sun: '🌞',
-    clouds: '⛅',
   };
   protected readonly colors: Record<GardenAction, string> = {
     seeding: 'text-lime-300',
-    watering: 'text-sky-300',
-    rain: 'text-blue-300',
+    irrigation: 'text-sky-300',
     harvest: 'text-amber-300',
-    blossom: 'text-pink-300',
-    snow: 'text-white/75',
-    sun: 'text-yellow-300',
-    clouds: 'text-purple-300',
   };
   protected readonly btnGreenOutlineSlim: string = Btn.style('green', 'outline', 'slim', ['raise']);
   protected readonly btnGreenSlim: string = Btn.style('green', 'transparent', 'slim', ['raise']);
@@ -90,7 +80,7 @@ export class Agenda {
           this._setWeekMonday();
           this._renderWeekGrid();
           // FIXME: get Agenda by Id & remove MOCK
-          // TODO. AGENDA SETTING -> based on user and crop selection, it calculates days for seeding, watering, etc
+          // TODO. AGENDA SETTING -> based on user and crop selection, it calculates days for seeding, irrigation, etc
           this.agenda.set({
             id: agendaId,
             userId: '10000000-0000-0000-0000-000000000000',
@@ -99,12 +89,12 @@ export class Agenda {
             seasonStart:
               agendaId === '00000000-0000-0000-0000-000000000001' ? Season.Fall : Season.Winter,
             gardenTasks: [
-              // watering
+              // irrigation
               {
                 id: '11000000-0000-0000-0000-000000000000',
                 agendaId,
                 date: this._daysAfterMonday(7), // current week's Monday +7 -> next Week's Monday
-                action: 'watering',
+                action: 'irrigation',
                 crops: [
                   {
                     id: '00000000-0000-0000-0000-80000000000',
@@ -124,7 +114,7 @@ export class Agenda {
                 id: '12000000-0000-0000-0000-000000000000',
                 agendaId,
                 date: this._daysAfterMonday(4), // current week's Monday +4
-                action: 'watering',
+                action: 'irrigation',
                 crops: [
                   {
                     id: '00000000-0000-0000-0000-80000000000',
@@ -144,7 +134,7 @@ export class Agenda {
                 id: '13000000-0000-0000-0000-000000000000',
                 agendaId,
                 date: this._daysAfterMonday(1), // current week's Monday +1
-                action: 'watering',
+                action: 'irrigation',
                 crops: [
                   {
                     id: '00000000-0000-0000-0000-80000000000',
