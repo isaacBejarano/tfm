@@ -13,8 +13,8 @@ type GardenTask = {
   id: string; // guuid
   date: Date;
   action: GardenAction;
+  crops: Crop[]; // API DTO
   agendaId: string; // FK -> 1 agenda has many tasks
-  crops: Crop[]; // DAPI DTO
 };
 
 type Crop = {
@@ -34,9 +34,7 @@ type Crop = {
   harvestSeason: string;
   harvestInit: string;
   harvestEnd: string;
-
-  // FK
-  agendaId: string; // FK -> 1 GardenTask has many Crops
+  gardenTaskId: string; // FK -> 1 GardenTask has many Crops
 };
 
 type GardenAction = 'watering' | 'seeding' | 'harvest';

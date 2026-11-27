@@ -14,5 +14,3 @@ public class User : Audit {
   public required string[] Roles { get; set; } = []; // Roles
   public string? Name { get; set; } = "Anónimo";
 }
-
-// NOTE: "EF Core" uses class props syntax (no fields)

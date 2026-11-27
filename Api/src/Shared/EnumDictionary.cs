@@ -2,6 +2,7 @@ namespace Api.Dictionaries;
 
 public static class EnumDictionary {
   // ES
+
   public static readonly Dictionary<StateES, (string Code, string Name)> stateES = new()
   {
     { StateES.Andalucia, new("01", "Andalucía") },
@@ -24,7 +25,15 @@ public static class EnumDictionary {
     { StateES.Ceuta,     new("18", "Ceuta") },
     { StateES.Melilla,   new("19", "Melilla") }
     };
-  // PT... StatePT...
+
+  public static readonly Dictionary<GardenAction, string> actionES = new()
+  {
+    { GardenAction.Seeding, "Siembra" },
+    { GardenAction.Irrigation, "Riego" },
+    { GardenAction.Harvest, "Cosecha" },
+  };
+
+  // EN
 
   public static readonly Dictionary<Season, string> seasonEN = new()
   {
@@ -34,6 +43,4 @@ public static class EnumDictionary {
     { Season.Fall, "fall" }
   };
 
-  // public static readonly Dictionary<Clima, string> climaES = new() {}
-  // public static readonly Dictionary<Country, string> country = new() {}
 }

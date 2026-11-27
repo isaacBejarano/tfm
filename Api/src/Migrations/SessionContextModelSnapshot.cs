@@ -22,6 +22,82 @@ namespace Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Api.Models.Crop", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("Archived")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Clima")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DaysToHarvest")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("GardenTaskId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HarvestEnd")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HarvestInit")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HarvestSeason")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Irrigation")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Kc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SeedBed")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SeedingEnd")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SeedingInit")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SeedingSeason")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Species")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Thinning")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("Updated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tfm_crops");
+                });
+
             modelBuilder.Entity("Api.Models.Municipality", b =>
                 {
                     b.Property<Guid>("Id")
@@ -117,6 +193,42 @@ namespace Api.Migrations
                         .IsUnique();
 
                     b.ToTable("tfm_users");
+                });
+
+            modelBuilder.Entity("Api.Models.Vernacular", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("Archived")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Cultivar")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Locale")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Species")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("Updated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("VernacularName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tfm_vernaculars");
                 });
 #pragma warning restore 612, 618
         }

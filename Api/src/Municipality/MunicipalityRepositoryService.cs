@@ -8,6 +8,8 @@ public class MunicipalityRepositoryService(
   public IEnumerable<Municipality> ReadAll() {
     return _ctx.Municipalities.OrderBy(m => m.Name);
   }
+
+  // TODO: future (filter by locale "ES")
 }
 
 // NOTE: 'Find(id)' searches PK in cached ctx. If not found, then retrieves from DB

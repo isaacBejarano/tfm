@@ -24,8 +24,6 @@ public class Municipality : Audit {
   public required string? CodeControl { get; set; } = null;
 }
 
-// NOTE: "EF Core" uses class props syntax (no fields)
-
 [CsvRecord]
 public partial class CsvMunicipality {
   [CsvColumn(Index = 0)]

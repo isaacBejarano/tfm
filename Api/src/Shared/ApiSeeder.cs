@@ -147,7 +147,7 @@ public static class ApiSeeder {
     }
   }
 
-  // Seed MUNICIPALITY
+  // Seed MUNICIPALITY datasrc
   public static WebApplication SeedMunicipality(this WebApplication api) {
     using (var scope = api.Services.CreateScope()) {
       using var ctx = scope.ServiceProvider.GetRequiredService<SessionContext>();
@@ -216,6 +216,14 @@ public static class ApiSeeder {
         throw;
       }
 
+      return api;
+    }
+  }
+
+  // TODO: Seed CROP datasrc
+  public static WebApplication SeedCrop(this WebApplication api) {
+    using (var scope = api.Services.CreateScope()) {
+      using var ctx = scope.ServiceProvider.GetRequiredService<SessionContext>();
       return api;
     }
   }
