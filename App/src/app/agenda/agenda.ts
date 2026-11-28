@@ -4,15 +4,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map, tap } from 'rxjs';
 
-import { DtoAgenda } from '@agenda/agenda-dto.type';
-import { GardenAction, GardenTask } from '@agenda/agenda-model.type';
-import { Season } from '@agenda/agenda.enum';
+import { AgendaDto } from '@agenda/agenda-dto.type';
+import { GardenAction } from '@agenda/agenda-model.type';
 import { Btn } from '@app/shared/components/btn';
 import { LanguageService } from '@shared/services/lang.service';
 import { sameDate } from '@shared/utils/date.util';
 // TODO: cerate barrels to import all files from @agenda for example
 
-type GardenIcon = '🌱' | '💧' | '☔' | '🌼' | '⛄' | '🌞' | '⛅' | '🚜';
+type GardenIcon = '🌱' | '💧' | '🚜';
 
 @Component({
   selector: 'app-agenda',
@@ -34,9 +33,7 @@ export class Agenda {
   readonly languageSrv = inject(LanguageService);
 
   // MODEL FIXME: TYPE is now MOCKED, use REAL
-  protected readonly agenda = signal<
-    (Omit<DtoAgenda, 'gardenTasks'> & { gardenTasks: any[] }) | null
-  >(null); // src
+  protected readonly agenda = signal<AgendaDto | null>(null); // src
 
   // CTRL
   ////
@@ -83,133 +80,11 @@ export class Agenda {
           // TODO. AGENDA SETTING -> based on user and crop selection, it calculates days for seeding, irrigation, etc
           this.agenda.set({
             id: agendaId,
-            userId: '10000000-0000-0000-0000-000000000000',
-            title: agendaId === '00000000-0000-0000-0000-000000000001' ? 'Agenda 1' : 'Agenda 2',
             created: new Date('2026-11-01T19:08:35.429Z').toISOString(), // ~today
-            seedingSeason:
-              Season[
-                agendaId === '00000000-0000-0000-0000-000000000001' ? Season.Fall : Season.Winter
-              ],
-            gardenTasks: [
-              // irrigation
-              {
-                id: '11000000-0000-0000-0000-000000000000',
-                agendaId,
-                date: this._daysAfterMonday(7), // current week's Monday +7 -> next Week's Monday
-                action: 'irrigation',
-                crops: [
-                  {
-                    id: '00000000-0000-0000-0000-80000000000',
-                    vernacular: 'Tomates',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-90000000000',
-                    vernacular: 'Pimientos',
-                  },
-                  {
-                    id: '00000000-0000-0000-0001-00000000000',
-                    vernacular: 'Lechuga',
-                  },
-                ],
-              },
-              {
-                id: '12000000-0000-0000-0000-000000000000',
-                agendaId,
-                date: this._daysAfterMonday(4), // current week's Monday +4
-                action: 'irrigation',
-                crops: [
-                  {
-                    id: '00000000-0000-0000-0000-80000000000',
-                    vernacular: 'Tomates',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-90000000000',
-                    vernacular: 'Pimientos',
-                  },
-                  {
-                    id: '00000000-0000-0000-0001-00000000000',
-                    vernacular: 'Lechuga',
-                  },
-                ],
-              },
-              {
-                id: '13000000-0000-0000-0000-000000000000',
-                agendaId,
-                date: this._daysAfterMonday(1), // current week's Monday +1
-                action: 'irrigation',
-                crops: [
-                  {
-                    id: '00000000-0000-0000-0000-80000000000',
-                    vernacular: 'Tomates',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-90000000000',
-                    vernacular: 'Pimientos',
-                  },
-                  {
-                    id: '00000000-0000-0000-0001-00000000000',
-                    vernacular: 'Lechuga',
-                  },
-                ],
-              },
-              // life cycle
-              {
-                id: '14000000-0000-0000-0000-000000000000',
-                agendaId,
-                date: this._daysAfterMonday(0), // current week's Monday
-                action: 'seeding',
-                crops: [
-                  {
-                    id: '00000000-0000-0000-0000-10000000000',
-                    vernacular: 'Lechuga hoja de roble',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-20000000000',
-                    vernacular: 'Espinacas',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-30000000000',
-                    vernacular: 'Col Lombarda',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-40000000000',
-                    vernacular: 'Remolacha',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-50000000000',
-                    vernacular: 'Nabo Chino',
-                  },
-                ],
-              },
-              {
-                id: '15000000-0000-0000-0000-000000000000',
-                agendaId,
-                date: this._daysAfterMonday(1), // current week's Monday +1
-                action: 'blossom',
-                crops: [
-                  {
-                    id: '00000000-0000-0000-0000-60000000000',
-                    vernacular: 'White Ghost Pepper Naga Jolokia',
-                  },
-                  {
-                    id: '00000000-0000-0000-0000-70000000000',
-                    vernacular: 'Bell Pepper',
-                  },
-                ],
-              },
-              {
-                id: '16000000-0000-0000-0000-000000000000',
-                agendaId,
-                date: this._daysAfterMonday(7), // current week's Monday +7 -> next Week's Monday
-                action: 'harvest',
-                crops: [
-                  {
-                    id: '00000000-0000-0000-0001-10000000000',
-                    vernacular: 'Zanahorias',
-                  },
-                ],
-              },
-            ],
+            name: agendaId === '00000000-0000-0000-0000-000000000001' ? 'Agenda 1' : 'Agenda 2',
+            municipalityId: '00000000-0000-0000-0000-000000000000',
+            seedingSeason: 'winter',
+            crops: [],
           });
         }),
       )
@@ -268,9 +143,9 @@ export class Agenda {
     }, 100);
   }
 
-  protected getCurrentWeekTasks(day: Date): GardenTask[] {
-    return this.agenda()!.gardenTasks.filter((task) => sameDate(task.date, day));
-  }
+  // protected getCurrentWeekTasks(day: Date): GardenTask[] {
+  // return this.agenda()!.gardenTasks.filter((task) => sameDate(task.date, day));
+  // }
 
   // UI utils
 

@@ -1,44 +1,55 @@
 type Agenda = {
-  id: string; // guuid
-  title: string;
-  created: string; // agenda's TODAY Date
-  seedingSeason: string; // Season
-  userId: string; // FK -> 1 user has many agendas
-  gardenTasks: GardenTask[]; // DAPI DTO
+  id: string;
+  created: string;
+  // PAYLOAD
+  name: string;
+  municipalityId: string; // 1 agenda per Municipality
+  cropIds: string; // serialized (all share the same season)
+  userId: string; // FIXME: [API reads JWT] FK -> 1 user has many agendas
 };
 
-type GardenTask = {
-  id: string; // guuid
-  date: Date;
-  action: GardenAction;
-  crops: Crop[]; // API DTO
-  agendaId: string; // FK -> 1 agenda has many tasks
-};
+// FK Models
+////
 
+// depending on clima the same species has diff actions
 type Crop = {
-  id: string; // guuid
-  species: string;
   kc: string;
   clima: string;
-  daysToHarvest: string;
-  irrigation: string;
-  seedingSeason: string;
+  // DTO
+  species: string;
+  // datasrc
+  id: string;
+  name: string; // cultivar
+  // action: seeding
+  seedingSeason: string; // RED
   seedingInit: string;
   seedingEnd: string;
-  seedBed: boolean;
-  thinning: boolean;
-  harvestSeason: string;
+  hasSeedBed: boolean; // badge
+  hasThinning: boolean; // badge
+  // action: harvest
+  harvestSeason: string; // GREEN
   harvestInit: string;
   harvestEnd: string;
-  vernacular: string; // DTO API Locale
-  cultivar: string; // DTO API Locale
-  gardenTaskId: string; // FK -> 1 GardenTask has many Crops
+  daysToHarvest: string;
+  // action: irrigation
+  irrigation: string; // BLUE
 };
 
-type GardenAction = 'irrigation' | 'seeding' | 'harvest';
+type Municipality = {
+  country: string;
+  lat: string;
+  lon: string;
+  codeState: string;
+  codeCounty: string;
+  codeMunicipality: string;
+  codeControl?: string;
+  // datasrc
+  id: string;
+  name: string;
+  clima: string;
+  seasons: string[];
+};
 
-export type { Agenda, GardenAction, GardenTask };
+type GardenAction = 'irrigation' | 'seeding' | 'harvest'; // FIXME: remove?
 
-/*
- * VALIDATIONS TODO:
- */
+export type { Agenda, Crop, GardenAction, Municipality };

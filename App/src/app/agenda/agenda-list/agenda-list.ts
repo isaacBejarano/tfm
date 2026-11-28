@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { AgendaPayload, DtoAgenda } from '@agenda/agenda-dto.type';
+import { AgendaDto, AgendaPayload } from '@agenda/agenda-dto.type';
 import { Btn } from '@app/shared/components/btn';
 import { GUID_EMPTY } from '@app/shared/constants/guuid-unit';
 import { LanguageService } from '@shared/services/lang.service';
@@ -41,8 +41,8 @@ export class AgendaList {
   // FIXME: get real Agenda by User Id & remove MOCKS
   private readonly _guidMock = GUID_EMPTY.slice(0, GUID_EMPTY.length - 1);
   // TODO:
-  protected readonly agendas = signal<DtoAgenda[]>([]);
-  // protected readonly agendas = signal<DtoAgenda[]>([
+  protected readonly agendas = signal<AgendaDto[]>([]);
+  // protected readonly agendas = signal<AgendaDto[]>([
   //   {
   //     id: this._guidMock + '1',
   //     created: new Date().toISOString(), // ~today

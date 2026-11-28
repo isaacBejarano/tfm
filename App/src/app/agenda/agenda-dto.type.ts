@@ -1,7 +1,24 @@
-import { Agenda } from '@agenda/agenda-model.type';
+import { Agenda, Crop, Municipality } from '@agenda/agenda-model.type';
 
-type AgendaPayload = Pick<Agenda, 'title'>;
+// Payloads
 
-type DtoAgenda = Agenda;
+type AgendaPayload = Omit<Agenda, 'id' | 'created' | 'userId'>;
 
-export type { AgendaPayload, DtoAgenda };
+// DTO
+
+type AgendaDto = Omit<Agenda, 'cropIds' | 'userId'> & {
+  seedingSeason: string;
+  crops: CropDto[];
+};
+
+type CropDto = Omit<Crop, 'id' | 'kc' | 'clima'>;
+
+// datasrc
+
+type AgendaDataSrc = Omit<AgendaDto, 'crops'>;
+
+type CropDataSrc = Pick<Crop, 'id' | 'name'>;
+
+type MunicipalityDataSrc = Pick<Municipality, 'id' | 'name' | 'clima' | 'seasons'>;
+
+export type { AgendaDataSrc, AgendaDto, AgendaPayload, CropDataSrc, MunicipalityDataSrc };

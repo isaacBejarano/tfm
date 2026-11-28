@@ -1,4 +1,4 @@
-Species,Kc,Clima,Days_To_Harvest,Irrigation,Seeding_Season,Seeding_Init,Seeding_End,Seedbed,Thinning,Harvest_Season,Harvest_Init,Harvest_End
+Species,Kc,Clima,Days_To_Harvest,Irrigation,Seeding_Season,Seeding_Init,Seeding_End,Has_SeedBed,Has_Thinning,Harvest_Season,Harvest_Init,Harvest_End
 Daucus Carota,"1,05",BSh,150,2,summer,jul,sep,FALSE,TRUE,fall,oct,dec
 Daucus Carota,"1,05",BSh,150,2,fall,oct,nov,FALSE,TRUE,winter,jan,feb
 Daucus Carota,"1,05",BSk,150,2,summer,jul,sep,FALSE,TRUE,fall,oct,dec

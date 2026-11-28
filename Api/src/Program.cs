@@ -26,10 +26,10 @@ var builder = WebApplication.CreateBuilder(args);
 // IServiceCollection chains
 builder.Services
   // IoC containers
-  .AddScoped<IUserRepositoryService, UserRepositoryService>()
   .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>()
-  .AddScoped<ICropRepositoryService, CropRepositoryService>()
   .AddScoped<IVernacularRepositoryService, VernacularRepositoryService>()
+  .AddScoped<ICropRepositoryService, CropRepositoryService>()
+  .AddScoped<IUserRepositoryService, UserRepositoryService>()
   // DB ctx
   .AddDbContext<SessionContext>()
   // Cache - Logic Limit (100%) -> Inject 'IMemoryCache'
@@ -181,10 +181,10 @@ api.MapControllers();
 
 
 // 6. API SEEDING (order matters) ////
-api.SeedUser();
 api.SeedMunicipality();
 api.SeedVernacular();
 api.SeedCrop();
+api.SeedUser();
 
 // 7. RUN ////
 api.Run();

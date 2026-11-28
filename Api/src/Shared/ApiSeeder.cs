@@ -294,14 +294,13 @@ public static class ApiSeeder {
                 SeedingSeason = csv.SeedingSeason,
                 SeedingInit = csv.SeedingInit,
                 SeedingEnd = csv.SeedingEnd,
-                SeedBed = csv.SeedBed,
-                Thinning = csv.Thinning,
+                HasSeedBed = csv.HasSeedBed,
+                HasThinning = csv.HasThinning,
                 HarvestSeason = csv.HarvestSeason,
                 HarvestInit = csv.HarvestInit,
                 HarvestEnd = csv.HarvestEnd,
                 //
                 Id = Guid.CreateVersion7(),
-                GardenTaskId = Guid.Empty, // FK
                 Created = DateTimeOffset.UtcNow
               };
 

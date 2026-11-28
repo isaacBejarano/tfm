@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Api.Migrations
 {
     [DbContext(typeof(SessionContext))]
-    [Migration("20261127022155_Crop_and_Vernacular")]
-    partial class Crop_and_Vernacular
+    [Migration("20261128233004_Agenda")]
+    partial class Agenda
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,40 @@ namespace Api.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("Api.Models.Agenda", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("Archived")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.PrimitiveCollection<Guid[]>("CropIds")
+                        .IsRequired()
+                        .HasColumnType("uuid[]");
+
+                    b.Property<Guid>("MunicipalityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("Updated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tfm_agendas");
+                });
 
             modelBuilder.Entity("Api.Models.Crop", b =>
                 {
@@ -45,9 +79,6 @@ namespace Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("GardenTaskId")
-                        .HasColumnType("uuid");
-
                     b.Property<string>("HarvestEnd")
                         .IsRequired()
                         .HasColumnType("text");
@@ -60,15 +91,17 @@ namespace Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool>("HasSeedBed")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("HasThinning")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Irrigation")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Kc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SeedBed")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -85,10 +118,6 @@ namespace Api.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Species")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Thinning")
                         .IsRequired()
                         .HasColumnType("text");
 

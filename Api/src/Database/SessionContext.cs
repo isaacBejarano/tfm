@@ -9,8 +9,9 @@ public class SessionContext(IConfiguration config) : DbContext {
       => ctxOpts.UseNpgsql(config.GetConnectionString("Postgres"));
 
   // DB ENTITIES
-  public DbSet<User> Users { get; set; }
   public DbSet<Municipality> Municipalities { get; set; }
-  public DbSet<Crop> Crops { get; set; }
   public DbSet<Vernacular> Vernaculars { get; set; }
+  public DbSet<Crop> Crops { get; set; }
+  public DbSet<Agenda> Agendas { get; set; }
+  public DbSet<User> Users { get; set; }
 }

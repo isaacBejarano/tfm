@@ -1,23 +1,23 @@
 import { Component, DestroyRef, inject, OnInit, output, Signal, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { disabled, form, FormField, maxLength, required } from '@angular/forms/signals';
+import { form, FormField, maxLength, required } from '@angular/forms/signals';
 import { BehaviorSubject, distinctUntilChanged, filter, tap } from 'rxjs';
 
-import { AgendaPayload } from '@agenda/agenda-dto.type';
-import { Agenda } from '@agenda/agenda-model.type';
+import { AgendaPayload, CropDataSrc, MunicipalityDataSrc } from '@agenda/agenda-dto.type';
 import { Season } from '@agenda/agenda.enum';
 import { AgendaService } from '@agenda/agenda.service';
+import { SnackbarService } from '@common/snackbar/snackbar.service';
 import { Btn } from '@shared/components/btn';
+import { MultiOptionSelector } from '@shared/components/multiselector';
 import { OptionSelector } from '@shared/components/selector';
+import { LanguageService } from '@shared/services/lang.service';
 import { Store, StoreService } from '@shared/services/store.service';
 import { validationBorder } from '@shared/utils/form-field.util';
-import { CropDataSrc, MunicipalityDataSrc } from '../agenda-datasrc';
-// TODO: cerate barrels to import all files from @agenda for example
 
 @Component({
   selector: 'app-agenda-form',
   templateUrl: './agenda-form.html',
-  imports: [OptionSelector, Btn, FormField],
+  imports: [OptionSelector, MultiOptionSelector, Btn, FormField],
   styles: `
     :host {
       display: block;
@@ -29,9 +29,9 @@ export class AgendaForm implements OnInit {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _storeSrv = inject(StoreService);
   private readonly _agendaSrv = inject(AgendaService);
+  private readonly _snackbarSrv = inject(SnackbarService);
+  protected readonly languageSrv = inject(LanguageService);
 
-  // FIXME: persite datasrc en memoria (STORE)
-  protected readonly hasId = signal(false); // router
   protected uncomputableIds: string[] = [];
   protected readonly municipalities = toSignal<MunicipalityDataSrc[], []>(
     this._agendaSrv.municipalityList().pipe(
@@ -43,7 +43,7 @@ export class AgendaForm implements OnInit {
   );
   protected readonly showCropSelector = signal(false);
   protected readonly crops = signal<CropDataSrc[]>([]);
-  protected get getSeason(): number {
+  protected getSeason(): number {
     const toMonth = new Date().getMonth() + 1;
     return toMonth < 4
       ? Season.Winter
@@ -54,20 +54,11 @@ export class AgendaForm implements OnInit {
           : Season.Fall;
   }
 
-  // TODO: in memory STORE save
-
   // MODEL
-  private readonly _defaultAgenda = signal<
-    Omit<Agenda, 'userId' | 'created'> & { municipalityId: string; cropIds: string }
-  >({
-    id: '',
-    title: '',
+  private readonly _defaultAgenda = signal<AgendaPayload>({
+    name: '',
     municipalityId: '',
     cropIds: '', // serialized
-    seedingSeason: Season[this.getSeason],
-    // userId: '', API will
-    // created: '', // API will
-    gardenTasks: [],
   });
 
   constructor() {
@@ -79,13 +70,9 @@ export class AgendaForm implements OnInit {
 
   // FORM
   protected readonly form = form(this._defaultAgenda, (field) => {
-    // seedingSeason
-    // TODO: auto input text Season
-    required(field.seedingSeason, { message: "El campo 'Estación ' es obligatorio." });
-    disabled(field.seedingSeason);
-    // title
-    required(field.title, { message: "El campo 'Título' es obligatorio." });
-    maxLength(field.title, 50); // Adds MAX_LENGTH property to HTML
+    // name
+    required(field.name, { message: "El campo 'Título' es obligatorio." });
+    maxLength(field.name, 50); // Adds MAX_LENGTH property to HTML
     // municipalityId
     required(field.municipalityId, { message: "El campo 'Municipio' es obligatorio." });
     // cropIds
@@ -127,8 +114,7 @@ export class AgendaForm implements OnInit {
     e.preventDefault();
 
     if (this.form().invalid()) {
-      this.form.seedingSeason().markAsDirty();
-      this.form.title().markAsDirty();
+      this.form.name().markAsDirty();
       this.form.municipalityId().markAsDirty();
       this.form.cropIds().markAsDirty();
       // ...
@@ -140,30 +126,57 @@ export class AgendaForm implements OnInit {
 
   // custom selector
   protected setMunicipality(id: string) {
-    console.error(id);
-    this.form.municipalityId().controlValue.set(id);
-    this.showCropSelector.set(id !== '');
+    if (id === '') {
+      this._snackbarSrv
+        .setIcon('icon-info')
+        .setMsg('No hay datos climáticos para este municipio')
+        .notify()
+        .during(2500);
 
+      this.showCropSelector.set(false);
+    }
+
+    this.form.municipalityId().controlValue.set(id);
     const municipalitiy: MunicipalityDataSrc | null =
       this.municipalities().find((m) => m.id === id) ?? null;
 
-    if (municipalitiy) {
-      const season: string = Season[this.getSeason].toLowerCase();
-      const payload = {
-        clima: municipalitiy.clima,
-        season: municipalitiy.seasons.includes(season) ? season : '',
-      };
+    if (!municipalitiy) {
+      this.form.cropIds().controlValue.set('');
+      return;
+    }
 
-      this._agendaSrv
-        .cropList(payload)
-        .pipe(tap((crops) => this.crops.set(crops)))
-        .subscribe(); // 1-time subs
-    } else this.form.cropIds().controlValue.set('');
-    // TODO: NORE: There's only Carrot to seed in Fall
+    const season: string = Season[this.getSeason()].toLowerCase();
+    const payload = {
+      clima: municipalitiy.clima,
+      season: municipalitiy.seasons.includes(season) ? season : '',
+    };
+
+    this._agendaSrv
+      .cropList(payload)
+      .pipe(
+        tap((crops) => {
+          if (crops.count === 0) {
+            const seasonES = this.languageSrv.toLangSeason('es', this.getSeason());
+
+            this._snackbarSrv
+              .setIcon('icon-info')
+              .setMsg(`En ${seasonES.toLowerCase()}, no hay cultivos para '${municipalitiy.name}'`)
+              .notify()
+              .during(2500);
+
+            this.form.cropIds().controlValue.set('');
+            this.form.municipalityId().controlValue.set('');
+            this.showCropSelector.set(false);
+          } else {
+            this.crops.set(crops.items);
+            this.showCropSelector.set(true);
+          }
+        }),
+      )
+      .subscribe(); // 1-time subs
   }
 
   protected setCrop(ids: string) {
-    console.warn('seting crop...', ids);
-    this.form.cropIds().controlValue.set(ids);
+    this.form.cropIds().value.set(ids);
   }
 }

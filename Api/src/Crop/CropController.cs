@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.OpenApi;
 
 namespace Api.Controllers;
@@ -11,8 +10,7 @@ namespace Api.Controllers;
 public class CropController(
   // DI
   ICropRepositoryService _cropRepoSrv,
-  IVernacularRepositoryService _vernacularRepoSrv,
-  IMemoryCache _cache
+  IVernacularRepositoryService _vernacularRepoSrv
   ) : ControllerBase {
   // GET api/crops
   [HttpPost]
@@ -38,27 +36,10 @@ public class CropController(
     // RES
     if (entities.Length > 0) {
       items = [.. entities.Select(crop => {
-          Vernacular? _vernacular = related.FirstOrDefault(r => r.Species == crop.Species && r.Locale == Country.ES.GetDisplayName());
+          Vernacular? _vernacular = related.FirstOrDefault(vernacular =>
+            vernacular.Species == crop.Species && vernacular.Locale == Country.ES.GetDisplayName());
 
-          return new CropDataSrc(
-            Id: crop.Id,
-            Species : crop.Species,
-            Kc : crop.Kc,
-            Clima : crop.Clima,
-            DaysToHarvest : crop.DaysToHarvest,
-            Irrigation : crop.Irrigation,
-            SeedingSeason : crop.SeedingSeason,
-            SeedingInit : crop.SeedingInit,
-            SeedingEnd : crop.SeedingEnd,
-            SeedBed : crop.SeedBed,
-            Thinning : crop.Thinning,
-            HarvestSeason : crop.HarvestSeason,
-            HarvestInit : crop.HarvestInit,
-            HarvestEnd : crop.HarvestEnd,
-            // GardenTaskId : crop.GardenTaskId,
-            Name: _vernacular?.VernacularName ?? "",
-            Cultivar: _vernacular?.Cultivar ?? ""
-          );
+          return new CropDataSrc(Id: crop.Id, Name: _vernacular?.Cultivar ?? "");
         })];
     }
 

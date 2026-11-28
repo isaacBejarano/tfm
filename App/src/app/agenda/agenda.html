@@ -17,7 +17,7 @@
 
       <span class="block max-w-[235px] md:max-w-[305px] lg:max-xl-[165px] text-2xl">
         <span class="text-green-500 truncate">
-          {{ _agenda.title }}
+          {{ _agenda.name }}
         </span>
         -
         <span class="text-mauve-400 truncate">
@@ -71,12 +71,12 @@
     <!-- task / day (cards) -->
     <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-7 gap-4">
       @for (day of currentWeekGrid(); track day.getTime()) {
-        @let currentWeekTasks = getCurrentWeekTasks(day);
+        <!-- @let currentWeekTasks = getCurrentWeekTasks(day); -->
 
         <div
           class="p-3 rounded-xl shadow-lg"
+          /* currentWeekTasks.some((task) => task?.action) ? 'bg-green-600/5' : '', */
           [class]="[
-            currentWeekTasks.some((task) => task?.action) ? 'bg-green-600/5' : '',
             sameDate(day, _today) ? 'border-blue-500/50' : 'border-green-700/15',
             sameDate(day, _today) ? 'border-2' : 'border-1',
             sameDate(day, _today) ? 'shadow-blue-900/15' : 'shadow-green-900/15',
@@ -103,8 +103,8 @@
 
           <!-- TASKS -->
           <ul class="flex flex-col gap-4">
-            @for (task of currentWeekTasks; track task.id) {
-              <li [class]="getColor(task.action)">
+            <!-- @for (task of currentWeekTasks; track task.id) { -->
+            <!-- <li [class]="getColor(task.action)">
                 <span class="block font-bold uppercase mb-1">
                   {{ getIcon(task.action) }}
                   {{ languageSrv.toLangGardenAction('es', task.action) }}
@@ -114,10 +114,10 @@
                     <li class="list-disc font-extralight">{{ crop.vernacular }}</li>
                   }
                 </ul>
-              </li>
-            } @empty {
-              <li class="text-mauve-300/75 italic text-left">Ninguna tarea programada para hoy</li>
-            }
+              </li> -->
+            <!-- } @empty { -->
+            <li class="text-mauve-300/75 italic text-left">Ninguna tarea programada para hoy</li>
+            <!-- } -->
           </ul>
         </div>
       }

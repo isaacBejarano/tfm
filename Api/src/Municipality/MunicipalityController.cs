@@ -37,15 +37,8 @@ public class MunicipalityController(
             new MunicipalityDataSrc(
               Id: municipality.Id,
               Name: municipality.Name,
-              // Country: municipality.Country,
               Clima: municipality.Clima,
-              Seasons: municipality.Seasons,
-              Lat: municipality.Lat,
-              Lon: municipality.Lon
-              // CodeState: municipality.CodeState,
-              // CodeCounty: municipality.CodeCounty,
-              // CodeMunicipality: municipality.CodeMunicipality,
-              // CodeControl: municipality.CodeControl
+              Seasons: municipality.Seasons
             )
           )];
       }

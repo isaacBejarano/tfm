@@ -10,20 +10,22 @@ namespace Api.Models;
 [PrimaryKey(nameof(Id))]
 public class Crop : Audit {
   public required Guid Id { get; set; } // Guid.CreateVersion7()
-  public required string Species { get; set; }
   public required string Kc { get; set; }
   public required string Clima { get; set; } // Enum Clima
-  public required string DaysToHarvest { get; set; }
-  public required string Irrigation { get; set; }
+  public required string Species { get; set; }
+  // action: seeding
   public required string SeedingSeason { get; set; }
   public required string SeedingInit { get; set; }
   public required string SeedingEnd { get; set; }
-  public required string SeedBed { get; set; }
-  public required string Thinning { get; set; }
+  public required bool HasSeedBed { get; set; }
+  public required bool HasThinning { get; set; }
+  // action: harvest
   public required string HarvestSeason { get; set; }
   public required string HarvestInit { get; set; }
   public required string HarvestEnd { get; set; }
-  public required Guid GardenTaskId { get; set; } // FK -> 1 GardenTask has many Crops
+  public required string DaysToHarvest { get; set; }
+  // action: irrigation
+  public required string Irrigation { get; set; }
 }
 
 [CsvRecord]
@@ -45,9 +47,9 @@ public partial class CsvCrop {
   [CsvColumn(Index = 7)]
   public string SeedingEnd { get; set; } = "";
   [CsvColumn(Index = 8)]
-  public string SeedBed { get; set; } = "";
+  public bool HasSeedBed { get; set; } = false;
   [CsvColumn(Index = 9)]
-  public string Thinning { get; set; } = "";
+  public bool HasThinning { get; set; } = false;
   [CsvColumn(Index = 10)]
   public string HarvestSeason { get; set; } = "";
   [CsvColumn(Index = 11)]
@@ -62,7 +64,7 @@ public partial class CsvCrop {
 public class Vernacular : Audit {
   public required Guid Id { get; set; } // Guid.CreateVersion7()
   public required string Species { get; set; }
-  public required string VernacularName { get; set; }
+  public required string VernacularName { get; set; } // for filtering future catalogue
   public required string Cultivar { get; set; }
   public required string Locale { get; set; }
 }

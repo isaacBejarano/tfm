@@ -22,6 +22,40 @@ namespace Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Api.Models.Agenda", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("Archived")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.PrimitiveCollection<Guid[]>("CropIds")
+                        .IsRequired()
+                        .HasColumnType("uuid[]");
+
+                    b.Property<Guid>("MunicipalityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset?>("Updated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tfm_agendas");
+                });
+
             modelBuilder.Entity("Api.Models.Crop", b =>
                 {
                     b.Property<Guid>("Id")
@@ -42,9 +76,6 @@ namespace Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("GardenTaskId")
-                        .HasColumnType("uuid");
-
                     b.Property<string>("HarvestEnd")
                         .IsRequired()
                         .HasColumnType("text");
@@ -57,15 +88,17 @@ namespace Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool>("HasSeedBed")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("HasThinning")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Irrigation")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Kc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SeedBed")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -82,10 +115,6 @@ namespace Api.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Species")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Thinning")
                         .IsRequired()
                         .HasColumnType("text");
 

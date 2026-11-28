@@ -8,16 +8,10 @@ namespace Api.Models;
 [PrimaryKey(nameof(Id))]
 public class Agenda : Audit {
   public required Guid Id { get; set; } // Guid.CreateVersion7()
-  public required string Title { get; set; }
-  public required string SeasonStart { get; set; }
+  public required string Name { get; set; }
+  public required Guid MunicipalityId { get; set; } // FK -> 1 Municipality in many Agendas
   public required Guid UserId { get; set; } // FK -> 1 User has many Agendas
+  public required Guid[] CropIds { get; set; } // FK -> 1 Crop in any Agenda
 }
 
-[Table("tfm_tasks")]
-[PrimaryKey(nameof(Id))]
-public class GardenTask : Audit {
-  public required Guid Id { get; set; } // Guid.CreateVersion7()
-  public required DateTimeOffset Date { get; set; }
-  public required string Action { get; set; } // Enum GardenAction
-  public required Guid AgendaId { get; set; } // FK -> 1 Agenda has many GardenTasks
-}
+// TODO: AGENDA PAYLOAD VALIDATIONS

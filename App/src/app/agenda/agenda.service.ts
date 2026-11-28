@@ -2,9 +2,9 @@ import { HttpClient, HttpStatusCode } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { filter, map, Observable } from 'rxjs';
 
-import { CropDataSrc, MunicipalityDataSrc } from '@app/agenda/agenda-datasrc';
 import { ResponseDto } from '@app/shared/types/dto.type';
 import { WebService } from '@shared/services/web.service';
+import { CropDataSrc, MunicipalityDataSrc } from './agenda-dto.type';
 
 @Service()
 export class AgendaService {
@@ -30,7 +30,7 @@ export class AgendaService {
       );
   }
 
-  cropList(payload: { clima: string; season: string }): Observable<CropDataSrc[]> {
+  cropList(payload: { clima: string; season: string }): Observable<ResponseDto<CropDataSrc>> {
     return this._http
       .post<ResponseDto<CropDataSrc>>(this._webSrv.API.get() + '/crops', payload, {
         responseType: 'json',
@@ -40,8 +40,7 @@ export class AgendaService {
         filter((res) => res.status === HttpStatusCode.Ok),
         map((res) => res.body),
         filter((body) => body !== null),
-        filter((dto) => dto.count > 0),
-        map((dto) => dto.items),
+        map((dto) => dto),
       );
   }
 }
