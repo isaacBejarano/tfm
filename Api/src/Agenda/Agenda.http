@@ -1,9 +1,79 @@
-@Api = https://api.open-meteo.com/v1
+@Api = https://localhost:7247/api/v1
 
-@POI_Esparreguera = latitude=41.5381&longitude=1.8702
+
+
+### POST "/auth" - Login (SEED ADMIN 11; Role 'Admin')
+POST {{Api}}/auth
+Content-Type: application/json
+
+{
+  "email":"{{$dotenv USER_11_EMAIL}}",
+  "password":"{{$dotenv USER_11_PASS}}"
+}
+
+
+### POST "/auth" - Login (SEED USER 1; Role 'User')
+POST {{Api}}/auth
+Content-Type: application/json
+
+{
+  "email":"{{$dotenv USER_1_EMAIL}}",
+  "password":"{{$dotenv USER_1_PASS}}"
+}
+
+
+
+### POST "/agendas"
+###################
+
+
+
+@MunicipalityBarcelona = 01a22484-c995-74e1-8b80-5a84f99f68c1
+
+
+### POST "/agendas" - Role 'Admin' -> Forbidden 403
+@TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2U5ZS04NTAxLWNmNzdmOTRhYzBiMCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjI0ZWYtMDljYS03NTc1LThlMDAtY2RjY2YyNGQ2MTYxIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTU5MTU5NzUsImV4cCI6MTc5NTkxNjg3NSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.pno54q7dd6gYxNIHCqSCB_285n8q6qCvHJIRktzQleo
+
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenAdmin}}
+
+{
+  "Name":"Agenda TEST",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
+}
+
+
+### POST "/agendas" - Role 'User' -> OK 200
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMjRlZi1jYjBlLTczOTctYmZkZC1hNzY3YjQ2Y2E1MWQiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk1OTE2MDI0LCJleHAiOjE3OTU5MTY5MjQsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.Be8rQN4H6O1Zh20G9C-GSUw6TifZJsPZQSnxn2NYh0w
+
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
+
+{
+  "Name":"Agenda TEST",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
+}
+
+
+# TODO: NEW AGENDA + Payload Validation
+
+
+
+### GET "/forecast"
+###################
+
+
+
+@OpenMeteo = https://api.open-meteo.com/v1
+# @POI_Esparreguera = latitude=41.5381&longitude=1.8702
+
 
 ### GET "/forecast"
 ################
 
-GET {{Api}}/forecast?{{POI_Esparreguera}}&daily=et0_fao_evapotranspiration,precipitation_sum&timezone=Europe%2FBerlin
-Content-Type: application/json
+# GET {{Api}}/forecast?{{POI_Esparreguera}}&daily=et0_fao_evapotranspiration,precipitation_sum&timezone=Europe%2FBerlin
+# Content-Type: application/json

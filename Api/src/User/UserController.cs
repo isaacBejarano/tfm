@@ -327,5 +327,3 @@ public class UserController(
     return StatusCode(StatusCodes.Status200OK, dto);
   }
 }
-
-// TODO: Create entity AGENDA (many Agendas to 1 User) + migrate DB + return a DtoUserWithAgenda

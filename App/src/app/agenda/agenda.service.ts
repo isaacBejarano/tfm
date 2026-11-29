@@ -4,7 +4,7 @@ import { filter, map, Observable } from 'rxjs';
 
 import { ResponseDto } from '@app/shared/types/dto.type';
 import { WebService } from '@shared/services/web.service';
-import { CropDataSrc, MunicipalityDataSrc } from './agenda-dto.type';
+import { AgendaPayload, CropDataSrc, MunicipalityDataSrc } from './agenda-dto.type';
 
 @Service()
 export class AgendaService {
@@ -42,5 +42,12 @@ export class AgendaService {
         filter((body) => body !== null),
         map((dto) => dto),
       );
+  }
+
+  agendaNew(payload: AgendaPayload) {
+    return this._http.post<ResponseDto<Object>>(this._webSrv.API.get() + '/agendas', payload, {
+      responseType: 'json',
+      observe: 'response',
+    });
   }
 }

@@ -36,11 +36,11 @@ public class CropController(
     // RES
     if (entities.Length > 0) {
       items = [.. entities.Select(crop => {
-          Vernacular? _vernacular = related.FirstOrDefault(vernacular =>
-            vernacular.Species == crop.Species && vernacular.Locale == Country.ES.GetDisplayName());
+        Vernacular? _vernacular = related.FirstOrDefault(vernacular =>
+          vernacular.Species == crop.Species && vernacular.Locale == Country.ES.GetDisplayName());
 
           return new CropDataSrc(Id: crop.Id, Name: _vernacular?.Cultivar ?? "");
-        })];
+      })];
     }
 
 

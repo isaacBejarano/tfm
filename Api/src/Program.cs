@@ -29,6 +29,7 @@ builder.Services
   .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>()
   .AddScoped<IVernacularRepositoryService, VernacularRepositoryService>()
   .AddScoped<ICropRepositoryService, CropRepositoryService>()
+  .AddScoped<IAgendaRepositoryService, AgendaRepositoryService>()
   .AddScoped<IUserRepositoryService, UserRepositoryService>()
   // DB ctx
   .AddDbContext<SessionContext>()

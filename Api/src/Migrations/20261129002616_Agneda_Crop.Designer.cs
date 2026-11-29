@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Api.Migrations
 {
     [DbContext(typeof(SessionContext))]
-    [Migration("20261128233004_Agenda")]
-    partial class Agenda
+    [Migration("20261129002616_Agneda_Crop")]
+    partial class Agneda_Crop
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -37,9 +37,9 @@ namespace Api.Migrations
                     b.Property<DateTimeOffset>("Created")
                         .HasColumnType("timestamp with time zone");
 
-                    b.PrimitiveCollection<Guid[]>("CropIds")
+                    b.Property<string>("CropIds")
                         .IsRequired()
-                        .HasColumnType("uuid[]");
+                        .HasColumnType("text");
 
                     b.Property<Guid>("MunicipalityId")
                         .HasColumnType("uuid");

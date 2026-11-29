@@ -2,12 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { AgendaDto, AgendaPayload } from '@agenda/agenda-dto.type';
+import { AgendaForm } from '@agenda/agenda-form/agenda-form';
+import { AgendaService } from '@agenda/agenda.service';
 import { Btn } from '@app/shared/components/btn';
 import { GUID_EMPTY } from '@app/shared/constants/guuid-unit';
 import { LanguageService } from '@shared/services/lang.service';
 import { checkGuidv7 } from '@shared/utils/params.util';
-import { AgendaForm } from '../agenda-form/agenda-form';
-// TODO: cerate barrels to import all files from @agenda for example
+import { debounceTime, tap } from 'rxjs';
 
 @Component({
   selector: 'app-agenda-list',
@@ -25,7 +26,7 @@ export class AgendaList {
   // DI
   private readonly _router = inject(Router);
   readonly languageSrv = inject(LanguageService);
-  // readonly _agendaSrv = inject(AgendaService);
+  readonly _agendaSrv = inject(AgendaService);
 
   // CTRL
   ////
@@ -70,10 +71,14 @@ export class AgendaList {
     setTimeout(() => this.formNew.update((open) => !open), 250);
   }
 
-  // TODO:
   protected onCreate(payload: AgendaPayload) {
     console.table(payload);
-    // this._agendaSrv.profileCreate(payload).subscribe(); // 1-time susbs
-    // setTimeout(() => this.formNew.set(false), 250);
+    this._agendaSrv
+      .agendaNew(payload)
+      .pipe(
+        debounceTime(250),
+        tap(() => this.formNew.set(false)),
+      )
+      .subscribe(); // 1-time susbs
   }
 }
