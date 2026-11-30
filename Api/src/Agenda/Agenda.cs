@@ -13,5 +13,3 @@ public class Agenda : Audit {
   public required string CropIds { get; set; } // FK -> 1 Crop in any Agenda
   public required Guid UserId { get; set; } // FK -> 1 User has many Agendas
 }
-
-// TODO: AGENDA PAYLOAD VALIDATIONS

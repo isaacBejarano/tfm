@@ -2,22 +2,25 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.OpenApi;
 
 namespace Api.Controllers;
 
 [ApiController]
 [Route("api/v1/agendas")]
 public class AgendaController(
-  IAgendaRepositoryService _agendaRepoSrv // DI
+  // DI
+  IVernacularRepositoryService _vernacularRepoSrv,
+  ICropRepositoryService _cropRepoSrv,
+  IAgendaRepositoryService _agendaRepoSrv
   ) : ControllerBase {
 
   // POST "/agendas"
   [HttpPost]
   [Authorize(Roles = $"{nameof(UserRole.User)}")]
-  public ActionResult<ResponseDto<object>> Signup([FromBody] AgendaPayload payload) {
-    // VALIDATION within 'AgendaPayload'  ////
-
-    // VALIDATE USER -> Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
+  public ActionResult<ResponseDto<object>> AgendaNew([FromBody] AgendaPayload payload) {
+    // VALIDATION within 'AgendaPayload'
+    // Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
     ////
 
     string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -26,13 +29,10 @@ public class AgendaController(
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
-    // DB Repo
-    ////
-
-    // payload->model
+    // DB Repo - payload->model
     Agenda model = new() {
       Name = payload.Name,
-      MunicipalityId = payload.MunicipalityId,
+      MunicipalityId = new Guid(payload.MunicipalityId),
       CropIds = payload.CropIds,
       UserId = new Guid(loggedUserId),
       Id = Guid.CreateVersion7(),
@@ -52,56 +52,80 @@ public class AgendaController(
   }
 
 
-  // TODO: GET "/agendas"
-  // [HttpGet]
-  // [Authorize(Roles = $"{nameof(UserRole.User)}")]
-  // [Authorize(Roles = $"{nameof(UserRole.Admin)}, {nameof(UserRole.Super)}")]
-  // public ActionResult<ResponseDto<UserDto>> ProfileList() {
-  //   // Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
-  //   ////
+  // GET "/agendas"
+  [HttpGet]
+  [Authorize(Roles = $"{nameof(UserRole.User)}")]
+  public ActionResult<ResponseDto<AgendaDto>> AgendaList() {
+    // Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
+    ////
 
-  //   UserRole[] lowerRoles = User.IsInRole(nameof(UserRole.Super))
-  //     ? [UserRole.Admin, UserRole.User] // Super's lower
-  //     : User.IsInRole(nameof(UserRole.Admin))
-  //     ? [UserRole.User] // Admin's lower
-  //     : [];
+    string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    if (loggedUserId == null) {
+      var modelErr = new ResponseDto<object>([], "ERROR: No se encontró el usuario.");
+      return StatusCode(StatusCodes.Status409Conflict, modelErr);
+    }
 
-  //   // DB Repo
-  //   ////
+    Vernacular[] vernaculars = [.. _vernacularRepoSrv.ReadAll()];
+    Crop[] crops = [.. _cropRepoSrv.ReadAll()];
+    Agenda[] agendas = [.. _agendaRepoSrv.ReadAllByUserId(new Guid(loggedUserId))];
 
-  //   User[] entities = [.. _userRepoSrv.ReadAllByRoles(lowerRoles)]; // clone model[]
 
-  //   // RES
-  //   ////
+    // RES
+    ////
 
-  //   // entity -> dto
-  //   UserDto[] items = [];
-  //   if (entities.Length > 0) {
-  //     items = [.. entities.Select(user =>
-  //       new UserDto(
-  //         Id: user.Id,
-  //         AgendaIds: [Guid.Empty],
-  //         Email: user.Email,
-  //         Name: user.Name,
-  //         Roles: user.Roles
-  //       )
-  //     )];
-  //   }
+    // entity -> dto
+    AgendaDto[] items = [];
 
-  //   // dto
+    if (agendas.Length > 0 && crops.Length > 0) {
+      items = [.. agendas.Select(agenda => {
+        CropDto[] _crops = [..crops
+          .Where(crop => agenda.CropIds.Contains(crop.Id.ToString()))
+          .Select(crop  =>
+            new CropDto(
+              Species: crop.Species,
+              // cultivar datarc
+              Id: crop.Id,
+              Name: vernaculars.FirstOrDefault(v => v.Species == crop.Species && v.Locale == Country.ES.GetDisplayName())?.Cultivar ?? "",
+              // action: seeding
+              SeedingSeason: crop.SeedingSeason,
+              SeedingInit: crop.SeedingInit,
+              SeedingEnd: crop.SeedingEnd,
+              HasSeedBed: crop.HasSeedBed,
+              HasThinning: crop.HasThinning,
+              // action: harvest
+              HarvestSeason: crop.HarvestSeason,
+              HarvestInit: crop.HarvestInit,
+              HarvestEnd: crop.HarvestEnd,
+              DaysToHarvest: crop.DaysToHarvest,
+              // action: irrigation
+              Irrigation :crop.Irrigation
+            )
+          )
+        ];
 
-  //   // TODO: extract to SRV utility fun (also used in Progrm.cs)
-  //   string[] userRoles = [.. lowerRoles.Select(r => r.ToString())];
-  //   var dto = new ResponseDto<UserDto>(items, "");
-  //   return StatusCode(StatusCodes.Status200OK, dto);
-  // }
+        return new AgendaDto(
+          Id: agenda.Id,
+          Created: agenda.Created,
+          Name: agenda.Name,
+          MunicipalityId: agenda.MunicipalityId,
+          SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops have the same seeson
+          Crops: _crops
+        );
+      }
+      )];
+    }
+
+    // dto
+    var dto = new ResponseDto<AgendaDto>(items, "");
+    return StatusCode(StatusCodes.Status200OK, dto);
+  }
 
 
   // TODO: GET "/agendas/:id"
   // [HttpGet("{id:Guid}")]
   // [Authorize(Roles = $"{nameof(UserRole.User)}")]
   // [Authorize(Roles = $"{nameof(UserRole.Admin)}, {nameof(UserRole.Super)}, {nameof(UserRole.User)}")]
-  // public ActionResult<ResponseDto<UserDto>> ProfileRead(Guid id) {
+  // public ActionResult<ResponseDto<UserDto>> AgendaRead(Guid id) {
   //   // VALIDATION within 'id:Guid'
   //   ////
 
@@ -160,7 +184,7 @@ public class AgendaController(
   // [HttpDelete("{id:Guid}")]
   // [Authorize(Roles = $"{nameof(UserRole.User)}")]
   // [Authorize(Roles = $"{nameof(UserRole.Admin)}, {nameof(UserRole.Super)}, {nameof(UserRole.User)}")]
-  // public ActionResult<ResponseDto<object>> ProfileDelete(Guid id) {
+  // public ActionResult<ResponseDto<object>> AgendaDelete(Guid id) {
   //   // VALIDATION within 'id:Guid'
   //   ////
 

@@ -29,11 +29,11 @@ public class MunicipalityController(
     }
     else {
       // DB Repo
-      Municipality[] entities = [.. _municipalityRepoSrv.ReadAll()]; // clone model[]
+      Municipality[] municipalities = [.. _municipalityRepoSrv.ReadAll()]; // clone model[]
 
       // RES
-      if (entities.Length > 0) {
-        items = [.. entities.Select(municipality =>
+      if (municipalities.Length > 0) {
+        items = [.. municipalities.Select(municipality =>
             new MunicipalityDataSrc(
               Id: municipality.Id,
               Name: municipality.Name,

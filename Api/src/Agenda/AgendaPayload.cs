@@ -9,7 +9,7 @@ public record AgendaPayload(
   string Name,
 
   [Required(ErrorMessage = "El campo 'Municipio' es obligatorio.")]
-  Guid MunicipalityId,
+  string MunicipalityId,
 
   [Required(ErrorMessage = "El campo 'Cultivos' es obligatorio.")]
   string CropIds // serialized

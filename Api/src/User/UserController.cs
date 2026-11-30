@@ -81,15 +81,15 @@ public class UserController(
     // DB Repo
     ////
 
-    User[] entities = [.. _userRepoSrv.ReadAllByRoles(lowerRoles)]; // clone model[]
+    User[] users = [.. _userRepoSrv.ReadAllByRoles(lowerRoles)]; // clone model[]
 
     // RES
     ////
 
     // entity -> dto
     UserDto[] items = [];
-    if (entities.Length > 0) {
-      items = [.. entities.Select(user =>
+    if (users.Length > 0) {
+      items = [.. users.Select(user =>
         new UserDto(
           Id: user.Id,
           AgendaIds: [Guid.Empty],

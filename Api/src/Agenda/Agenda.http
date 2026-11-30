@@ -55,11 +55,74 @@ Authorization: {{TokenUser}}
 {
   "Name":"Agenda TEST",
   "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7ed1-9656-e79106a67b8d"
+}
+
+
+### POST "/agendas" - Role 'User' (payload validation) -> (Name required) Bad Request 400
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmRmMS0xZjY3LTc4MDctOWIwNS00NWMyNGViODRiMDUiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDY3MTA2LCJleHAiOjE3OTYwNjgwMDYsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.RBR9V4of-aVudydSzl9l8lKxijCSjpYg2kPixfNpVb4
+
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
+
+{
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
   "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
 }
 
 
-# TODO: NEW AGENDA + Payload Validation
+### POST "/agendas" - Role 'User' (payload validation) -> (Name maxlength) Bad Request 400
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmRmMS0xZjY3LTc4MDctOWIwNS00NWMyNGViODRiMDUiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDY3MTA2LCJleHAiOjE3OTYwNjgwMDYsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.RBR9V4of-aVudydSzl9l8lKxijCSjpYg2kPixfNpVb4
+
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
+
+{
+  "Name":"Lorem ipsum dolor sit amet consectetur adipisicing elit. In veritatis odio voluptatem delectus ut temporibus culpa tenetur alias. Libero dolor officiis architecto provident quo distinctio minima autem quos eveniet laborum?",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
+}
+
+
+### POST "/agendas" - Role 'User' (payload validation) -> (CropIds required) Bad Request 400
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmRmMS0xZjY3LTc4MDctOWIwNS00NWMyNGViODRiMDUiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDY3MTA2LCJleHAiOjE3OTYwNjgwMDYsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.RBR9V4of-aVudydSzl9l8lKxijCSjpYg2kPixfNpVb4
+
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
+
+{
+  "Name":"Agenda TEST",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":""
+}
+
+
+
+### POST "/agendas" - Role 'User' (payload validation) -> (MunicipalityId required) Bad Request 400
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmRmZi01NGNkLTc2NWYtYjIxYi1jODhlMzM4NjU3ZTYiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDY4MDM3LCJleHAiOjE3OTYwNjg5MzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.cIAydBGjcJeTpR67bpzezYjTLnRM3iL6EKyBs4XrCmk
+
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
+
+{
+  "Name":"Agenda TEST",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
+}
+
+
+
+### GET "/agendas"
+##################
+
+
+
+GET {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
 
 
 
