@@ -1,6 +1,5 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
 
@@ -10,6 +9,7 @@ namespace Api.Controllers;
 [Route("api/v1/agendas")]
 public class AgendaController(
   // DI
+  IMunicipalityRepositoryService _municipalityRepoSrv,
   IVernacularRepositoryService _vernacularRepoSrv,
   ICropRepositoryService _cropRepoSrv,
   IAgendaRepositoryService _agendaRepoSrv
@@ -65,6 +65,7 @@ public class AgendaController(
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
+    Municipality[] municipalities = [.. _municipalityRepoSrv.ReadAll()];
     Vernacular[] vernaculars = [.. _vernacularRepoSrv.ReadAll()];
     Crop[] crops = [.. _cropRepoSrv.ReadAll()];
     Agenda[] agendas = [.. _agendaRepoSrv.ReadAllByUserId(new Guid(loggedUserId))];
@@ -107,7 +108,7 @@ public class AgendaController(
           Id: agenda.Id,
           Created: agenda.Created,
           Name: agenda.Name,
-          MunicipalityId: agenda.MunicipalityId,
+          MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? "",
           SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops have the same seeson
           Crops: _crops
         );

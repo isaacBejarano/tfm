@@ -1,6 +1,7 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Component, input, output, signal } from '@angular/core';
 import { FieldTree, form } from '@angular/forms/signals';
+import { checkGuidv7 } from '@shared/utils/params.util';
 
 @Component({
   selector: 'app-selector',
@@ -118,6 +119,8 @@ export class OptionSelector {
   }
 
   protected setOption(id: string) {
+    checkGuidv7(id);
+
     if (this.isUncomputableId(id)) {
       this.formSelector.id().value.set('');
       this.slectedName.set('');
@@ -136,10 +139,12 @@ export class OptionSelector {
   // AUX
 
   protected isSelected(id: string): boolean {
+    checkGuidv7(id);
     return this.formSelector.id().value() === id;
   }
 
   protected isUncomputableId(id: string): boolean {
+    checkGuidv7(id);
     return this.uncomputableIds().includes(id);
   }
 }

@@ -3,9 +3,9 @@ type Agenda = {
   created: string;
   // PAYLOAD
   name: string;
-  municipalityId: string; // 1 agenda per Municipality
+  municipalityId: string;
   cropIds: string; // serialized (all share the same season)
-  userId: string; // FIXME: [API reads JWT] FK -> 1 user has many agendas
+  userId: string; // [API reads JWT] FK -> 1 user has many agendas
 };
 
 // FK Models

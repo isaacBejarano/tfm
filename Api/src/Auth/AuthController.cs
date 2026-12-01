@@ -13,7 +13,8 @@ namespace Api.Controllers;
 public class AuthController(
   // DI
   IConfiguration _config,
-  IUserRepositoryService _userRepoSrv
+  IUserRepositoryService _userRepoSrv,
+  IAgendaRepositoryService _agendaRepoSrv
   ) : ControllerBase {
 
   // POST "/auth"
@@ -22,21 +23,16 @@ public class AuthController(
     // VALIDATION within 'UserPayloadLogin'
     ////
 
-    // DB Repo
-    ////
-
-    // payload -> model
-    User? entity = _userRepoSrv.ReadByEmail(payload.Email);
-    if (entity == null) {
+    // DB Repo (payload -> model)
+    User? user = _userRepoSrv.ReadByEmail(payload.Email);
+    if (user == null) {
       var modelErr = new ResponseDto<object>([], "Credenciales incorrectas.");
       return StatusCode(StatusCodes.Status400BadRequest, modelErr);
     }
 
-    // VALIDATE Password Hash
-    ////
-
+    // VALIDATE Password Hash  ////
     var entityHasher = new PasswordHasher<User>();
-    var entityPasswordHashVerifiy = entityHasher.VerifyHashedPassword(entity, entity.Password, payload.Password);
+    var entityPasswordHashVerifiy = entityHasher.VerifyHashedPassword(user, user.Password, payload.Password);
     if (entityPasswordHashVerifiy != PasswordVerificationResult.Success) {
       var securityErr = new ResponseDto<object>([], "Credenciales incorrectas.");
       return StatusCode(StatusCodes.Status400BadRequest, securityErr);
@@ -48,12 +44,12 @@ public class AuthController(
     // jwt claims
 
     List<Claim> claims = [
-      new Claim(ClaimTypes.NameIdentifier, entity.Id.ToString()), // entity unique PK
-      new Claim(ClaimTypes.Email, entity.Email), // entity unique prop
+      new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), // entity unique PK
+      new Claim(ClaimTypes.Email, user.Email), // entity unique prop
       new Claim(JwtRegisteredClaimNames.Jti, Guid.CreateVersion7().ToString()) // JWT own id
     ];
 
-    foreach (var role in entity.Roles) {
+    foreach (var role in user.Roles) {
       var claim = new Claim(ClaimTypes.Role, role);
       if (claim == null) continue;
       claims.Add(claim); // entity roles
@@ -75,13 +71,16 @@ public class AuthController(
     // RES
     ////
 
+    Agenda[] agendas = [.. _agendaRepoSrv.ReadAllByUserId(user.Id)];
+
+
     // entity -> dto
     UserDto item = new(
-      Id: entity.Id,
-      AgendaIds: [Guid.Empty],
-      Email: entity.Email,
-      Name: entity.Name,
-      Roles: entity.Roles
+      Id: user.Id,
+      AgendaIds: [.. agendas.Select(agenda => agenda.Id)],
+      Email: user.Email,
+      Name: user.Name,
+      Roles: user.Roles
     );
 
     // headers add jwt

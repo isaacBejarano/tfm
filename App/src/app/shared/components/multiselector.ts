@@ -1,6 +1,8 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Component, input, output, signal } from '@angular/core';
 import { FieldTree, form } from '@angular/forms/signals';
+import { cdkAutoHeight } from '@shared/utils/cdk-virtualscroll.util';
+import { checkGuidv7 } from '@shared/utils/params.util';
 
 @Component({
   selector: 'app-multi-selector',
@@ -34,7 +36,8 @@ import { FieldTree, form } from '@angular/forms/signals';
         [itemSize]="25"
         [minBufferPx]="10"
         [maxBufferPx]="15"
-        [style.height.px]="cdkAutoHeight()"
+        [style.height.px]="cdkAutoHeight(datasrc(), 25, 275, 25)"
+        ;
       >
         <ol class="bg-stone-900/50" [class]="cssOptions()">
           <li
@@ -96,11 +99,11 @@ export class MultiOptionSelector {
     this.dropdown.update((s) => !s);
   }
 
-  protected cdkAutoHeight(): number {
-    return this.datasrc().length > 25 ? 275 : this.datasrc().length * 25;
-  }
+  protected cdkAutoHeight = cdkAutoHeight;
 
   protected setOption(id: string) {
+    checkGuidv7(id);
+
     const selected = this.datasrc().find((m) => m.id === id);
     if (!selected) return;
 
@@ -115,10 +118,12 @@ export class MultiOptionSelector {
   // AUX
 
   protected isSelectable(id: string): string {
+    checkGuidv7(id);
     return `${this.formSelector.ids().value().has(id) ? 'Deselección' : 'Selección'} de opción.`;
   }
 
   protected isSelected(id: string): boolean {
+    checkGuidv7(id);
     return this.idsToArray().includes(id);
   }
 

@@ -51,8 +51,8 @@ public class UserController(
     // VALIDATE entity
     ////
 
-    User? entity = _userRepoSrv.Create(model);
-    if (entity == null) {
+    User? user = _userRepoSrv.Create(model);
+    if (user == null) {
       var modelErr = new ResponseDto<object>([], "Usuario ya registrado.");
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }

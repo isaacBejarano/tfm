@@ -1,10 +1,10 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { checkGuidv7 } from '@shared/utils/params.util';
+import { UserDto } from '@user/user-dto.type';
+import { UserService } from '@user/user.service';
 import { filter, map, switchMap, tap } from 'rxjs';
-import { UserDto } from '../user-dto.type';
-import { UserService } from '../user.service';
-// TODO: cerate barrels to import all files from @agenda for example
 
 @Component({
   selector: 'app-user-list',
@@ -30,6 +30,7 @@ export class UserList {
   protected readonly users = signal<UserDto[]>([]);
 
   protected profile(id: string) {
+    checkGuidv7(id);
     setTimeout(() => this._router.navigate(['users', id]), 250);
   }
 

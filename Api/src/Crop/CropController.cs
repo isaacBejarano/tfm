@@ -33,17 +33,16 @@ public class CropController(
     // RES
     ////
 
-    if (crops.Length == 0) {
-      var modelErr = new ResponseDto<object>([], "ERROR: No se encontrarons cultivos.");
-      return StatusCode(StatusCodes.Status409Conflict, modelErr);
-    }
+    CropDataSrc[] items = []; // FE snackbar "no corps for municipality"
 
-    CropDataSrc[] items = [.. crops.Select(crop => {
+    if (crops.Length > 0) {
+      items = [.. crops.Select(crop => {
       Vernacular? _vernacular = related.FirstOrDefault(vernacular =>
         vernacular.Species == crop.Species && vernacular.Locale == Country.ES.GetDisplayName());
 
         return new CropDataSrc(Id: crop.Id, Name: _vernacular?.Cultivar ?? "");
     })];
+    }
 
     var dto = new ResponseDto<CropDataSrc>(items, "");
     return StatusCode(StatusCodes.Status200OK, dto);

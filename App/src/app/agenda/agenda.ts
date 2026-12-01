@@ -9,7 +9,6 @@ import { GardenAction } from '@agenda/agenda-model.type';
 import { Btn } from '@app/shared/components/btn';
 import { LanguageService } from '@shared/services/lang.service';
 import { sameDate } from '@shared/utils/date.util';
-// TODO: cerate barrels to import all files from @agenda for example
 
 type GardenIcon = '🌱' | '💧' | '🚜';
 
@@ -82,7 +81,7 @@ export class Agenda {
             id: agendaId,
             created: new Date('2026-11-01T19:08:35.429Z').toISOString(), // ~today
             name: agendaId === '00000000-0000-0000-0000-000000000001' ? 'Agenda 1' : 'Agenda 2',
-            municipalityId: '00000000-0000-0000-0000-000000000000',
+            municipalityName: 'NAME',
             seedingSeason: 'winter',
             crops: [],
           });

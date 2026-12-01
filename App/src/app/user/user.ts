@@ -4,13 +4,12 @@ import { distinctUntilChanged, filter, map, switchMap, takeUntil, tap, timer } f
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Btn } from '@app/shared/components/btn';
-import { SnackbarService } from '../common/snackbar/snackbar.service';
-import { Store, StoreService } from '../shared/services/store.service';
-import { checkGuidv7 } from '../shared/utils/params.util';
+import { SnackbarService } from '@common/snackbar/snackbar.service';
+import { Store, StoreService } from '@shared/services/store.service';
+import { checkGuidv7 } from '@shared/utils/params.util';
 import { ProfileForm } from './profile-form/profile-form';
 import { UserPayloadEdit } from './user-dto.type';
 import { UserService } from './user.service';
-// TODO: cerate barrels to import all files from @agenda for example
 
 @Component({
   selector: 'app-user',
@@ -63,6 +62,7 @@ export class User {
   }
 
   private _profileRead(id: string) {
+    checkGuidv7(id);
     this._userSrv
       .profileRead(id)
       .pipe(tap((profile) => this._storeSrv.setState('userProfile', profile)))
@@ -70,6 +70,7 @@ export class User {
   }
 
   protected action(action: 'patch' | 'delete', id: string) {
+    checkGuidv7(id);
     action === 'patch'
       ? setTimeout(() => this.formPatch.update((open) => !open), 250)
       : this._userSrv

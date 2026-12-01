@@ -40,13 +40,11 @@ export class Home implements OnDestroy {
           }
 
           // role User
-          if (user.agendaIds.length === 0 || user.agendaIds.includes(GUID_EMPTY)) {
-            console.log('User empty agendas');
-            setTimeout(() => this._router.navigate(['agendas']), 250); // without agendas
-          } else {
-            console.log('User with agendas');
-            setTimeout(() => this._router.navigate(['agendas', user.agendaIds[0]]), 250); // with agendas
-          }
+          const path =
+            user.agendaIds.length === 0 || user.agendaIds.includes(GUID_EMPTY)
+              ? ''
+              : user.agendaIds[0];
+          setTimeout(() => this._router.navigate(['agendas', path]), 250); // with agendas
         }),
       )
       .subscribe(); // 1-time subscription

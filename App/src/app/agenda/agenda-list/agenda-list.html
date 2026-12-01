@@ -3,7 +3,7 @@
 <app-btn
   ariaLabel="Botón para crear una nueva agenda"
   [css]="`m-2 ${btnGraySlim}`"
-  ($click)="agendaNew()"
+  ($click)="toggleAgendaNew()"
 >
   <svg class="size-5 fill-current" viewBox="0 0 100 100">
     <use
@@ -19,28 +19,49 @@
     <h2 class="text-xl text-mauve-400 text-center">Nueva Agenda</h2>
     <app-agenda-form class="mt-8" ($agendaPayload)="onCreate($event)" />
   </div>
-} @else {
-  <!-- TODO: FUTURE: pagination -->
-  <ol class="p-2">
-    @for (agenda of agendas(); track agenda.id; let idx = $index) {
+} @else if (agendas().length > 0) {
+  <cdk-virtual-scroll-viewport
+    class="md:mt-1.5"
+    [itemSize]="82"
+    [minBufferPx]="8"
+    [maxBufferPx]="10"
+    [style.height.px]="cdkAutoHeight(agendas(), 8, cdkHeightResponsive(), 82)"
+  >
+    <ol class="p-2">
       <li
         class="mb-2 p-2 border border-green-500/25 rounded-xl cursor-pointer hover:bg-green-700/5 active:bg-green-500/8"
-        (click)="agendaManagment(agenda.id)"
+        *cdkVirtualFor="let agenda of agendas()"
+        (click)="calendar(agenda.id, agenda.crops)"
       >
-        <ul class="ml-2">
-          <li class="flex justify-between">
-            <span class="inline-block">
-              {{ agenda.name }}
-            </span>
-            <span class="inline-block text-mauve-400">
-              <!-- FIXME: -->
-              <!-- {{ languageSrv.toLangSeason('es', enumValueName(agenda.seedingSeason)) }} -->
-            </span>
-          </li>
-        </ul>
+        <header class="flex justify-between items-center">
+          <h2 class="max-w-[270px] md:max-w-[620px] inline-block truncate text-left">
+            {{ agenda.name }}
+          </h2>
+          <app-btn
+            [ariaLabel]="`Botón para eliminarla agenda '${agenda.name}'`"
+            [css]="btnRedSlim"
+            ($click)="onDelete(agenda.id)"
+          >
+            <svg class="size-5 fill-current" viewBox="0 0 100 100">
+              <use xlink:href="svg/icon-sprite.xml#icon-trash" />
+            </svg>
+          </app-btn>
+        </header>
+        <div class="mt-0.5 flex justify-between gap-2">
+          <span class="max-w-[180px] md:max-w-[510px] block truncate text-slate-400">
+            {{ agenda.municipalityName }}
+          </span>
+          <span class="flex-1 block text-right text-olive-400">
+            {{ languageSrv.toLangSeason('es', seasonDisplayName(agenda.seedingSeason)) }}
+          </span>
+          <span class="w-[145px] block text-mauve-400 text-right">
+            {{ agenda.created | date: 'dd/MM/yyyy HH:mm' }}
+          </span>
+        </div>
       </li>
-    } @empty {
-      <li class="text-red-500">No hay agendas visibles.</li>
-    }
-  </ol>
+      <!-- } -->
+    </ol>
+  </cdk-virtual-scroll-viewport>
+} @else {
+  <p class="text-red-500">No hay agendas visibles.</p>
 }

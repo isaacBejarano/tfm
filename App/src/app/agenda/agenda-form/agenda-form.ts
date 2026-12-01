@@ -13,6 +13,7 @@ import { OptionSelector } from '@shared/components/selector';
 import { LanguageService } from '@shared/services/lang.service';
 import { Store, StoreService } from '@shared/services/store.service';
 import { validationBorder } from '@shared/utils/form-field.util';
+import { checkGuidv7 } from '@shared/utils/params.util';
 
 @Component({
   selector: 'app-agenda-form',
@@ -126,6 +127,8 @@ export class AgendaForm implements OnInit {
 
   // custom selector
   protected setMunicipality(id: string) {
+    checkGuidv7(id);
+
     if (id === '') {
       this._snackbarSrv
         .setIcon('icon-info')
