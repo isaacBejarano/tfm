@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +26,7 @@ public class AgendaController(
 
     string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
     if (loggedUserId == null) {
-      var modelErr = new ResponseDto<object>([], "ERROR: No se encontró el usuario.");
+      var modelErr = new ResponseDto<object>([], "ERROR en el ID de usuario.");
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
@@ -61,7 +62,7 @@ public class AgendaController(
 
     string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
     if (loggedUserId == null) {
-      var modelErr = new ResponseDto<object>([], "ERROR: No se encontró el usuario.");
+      var modelErr = new ResponseDto<object>([], "ERROR en el ID de usuario.");
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
@@ -181,60 +182,33 @@ public class AgendaController(
   // }
 
 
-  // TODO: DELETE "/agendas/:id"
-  // [HttpDelete("{id:Guid}")]
-  // [Authorize(Roles = $"{nameof(UserRole.User)}")]
-  // [Authorize(Roles = $"{nameof(UserRole.Admin)}, {nameof(UserRole.Super)}, {nameof(UserRole.User)}")]
-  // public ActionResult<ResponseDto<object>> AgendaDelete(Guid id) {
-  //   // VALIDATION within 'id:Guid'
-  //   ////
+  // DELETE "/agendas/:id"
+  [HttpDelete("{id:Guid}")]
+  [Authorize(Roles = $"{nameof(UserRole.User)}")]
+  public ActionResult<ResponseDto<object>> AgendaDelete(Guid id) {
+    // Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
+    ////
 
-  //   // DB Repo
-  //   ////
+    string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    if (loggedUserId == null) {
+      var modelErr = new ResponseDto<object>([], "ERROR en el ID de usuario.");
+      return StatusCode(StatusCodes.Status409Conflict, modelErr);
+    }
 
-  //   // TODO: refactor - exctract Role VALIDATIONS into a Profile SRV?
+    Agenda? agenda = _agendaRepoSrv.ReadAllByUserId(new Guid(loggedUserId)).FirstOrDefault(agenda => agenda.Id == id);
+    if (agenda == null) {
+      var modelErr = new ResponseDto<object>([], "ERROR: No se encontró la agenda.");
+      return StatusCode(StatusCodes.Status409Conflict, modelErr);
+    }
 
-  //   // path var -> entity
-  //   User? targetUser = _userRepoSrv.ReadById(id);
-  //   if (targetUser == null) {
-  //     var entityErr = new ResponseDto<UserDto>([], "Usuario no encontrado.");
-  //     return StatusCode(StatusCodes.Status404NotFound, entityErr);
-  //   }
+    // ITEMS - DELETION (entity -> bool)
+    if (!_agendaRepoSrv.DeleteHard(agenda.Id)) {
+      var patchErr = new ResponseDto<UserDto>([], "No se pudo eliminar la agenda.");
+      return StatusCode(StatusCodes.Status409Conflict, patchErr);
+    }
 
-  //   // VALIDATE BY ROLE -> authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
-  //   ////
-
-  //   string loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "";
-  //   ResponseDto<UserDto>? resErr = null;
-
-  //   // Role 'User'  can DELETE ONLY itself
-  //   // Role 'Admin' can DELETE ONLY role 'User'
-  //   // Role 'Super' can DELETE ONLY role 'User'
-  //   if (User.IsInRole(nameof(UserRole.User))
-  //     && loggedUserId != targetUser.Id.ToString()) {
-  //     resErr = new ResponseDto<UserDto>([], $"El usuario con rol '{nameof(UserRole.User)}' sólo puede eliminar su propio perfil.");
-  //   }
-  //   else if ((User.IsInRole(nameof(UserRole.Admin)) || User.IsInRole(nameof(UserRole.Super)))
-  //     && !targetUser.Roles.Contains(nameof(UserRole.User))) {
-  //     resErr = new ResponseDto<UserDto>([], $"El usuario con rol '{nameof(UserRole.Admin)}' o '{nameof(UserRole.Super)}' sólo puede eliminar perfiles de rol '{nameof(UserRole.User)}'.");
-  //   }
-
-  //   if (resErr != null) return StatusCode(StatusCodes.Status403Forbidden, resErr);
-
-  //   // ITEMS - DELETION
-  //   ////
-
-  //   // entity -> bool
-  //   if (!_userRepoSrv.DeleteHard(targetUser.Id)) {
-  //     var patchErr = new ResponseDto<UserDto>([], "No se pudo eliminar el usuario.");
-  //     return StatusCode(StatusCodes.Status409Conflict, patchErr);
-  //   }
-
-  //   // RES
-  //   ////
-
-  //   // dto
-  //   var dto = new ResponseDto<UserDto>([], $"El usuario '{targetUser.Name}' fue eliminado con éxito.");
-  //   return StatusCode(StatusCodes.Status200OK, dto);
-  // }
+    // RES ////
+    var dto = new ResponseDto<UserDto>([], $"La aganda '{agenda.Name}' fue eliminada con éxito.");
+    return StatusCode(StatusCodes.Status200OK, dto);
+  }
 }

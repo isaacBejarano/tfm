@@ -29,8 +29,10 @@ Content-Type: application/json
 
 
 @MunicipalityBarcelona = 01a22484-c995-74e1-8b80-5a84f99f68c1
-@TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2U5ZS04NTAxLWNmNzdmOTRhYzBiMCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjI0ZWYtMDljYS03NTc1LThlMDAtY2RjY2YyNGQ2MTYxIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTU5MTU5NzUsImV4cCI6MTc5NTkxNjg3NSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.pno54q7dd6gYxNIHCqSCB_285n8q6qCvHJIRktzQleo
-@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmUyYS0wYmM0LTc1MGEtODI4Yy01Yzk3YmY5MzJmOGYiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDcwODM3LCJleHAiOjE3OTYwNzE3MzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.jn5lJ0lnlhjkpoFc_EFZOe-1TOmZ5XX-sHM3Dholn0k
+
+@TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2U5ZS04NTAxLWNmNzdmOTRhYzBiMCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjJmOTMtOTZjNC03NzYyLThiYzUtM2FjMGQzNGM2MmMzIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTYwOTQ1MzEsImV4cCI6MTc5NjA5NTQzMSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.YnRl0cOMsuHqzMBJS6Yod-PQrXTZ-8SIs3ZJtZgx4xc
+
+@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmY5OS1mNzY3LTcyMzUtOWRiYS1lOGVjZGJkMTM2MzMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDk0OTQ5LCJleHAiOjE3OTYwOTU4NDksImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.SsoVWUDC-uP2BfeSBClsVAgYmY9vrR-tjtgIki4Wlc8
 
 
 ### POST "/agendas" - Role 'Admin' -> Forbidden 403
@@ -110,8 +112,28 @@ Authorization: {{TokenUser}}
 
 
 
-### GET "/agendas"
+### GET "/agendas" - Role 'Admin' --> 403 Forbidden
 GET {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenAdmin}}
+
+### GET "/agendas" - Role 'User' --> 200 OK
+GET {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser}}
+
+
+@agendaId = 01a22f9a-3400-71a6-a905-5478c5869bb7
+
+### DELETE "/agendas/:id" - Role 'Admin' --> 403 Forbidden
+#########################
+DELETE {{Api}}/agendas/{{agendaId}}
+Content-Type: application/json
+Authorization: {{TokenAdmin}}
+
+### DELETE "/agendas/:id" - Role 'User' --> 200 OK
+#########################
+DELETE {{Api}}/agendas/{{agendaId}}
 Content-Type: application/json
 Authorization: {{TokenUser}}
 

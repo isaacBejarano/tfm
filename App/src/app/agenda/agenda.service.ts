@@ -1,6 +1,6 @@
 import { HttpClient, HttpStatusCode } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { filter, map, Observable } from 'rxjs';
+import { filter, map, Observable, of } from 'rxjs';
 
 import { ResponseDto } from '@app/shared/types/dto.type';
 import { WebService } from '@shared/services/web.service';
@@ -62,6 +62,22 @@ export class AgendaService {
         map((res) => res.body),
         filter((body) => body !== null),
         map((dto) => dto.items),
+      );
+  }
+
+  agendaDelete(id: string, name: string): Observable<boolean> {
+    if (!confirm(`Eliminar agenda '${name}'?`)) return of(false); // TODO: turn PROMPT into nice Confirmation Modal
+
+    return this._http
+      .delete<ResponseDto<Object>>(this._webSrv.API.get() + `/agendas/${id}`, {
+        responseType: 'json',
+        observe: 'response',
+      })
+      .pipe(
+        filter((res) => res.status === HttpStatusCode.Ok),
+        map((res) => res.body),
+        filter((dto) => dto !== null),
+        map((dto) => dto.count === 0), // was deleted
       );
   }
 }

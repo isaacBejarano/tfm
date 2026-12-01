@@ -2,7 +2,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { debounceTime, tap } from 'rxjs';
+import { debounceTime, filter, tap } from 'rxjs';
 
 import { AgendaDto, AgendaPayload, CropDto } from '@agenda/agenda-dto.type';
 import { AgendaForm } from '@agenda/agenda-form/agenda-form';
@@ -102,17 +102,16 @@ export class AgendaList implements OnInit {
       .subscribe(); // 1-time susbs
   }
 
-  protected onDelete(id: string) {
+  protected onDelete(id: string, name: string) {
     checkGuidv7(id);
-    alert('DELETE ' + id);
-    // this._agendaSrv
-    //   .agendaNew(payload)
-    //   .pipe(
-    //     tap(() => this._loadAgendaList()),
-    //     debounceTime(250),
-    //     tap(() => this.formNew.set(false)),
-    //   )
-    //   .subscribe(); // 1-time susbs
+
+    this._agendaSrv
+      .agendaDelete(id, name)
+      .pipe(
+        filter((isDeleted) => isDeleted),
+        tap(() => this._loadAgendaList()),
+      )
+      .subscribe(); // 1-time susbs
   }
 
   protected calendar(id: string, crops: CropDto[]): never | void {

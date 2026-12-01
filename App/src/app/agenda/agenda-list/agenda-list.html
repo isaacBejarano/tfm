@@ -40,7 +40,7 @@
           <app-btn
             [ariaLabel]="`Botón para eliminarla agenda '${agenda.name}'`"
             [css]="btnRedSlim"
-            ($click)="onDelete(agenda.id)"
+            ($click)="onDelete(agenda.id, agenda.name)"
           >
             <svg class="size-5 fill-current" viewBox="0 0 100 100">
               <use xlink:href="svg/icon-sprite.xml#icon-trash" />

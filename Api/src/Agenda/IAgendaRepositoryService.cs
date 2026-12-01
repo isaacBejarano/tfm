@@ -13,7 +13,7 @@ public interface IAgendaRepositoryService {
   public Agenda? ReadById(Guid id); // agenda ID
 
   // DELETE agendas/:id
-  public bool DeleteHard(Guid id);
+  public bool DeleteHard(Guid id); // agenda ID
 }
 
 
