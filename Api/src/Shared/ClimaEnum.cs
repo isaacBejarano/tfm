@@ -9,5 +9,3 @@ public enum Clima {
   Cfa,
   Cfb,
 }
-
-// TODO: use Map() in FE to translate to ES

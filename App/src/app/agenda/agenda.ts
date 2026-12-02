@@ -5,7 +5,7 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map, tap } from 'rxjs';
 
 import { AgendaViewDto, CropDto } from '@agenda/agenda-dto.type';
-import { GardenAction, GardenIcon } from '@agenda/agenda-model.type';
+import { Crop, GardenAction, GardenIcon } from '@agenda/agenda-model.type';
 import { AgendaService } from '@agenda/agenda.service';
 import { Btn } from '@app/shared/components/btn';
 import { MONTHS } from '@shared/constants/months';
@@ -21,6 +21,12 @@ type GardenTask = {
   dateEnd: Date;
   crops: CropDto[];
 };
+
+type GardenTaskRender = Pick<GardenTask, 'order' | 'action'> & {
+  crops: Pick<Crop, 'id' | 'name'>[];
+};
+
+type CropWildcard = Pick<GardenTaskRender, 'order' | 'action'> & { crops: any };
 
 @Component({
   selector: 'app-agenda',
@@ -48,8 +54,10 @@ export class Agenda {
   // CTRL
   ////
 
-  protected readonly sameDate = sameDate; // Utils
   protected readonly today = new Date();
+
+  // Utils
+  protected readonly sameDate = sameDate;
 
   // UI
 
@@ -106,6 +114,7 @@ export class Agenda {
                   clima: 'Csa',
                   crops: [
                     {
+                      id: '0a',
                       species: 'Daucus Carota',
                       name: 'Zanahoria Forrajera Morada',
                       clima: 'Csa',
@@ -121,6 +130,7 @@ export class Agenda {
                       waterDeficit: '2',
                     },
                     {
+                      id: '1b',
                       species: 'Solanum lycopersicum',
                       name: 'Tomate Green Zebra',
                       clima: 'Csa',
@@ -138,17 +148,19 @@ export class Agenda {
                   ],
                 };
 
-                this.agenda.set(MOCK_AGENDA1);
+                // this.agenda.set(MOCK_AGENDA1);
 
-                // TODO: this.agenda.set({
-                //   id: dto.id,
-                //   created: new Date(dto.created).toISOString(), // ~today
-                //   name: dto.name,
-                //   municipalityName: dto.municipalityName,
-                //   seedingSeason: this._capitalize(dto.seedingSeason),
-                //   clima: dto.clima,
-                //   crops: dto.crops,
-                // });
+                // TODO:
+                this.agenda.set({
+                  id: dto.id,
+                  created: new Date(dto.created).toISOString(), // ~today
+                  name: dto.name,
+                  municipalityName: dto.municipalityName,
+                  waterBalanceIdx: dto.waterBalanceIdx,
+                  seedingSeason: this._capitalize(dto.seedingSeason),
+                  clima: dto.clima,
+                  crops: dto.crops,
+                });
               }),
             )
             .subscribe(); // 1-time susbs
@@ -206,26 +218,21 @@ export class Agenda {
     monday.setDate(monday.getDate() + (slide === 'prev' ? -7 : 7));
     this.currentWeekMonday.set(monday);
     this._renderWeekGrid();
-    // }, 100);
+    // }, 250);
   }
 
-  protected getCurrentWeekTasks(day: Date): Omit<GardenTask, 'dateInit' | 'dateEnd'>[] {
-    const _day = new Date(day); // clone!
+  // protected getCurrentWeekTasks(day: Date): GardenTaskRender[] {
+  protected getCurrentWeekTasks(day: Date): any {
+    // CropDo from API already share same Clima
+    const _tasks: Omit<GardenTask, 'order'>[] = [];
 
-    // e.g. crops
-    // "01a224e8-dd78-7ed1-9656-e79106a67b8d"	"1,05"	"Csa"	"Capsicum annuum"	      "winter"	"jan"	"mar"	true	false	"spring"	"may"	"jun"	"150"	"4"	"2026-11-29 01:26:10.552432+00"
-    // "01a224e8-dd78-7fd0-9cda-76b79d8a8324"	"1,15"	"Csa"	"Solanum lycopersicum"	"winter"	"feb"	"may"	true	false	"summer"	"jun"	"sep"	"150"	"6"	"2026-11-29 01:26:10.552448+00"
-
-    // all crops share same Actions, Clima... except seeding, harvest, watering!
-    const tasks: Omit<GardenTask, 'order'>[] = [];
     this.agenda()!.crops.forEach((crop, i) => {
-      const currentMonthIdx: number = this.today.getMonth();
       const _seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
       const _seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
-      const seedingInit = structuredClone(new Date(this.today.getFullYear(), _seedingInit, 1));
-      const seedingEnd = structuredClone(new Date(this.today.getFullYear(), _seedingEnd, 28));
-      const harvestInit = structuredClone(new Date(this.today.getFullYear(), _seedingInit, 1));
-      const harvestEnd = structuredClone(new Date(this.today.getFullYear(), _seedingEnd, 28));
+      const seedingInit = new Date(this.today.getFullYear(), _seedingInit, 1);
+      const seedingEnd = new Date(this.today.getFullYear(), _seedingEnd, 28);
+      const harvestInit = new Date(this.today.getFullYear(), _seedingInit - 1, 1);
+      const harvestEnd = new Date(this.today.getFullYear(), _seedingEnd - 1, 28);
       harvestInit.setDate(harvestInit.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
       harvestEnd.setDate(harvestEnd.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
 
@@ -233,21 +240,21 @@ export class Agenda {
 
       // seeding -> seedbed, thinning
       if (crop.hasSeedBed)
-        tasks.push({
+        _tasks.push({
           action: 'seedbed',
           dateInit: seedingInit,
           dateEnd: seedingEnd,
           crops: [crop],
         });
       if (crop.hasThinning)
-        tasks.push({
+        _tasks.push({
           action: 'thinning',
           dateInit: seedingInit,
           dateEnd: seedingEnd,
           crops: [crop],
         });
       if (lateOrSameDate(day, seedingInit) && earlyOrSameDate(day, seedingEnd))
-        tasks.push({
+        _tasks.push({
           action: 'seeding',
           dateInit: seedingInit,
           dateEnd: seedingEnd,
@@ -256,26 +263,69 @@ export class Agenda {
 
       // harvest
       if (lateOrSameDate(day, harvestInit) && earlyOrSameDate(day, harvestEnd)) {
-        tasks.push({
+        _tasks.push({
           action: 'harvest',
           dateInit: harvestInit,
           dateEnd: harvestEnd,
           crops: [crop],
         });
       }
+
       // TODO: irrigations
     });
 
-    const renderableTasks: Omit<GardenTask, 'dateInit' | 'dateEnd'>[] = tasks
-      .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
-      .map((task, i) => ({
-        order: i,
-        action: task.action,
-        crops: task.crops,
-      }));
+    const renderableTasks: GardenTaskRender[] = [];
 
-    console.table(renderableTasks);
-    return renderableTasks;
+    const seedings: CropWildcard = {
+      order: 0,
+      action: 'seeding',
+      crops: new Set(),
+    };
+    const seedbeds: CropWildcard = {
+      order: 1,
+      action: 'seedbed',
+      crops: new Set(),
+    };
+    const thinnings: CropWildcard = {
+      order: 2,
+      action: 'thinning',
+      crops: new Set(),
+    };
+    const harvests: CropWildcard = {
+      order: 3,
+      action: 'harvest',
+      crops: new Set(),
+    };
+
+    _tasks
+      .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
+      .forEach((task) => {
+        if (task.action === 'seeding') {
+          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
+          seedings.crops.add(...newCrops);
+        } else if (task.action === 'seedbed') {
+          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
+          seedbeds.crops.add(...newCrops);
+        } else if (task.action === 'thinning') {
+          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
+          thinnings.crops.add(...newCrops);
+        } else if (task.action === 'harvest') {
+          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
+          harvests.crops.add(...newCrops);
+        }
+      });
+
+    // mutate
+    seedings.crops = Array.from(seedings.crops);
+    seedbeds.crops = Array.from(seedbeds.crops);
+    thinnings.crops = Array.from(thinnings.crops);
+    harvests.crops = Array.from(harvests.crops);
+    renderableTasks.push(seedings);
+    renderableTasks.push(seedbeds);
+    renderableTasks.push(thinnings);
+    renderableTasks.push(harvests);
+
+    return renderableTasks.filter((task) => task.crops.length > 0);
 
     // // action: seeding
     // seedingSeason: string; // RED

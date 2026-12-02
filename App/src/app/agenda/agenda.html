@@ -24,13 +24,15 @@
           <span class="text-green-200"> {{ _agenda.municipalityName }} </span>
         </li>
         <li class="text-md md:text-lg truncate">
-          <span class="text-mauve-400"> Clima: </span>
-          <span class="text-green-200"> {{ _agenda.clima }} </span>
+          <span class="text-mauve-400"> Estación: </span>
+          <span class="text-green-200/75">
+            {{ languageSrv.toLangSeason('es', languageSrv.toSeason(_agenda.seedingSeason)) }}
+          </span>
         </li>
         <li class="text-md md:text-lg truncate">
-          <span class="text-mauve-400"> Estación: </span>
-          <span class="text-green-200">
-            {{ languageSrv.toLangSeason('es', languageSrv.toSeason(_agenda.seedingSeason)) }}
+          <span class="text-mauve-400"> Clima: </span>
+          <span class="text-rose-200/75">
+            {{ languageSrv.climaToLang('es', _agenda.clima) }}
           </span>
         </li>
       </ul>
@@ -42,7 +44,6 @@
       ($click)="backToCurrentWeek()"
     >
     </app-btn>
-    <!-- TODO: A FUTUR: week selector miniwidget from this year, to jump directly there -->
   </header>
 
   <div class="p-2">
@@ -116,7 +117,7 @@
                   {{ languageSrv.toLangGardenAction('es', task.action) }}
                 </span>
                 <ul class="pl-4 text-left space-y-0.5">
-                  @for (crop of task.crops; track crop.name) {
+                  @for (crop of task.crops; track crop.id) {
                     <li class="list-disc font-extralight">{{ crop.name }}</li>
                   }
                 </ul>
@@ -130,5 +131,13 @@
     </div>
   </div>
 } @else {
-  <li class="text-red-500">No hay ninguna agenda disponible.</li>
+  <app-btn
+    ($click)="back()"
+    ariaLabel="Botón para volver a la lista de agendas"
+    [css]="btnGreenSlim"
+  >
+    <svg class="size-5 fill-current" viewBox="0 0 100 100">
+      <use xlink:href="svg/icon-sprite.xml#icon-arrow-back" />
+    </svg>
+  </app-btn>
 }

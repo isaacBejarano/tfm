@@ -68,7 +68,7 @@ public class AgendaController(
     Municipality[] municipalities = [.. _municipalityRepoSrv.ReadAll()];
     Agenda[] agendas = [.. _agendaRepoSrv.ReadAllByUserId(new Guid(loggedUserId))];
     if ((municipalities.Length * agendas.Length) == 0) {
-      var modelErr = new ResponseDto<AgendaDto>([], "ERROR. No se encontró el recurso.");
+      var modelErr = new ResponseDto<AgendaDto>([], "");
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 

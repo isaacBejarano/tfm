@@ -40,11 +40,8 @@ export class Home implements OnDestroy {
           }
 
           // role User
-          const path =
-            user.agendaIds.length === 0 || user.agendaIds.includes(GUID_EMPTY)
-              ? ''
-              : user.agendaIds[0];
-          setTimeout(() => this._router.navigate(['agendas', path]), 250); // with agendas
+          if (user.agendaIds.length === 0 || user.agendaIds.includes(GUID_EMPTY)) return;
+          setTimeout(() => this._router.navigate(['agendas', user.agendaIds[0]]), 250); // with agendas
         }),
       )
       .subscribe(); // 1-time subscription

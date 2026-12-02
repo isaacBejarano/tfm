@@ -32,7 +32,7 @@ export class LanguageService {
   }
 
   toLangGardenAction(local: 'es', action: GardenAction): string {
-    return local === 'es' ? this.gardenActionToES(action) : '';
+    return local === 'es' ? this.gardenActionToES(action) : action;
   }
 
   private gardenActionToES(action: GardenAction): string {
@@ -80,5 +80,18 @@ export class LanguageService {
       dec: 'Dic',
     };
     return `${head} ${monthsES[tail.toLowerCase()] ?? tail}`;
+  }
+
+  climaToLang(local: 'es', key: string): string {
+    const climaES: Record<string, string> = {
+      BWh: 'Desierto cálido',
+      BSh: 'Estepa cálida',
+      BSk: 'Estepa fría',
+      Csa: 'Mediterráneo típico',
+      Csb: 'Mediterráneo oceánico',
+      Cfa: 'Subtropical húmedo',
+      Cfb: 'Oceánico',
+    };
+    return local === 'es' ? climaES[key] : key;
   }
 }

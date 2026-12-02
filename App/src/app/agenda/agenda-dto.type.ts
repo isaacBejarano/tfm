@@ -4,7 +4,7 @@ import { Agenda, Crop, Municipality } from '@agenda/agenda-model.type';
 type AgendaPayload = Omit<Agenda, 'id' | 'created' | 'userId'>;
 
 // dtos
-type CropDto = Omit<Crop, 'id' | 'kc' | 'irrigation'> & { waterDeficit: string };
+type CropDto = Omit<Crop, 'kc' | 'irrigation'> & { waterDeficit: string };
 type AgendaDto = Omit<Agenda, 'cropIds' | 'userId' | 'municipalityId'> & {
   municipalityName: string;
 };
