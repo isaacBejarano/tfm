@@ -15,11 +15,11 @@ import { checkGuidv7 } from '@shared/utils/params.util';
 import { Season } from './agenda.enum';
 
 type GardenTask = {
+  order: number;
   action: GardenAction;
-  crops: CropDto[];
-  order: string;
   dateInit: Date;
   dateEnd: Date;
+  crops: CropDto[];
 };
 
 @Component({
@@ -209,7 +209,7 @@ export class Agenda {
     // }, 100);
   }
 
-  protected getCurrentWeekTasks(day: Date): GardenTask[] {
+  protected getCurrentWeekTasks(day: Date): Omit<GardenTask, 'dateInit' | 'dateEnd'>[] {
     const _day = new Date(day); // clone!
 
     // e.g. crops
@@ -217,63 +217,65 @@ export class Agenda {
     // "01a224e8-dd78-7fd0-9cda-76b79d8a8324"	"1,15"	"Csa"	"Solanum lycopersicum"	"winter"	"feb"	"may"	true	false	"summer"	"jun"	"sep"	"150"	"6"	"2026-11-29 01:26:10.552448+00"
 
     // all crops share same Actions, Clima... except seeding, harvest, watering!
-    const tasks: GardenTask[] = [];
+    const tasks: Omit<GardenTask, 'order'>[] = [];
     this.agenda()!.crops.forEach((crop, i) => {
       const currentMonthIdx: number = this.today.getMonth();
-      const seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
-      const seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
-      const harvestInit = new Date(this.today.getFullYear(), seedingInit, 1);
-      const harvestEnd = new Date(this.today.getFullYear(), seedingEnd, 28);
+      const _seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
+      const _seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
+      const seedingInit = structuredClone(new Date(this.today.getFullYear(), _seedingInit, 1));
+      const seedingEnd = structuredClone(new Date(this.today.getFullYear(), _seedingEnd, 28));
+      const harvestInit = structuredClone(new Date(this.today.getFullYear(), _seedingInit, 1));
+      const harvestEnd = structuredClone(new Date(this.today.getFullYear(), _seedingEnd, 28));
       harvestInit.setDate(harvestInit.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
       harvestEnd.setDate(harvestEnd.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
 
-      if (seedingInit * seedingEnd < 0) throw new RangeError('Seeding out of range.');
+      if (_seedingInit * _seedingEnd < 0) throw new RangeError('Seeding out of range.');
 
-      // seedbed and thinning within the seeding season
+      // seeding -> seedbed, thinning
       if (crop.hasSeedBed)
         tasks.push({
-          dateInit: new Date(this.today.getFullYear(), seedingInit, 1),
-          dateEnd: new Date(this.today.getFullYear(), seedingEnd, 28),
-          order: `seedbed${i}`,
           action: 'seedbed',
+          dateInit: seedingInit,
+          dateEnd: seedingEnd,
           crops: [crop],
         });
       if (crop.hasThinning)
         tasks.push({
-          dateInit: new Date(this.today.getFullYear(), seedingInit, 1),
-          dateEnd: new Date(this.today.getFullYear(), seedingEnd, 28),
-          order: `thinning${i}`,
           action: 'thinning',
+          dateInit: seedingInit,
+          dateEnd: seedingEnd,
           crops: [crop],
         });
-      if (currentMonthIdx >= seedingInit && currentMonthIdx <= seedingEnd)
+      if (lateOrSameDate(day, seedingInit) && earlyOrSameDate(day, seedingEnd))
         tasks.push({
-          dateInit: new Date(this.today.getFullYear(), seedingInit, 1),
-          dateEnd: new Date(this.today.getFullYear(), seedingEnd, 28),
-          order: `seeding${i}`,
           action: 'seeding',
+          dateInit: seedingInit,
+          dateEnd: seedingEnd,
           crops: [crop],
         });
 
       // harvest
       if (lateOrSameDate(day, harvestInit) && earlyOrSameDate(day, harvestEnd)) {
         tasks.push({
+          action: 'harvest',
           dateInit: harvestInit,
           dateEnd: harvestEnd,
-          order: `harvest${i}`,
-          action: 'harvest',
           crops: [crop],
         });
       }
       // TODO: irrigations
     });
 
-    const _tasks = tasks.filter(
-      (task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd),
-    );
+    const renderableTasks: Omit<GardenTask, 'dateInit' | 'dateEnd'>[] = tasks
+      .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
+      .map((task, i) => ({
+        order: i,
+        action: task.action,
+        crops: task.crops,
+      }));
 
-    // console.table(_tasks);
-    return _tasks;
+    console.table(renderableTasks);
+    return renderableTasks;
 
     // // action: seeding
     // seedingSeason: string; // RED
