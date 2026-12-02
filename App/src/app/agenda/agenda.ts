@@ -10,7 +10,7 @@ import { AgendaService } from '@agenda/agenda.service';
 import { Btn } from '@app/shared/components/btn';
 import { MONTHS } from '@shared/constants/months';
 import { LanguageService } from '@shared/services/lang.service';
-import { sameDate } from '@shared/utils/date.util';
+import { earlyOrSameDate, lateOrSameDate, sameDate } from '@shared/utils/date.util';
 import { checkGuidv7 } from '@shared/utils/params.util';
 import { Season } from './agenda.enum';
 
@@ -111,12 +111,12 @@ export class Agenda {
                       clima: 'Csa',
                       seedingSeason: 'fall',
                       seedingInit: 'oct',
-                      seedingEnd: 'dec',
+                      seedingEnd: 'nov',
                       hasSeedBed: true,
                       hasThinning: true,
                       harvestSeason: 'winter',
-                      harvestInit: 'jan',
-                      harvestEnd: 'feb',
+                      harvestInit: 'feb',
+                      harvestEnd: 'mar',
                       daysToHarvest: '150',
                       waterDeficit: '2',
                     },
@@ -130,8 +130,8 @@ export class Agenda {
                       hasSeedBed: true,
                       hasThinning: true,
                       harvestSeason: 'winter',
-                      harvestInit: 'feb',
-                      harvestEnd: 'mar',
+                      harvestInit: 'jan',
+                      harvestEnd: 'feb',
                       daysToHarvest: '90',
                       waterDeficit: '5',
                     },
@@ -219,14 +219,15 @@ export class Agenda {
     // all crops share same Actions, Clima... except seeding, harvest, watering!
     const tasks: GardenTask[] = [];
     this.agenda()!.crops.forEach((crop, i) => {
-      const currentMonthIdx: number = this.today.getMonth(); // 'jan'
+      const currentMonthIdx: number = this.today.getMonth();
       const seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
       const seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
-      const harvestInit: number = MONTHS.get(crop.harvestInit) ?? -1;
-      const harvestEnd: number = MONTHS.get(crop.harvestEnd) ?? -1;
+      const harvestInit = new Date(this.today.getFullYear(), seedingInit, 1);
+      const harvestEnd = new Date(this.today.getFullYear(), seedingEnd, 28);
+      harvestInit.setDate(harvestInit.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
+      harvestEnd.setDate(harvestEnd.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
 
       if (seedingInit * seedingEnd < 0) throw new RangeError('Seeding out of range.');
-      if (harvestInit * harvestEnd < 0) throw new RangeError('Harvest out of range.');
 
       // seedbed and thinning within the seeding season
       if (crop.hasSeedBed)
@@ -253,27 +254,26 @@ export class Agenda {
           action: 'seeding',
           crops: [crop],
         });
+
       // harvest
-      if (currentMonthIdx >= harvestInit && currentMonthIdx <= harvestEnd)
+      if (lateOrSameDate(day, harvestInit) && earlyOrSameDate(day, harvestEnd)) {
         tasks.push({
-          dateInit: new Date(this.today.getFullYear(), harvestInit, 1),
-          dateEnd: new Date(this.today.getFullYear(), harvestEnd, 28),
+          dateInit: harvestInit,
+          dateEnd: harvestEnd,
           order: `harvest${i}`,
           action: 'harvest',
           crops: [crop],
         });
+      }
       // TODO: irrigations
     });
 
-    // console.log(_day);
-    // console.warn(new Date('2026-09-30T22:00:00.000Z'));
-    // INIT '2026-09-30T22:00:00.000Z';
+    const _tasks = tasks.filter(
+      (task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd),
+    );
 
-    // return tasks.map((task) => ({ ...task }));
-    return tasks.filter((task) => {
-      return _day.getTime() >= task.dateInit.getTime() && _day.getTime() <= task.dateEnd.getTime();
-      // return task;
-    });
+    // console.table(_tasks);
+    return _tasks;
 
     // // action: seeding
     // seedingSeason: string; // RED
