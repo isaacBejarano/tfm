@@ -10,10 +10,13 @@ public interface IAgendaRepositoryService {
   public IEnumerable<Agenda> ReadAllByUserId(Guid id); // user ID
 
   // GET "agendas/:id" <- Agenda Vista
-  public Agenda? ReadById(Guid id); // agenda ID
+  public Agenda? ReadByUserId(Guid userId, Guid id); // agenda ID
 
   // DELETE agendas/:id
   public bool DeleteHard(Guid id); // agenda ID
+
+  // AUX
+  public Agenda? ReadById(Guid id); // agenda ID
 }
 
 

@@ -4,10 +4,15 @@ import { Agenda, Crop, Municipality } from '@agenda/agenda-model.type';
 type AgendaPayload = Omit<Agenda, 'id' | 'created' | 'userId'>;
 
 // dtos
-type CropDto = Omit<Crop, 'id' | 'kc' | 'clima'>;
+type CropDto = Omit<Crop, 'id' | 'kc' | 'irrigation'> & { waterDeficit: string };
 type AgendaDto = Omit<Agenda, 'cropIds' | 'userId' | 'municipalityId'> & {
   municipalityName: string;
+};
+type AgendaViewDto = Omit<Agenda, 'cropIds' | 'userId' | 'municipalityId'> & {
+  municipalityName: string;
   seedingSeason: string;
+  waterBalanceIdx: number;
+  clima: string; // Season
   crops: CropDto[];
 };
 
@@ -15,4 +20,4 @@ type AgendaDto = Omit<Agenda, 'cropIds' | 'userId' | 'municipalityId'> & {
 type CropDataSrc = Pick<Crop, 'id' | 'name'>;
 type MunicipalityDataSrc = Pick<Municipality, 'id' | 'name' | 'clima' | 'seasons'>;
 
-export type { AgendaDto, AgendaPayload, CropDataSrc, CropDto, MunicipalityDataSrc };
+export type { AgendaDto, AgendaPayload, AgendaViewDto, CropDataSrc, CropDto, MunicipalityDataSrc };

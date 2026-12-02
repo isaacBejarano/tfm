@@ -4,7 +4,13 @@ import { filter, map, Observable, of } from 'rxjs';
 
 import { ResponseDto } from '@app/shared/types/dto.type';
 import { WebService } from '@shared/services/web.service';
-import { AgendaDto, AgendaPayload, CropDataSrc, MunicipalityDataSrc } from './agenda-dto.type';
+import {
+  AgendaDto,
+  AgendaPayload,
+  AgendaViewDto,
+  CropDataSrc,
+  MunicipalityDataSrc,
+} from './agenda-dto.type';
 
 @Service()
 export class AgendaService {
@@ -78,6 +84,21 @@ export class AgendaService {
         map((res) => res.body),
         filter((dto) => dto !== null),
         map((dto) => dto.count === 0), // was deleted
+      );
+  }
+
+  agenda(id: string): Observable<AgendaViewDto> {
+    return this._http
+      .get<ResponseDto<AgendaViewDto>>(this._webSrv.API.get() + `/agendas/${id}`, {
+        responseType: 'json',
+        observe: 'response',
+      })
+      .pipe(
+        filter((res) => res.status === HttpStatusCode.Ok),
+        map((res) => res.body),
+        filter((dto) => dto !== null),
+        filter((dto) => dto.count === 1),
+        map((dto) => dto.items[0]),
       );
   }
 }

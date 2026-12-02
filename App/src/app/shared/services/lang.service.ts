@@ -11,6 +11,16 @@ export class LanguageService {
     return local === 'es' ? this._seasonToES(season) : '';
   }
 
+  toSeason(season: string): Season {
+    const seasons: Record<string, Season> = {
+      Fall: Season.Fall,
+      Winter: Season.Winter,
+      Spring: Season.Spring,
+      Summer: Season.Summer,
+    };
+    return seasons[season];
+  }
+
   private _seasonToES(season: Season): string {
     const seasonES: Record<Season, string> = {
       [Season.Fall]: 'Otoño',
@@ -30,6 +40,8 @@ export class LanguageService {
       irrigation: 'Riego',
       seeding: 'Siembra',
       harvest: 'Cosecha',
+      seedbed: 'Semillero',
+      thinning: 'Aclarado',
     };
     return actionES[action];
   }

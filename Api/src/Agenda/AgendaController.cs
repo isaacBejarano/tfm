@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -62,60 +61,30 @@ public class AgendaController(
 
     string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
     if (loggedUserId == null) {
-      var modelErr = new ResponseDto<object>([], "ERROR en el ID de usuario.");
+      var modelErr = new ResponseDto<AgendaDto>([], "ERROR en el ID de usuario.");
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
     Municipality[] municipalities = [.. _municipalityRepoSrv.ReadAll()];
-    Vernacular[] vernaculars = [.. _vernacularRepoSrv.ReadAll()];
-    Crop[] crops = [.. _cropRepoSrv.ReadAll()];
     Agenda[] agendas = [.. _agendaRepoSrv.ReadAllByUserId(new Guid(loggedUserId))];
-
+    if ((municipalities.Length * agendas.Length) == 0) {
+      var modelErr = new ResponseDto<AgendaDto>([], "ERROR. No se encontró el recurso.");
+      return StatusCode(StatusCodes.Status409Conflict, modelErr);
+    }
 
     // RES
     ////
 
     // entity -> dto
-    AgendaDto[] items = [];
-
-    if (agendas.Length > 0 && crops.Length > 0) {
-      items = [.. agendas.Select(agenda => {
-        CropDto[] _crops = [..crops
-          .Where(crop => agenda.CropIds.Contains(crop.Id.ToString()))
-          .Select(crop  =>
-            new CropDto(
-              Species: crop.Species,
-              // cultivar datarc
-              Id: crop.Id,
-              Name: vernaculars.FirstOrDefault(v => v.Species == crop.Species && v.Locale == Country.ES.GetDisplayName())?.Cultivar ?? "",
-              // action: seeding
-              SeedingSeason: crop.SeedingSeason,
-              SeedingInit: crop.SeedingInit,
-              SeedingEnd: crop.SeedingEnd,
-              HasSeedBed: crop.HasSeedBed,
-              HasThinning: crop.HasThinning,
-              // action: harvest
-              HarvestSeason: crop.HarvestSeason,
-              HarvestInit: crop.HarvestInit,
-              HarvestEnd: crop.HarvestEnd,
-              DaysToHarvest: crop.DaysToHarvest,
-              // action: irrigation
-              Irrigation :crop.Irrigation
-            )
-          )
-        ];
-
-        return new AgendaDto(
+    AgendaDto[] items = [.. agendas
+      .Select(agenda =>
+        new AgendaDto(
           Id: agenda.Id,
           Created: agenda.Created,
           Name: agenda.Name,
-          MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? "",
-          SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops have the same seeson
-          Crops: _crops
-        );
-      }
-      )];
-    }
+          MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? ""
+      ))
+    ];
 
     // dto
     var dto = new ResponseDto<AgendaDto>(items, "");
@@ -123,63 +92,77 @@ public class AgendaController(
   }
 
 
-  // TODO: GET "/agendas/:id"
-  // [HttpGet("{id:Guid}")]
-  // [Authorize(Roles = $"{nameof(UserRole.User)}")]
-  // [Authorize(Roles = $"{nameof(UserRole.Admin)}, {nameof(UserRole.Super)}, {nameof(UserRole.User)}")]
-  // public ActionResult<ResponseDto<UserDto>> AgendaRead(Guid id) {
-  //   // VALIDATION within 'id:Guid'
-  //   ////
+  // GET "/agendas/:id"
+  [HttpGet("{id:Guid}")]
+  [Authorize(Roles = $"{nameof(UserRole.User)}")]
+  public ActionResult<ResponseDto<AgendaViewDto>> AgendaRead(Guid id) {
+    // Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
+    ////
 
-  //   // DB Repo
-  //   ////
+    string? loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    if (loggedUserId == null) {
+      var modelErr = new ResponseDto<AgendaViewDto>([], "ERROR en el ID de usuario.");
+      return StatusCode(StatusCodes.Status409Conflict, modelErr);
+    }
 
-  //   // TODO: refactor - exctract Role VALIDATIONS into a Profile SRV?
+    Municipality[] municipalities = [.. _municipalityRepoSrv.ReadAll()];
+    Vernacular[] vernaculars = [.. _vernacularRepoSrv.ReadAll()];
+    Crop[] crops = [.. _cropRepoSrv.ReadAll()];
+    Agenda? agenda = _agendaRepoSrv.ReadByUserId(new Guid(loggedUserId), id);
+    if ((municipalities.Length * vernaculars.Length * crops.Length) == 0 || agenda == null) {
+      var modelErr = new ResponseDto<AgendaViewDto>([], "ERROR. No se encontró el recurso.");
+      return StatusCode(StatusCodes.Status409Conflict, modelErr);
+    }
 
-  //   // path var -> entity
-  //   User? targetUser = _userRepoSrv.ReadById(id);
-  //   if (targetUser == null) {
-  //     var entityErr = new ResponseDto<UserDto>([], "Usuario no encontrado.");
-  //     return StatusCode(StatusCodes.Status404NotFound, entityErr);
-  //   }
+    // RES ////
 
-  //   // VALIDATE BY ROLE -> authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
-  //   ////
+    CropDto[] _crops = [..crops
+      .Where(crop => agenda.CropIds.Contains(crop.Id.ToString()))
+      .Select(crop  =>
+        new CropDto(
+          Species: crop.Species,
+          // cultivar datarc
+          Id: crop.Id,
+          Name: vernaculars.FirstOrDefault(v => v.Species == crop.Species && v.Locale == Country.ES.GetDisplayName())?.Cultivar ?? "",
+          Clima: crop.Clima,
+          // action: seeding
+          SeedingSeason: crop.SeedingSeason,
+          SeedingInit: crop.SeedingInit,
+          SeedingEnd: crop.SeedingEnd,
+          HasSeedBed: crop.HasSeedBed,
+          HasThinning: crop.HasThinning,
+          // action: harvest
+          HarvestSeason: crop.HarvestSeason,
+          HarvestInit: crop.HarvestInit,
+          HarvestEnd: crop.HarvestEnd,
+          DaysToHarvest: crop.DaysToHarvest,
+          // action: irrigation
+          WaterDeficit: crop.Irrigation
+        )
+      )
+    ];
 
-  //   string loggedUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "";
-  //   ResponseDto<UserDto>? resErr = null;
+    double WaterBalanceIdx = 22.64; // for a "20L Pot" (30cm diameter * ~28cm height)
 
-  //   // Role 'User'  can READ ONLY itself
-  //   // Role 'Admin' can READ itself + rol 'User'
-  //   // Role 'Super' can READ ALL roles (there's only 1 'Super')
-  //   if (User.IsInRole(nameof(UserRole.User)) && loggedUserId != targetUser.Id.ToString())
-  //     resErr = new ResponseDto<UserDto>([], $"El usuario con rol '{nameof(UserRole.User)}' sólo puede acceder a su propio perfil.");
-  //   else if (User.IsInRole(nameof(UserRole.Admin)) && loggedUserId != targetUser.Id.ToString() && !targetUser.Roles.Contains(nameof(UserRole.User)))
-  //     resErr = new ResponseDto<UserDto>([], $"El usuario con rol '{nameof(UserRole.Admin)}' sólo puede acceder a su propio perfil o perfiles de rol '{nameof(UserRole.User)}'.");
+    AgendaViewDto item = new(
+      Id: agenda.Id,
+      Created: agenda.Created,
+      Name: agenda.Name,
+      MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? "",
+      WaterBalanceIdx,
+      SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops should have the same seeson
+      Clima: _crops.FirstOrDefault()?.Clima ?? "", // all filtered crops should have the same seeson
+      Crops: _crops
+    );
 
-  //   if (resErr != null) return StatusCode(StatusCodes.Status403Forbidden, resErr);
 
-  //   // ITEMS - READ
-  //   ////
+    // FIXME: los algoritmos los  uieres provados pa q no te los robe la competenbcia --> API computes
+    // TODO: ALGORITHM 1
 
-  //   // entity -> dto
-  //   UserDto[] items = [
-  //     new (
-  //       Id: targetUser.Id,
-  //       AgendaIds: [Guid.Empty],
-  //       Email: targetUser.Email,
-  //       Roles: targetUser.Roles,
-  //       Name: targetUser.Name
-  //     )
-  //   ];
 
-  //   // RES
-  //   ////
-
-  //   // dto
-  //   var dto = new ResponseDto<UserDto>(items, "");
-  //   return StatusCode(StatusCodes.Status200OK, dto);
-  // }
+    var dto = new ResponseDto<AgendaViewDto>([item], "");
+    return StatusCode(StatusCodes.Status200OK, dto);
+  }
 
 
   // DELETE "/agendas/:id"
@@ -203,12 +186,12 @@ public class AgendaController(
 
     // ITEMS - DELETION (entity -> bool)
     if (!_agendaRepoSrv.DeleteHard(agenda.Id)) {
-      var patchErr = new ResponseDto<UserDto>([], "No se pudo eliminar la agenda.");
+      var patchErr = new ResponseDto<object>([], "No se pudo eliminar la agenda.");
       return StatusCode(StatusCodes.Status409Conflict, patchErr);
     }
 
     // RES ////
-    var dto = new ResponseDto<UserDto>([], $"La aganda '{agenda.Name}' fue eliminada con éxito.");
+    var dto = new ResponseDto<object>([], $"La aganda '{agenda.Name}' fue eliminada con éxito.");
     return StatusCode(StatusCodes.Status200OK, dto);
   }
 }

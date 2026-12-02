@@ -4,9 +4,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { debounceTime, filter, tap } from 'rxjs';
 
-import { AgendaDto, AgendaPayload, CropDto } from '@agenda/agenda-dto.type';
+import { AgendaDto, AgendaPayload } from '@agenda/agenda-dto.type';
 import { AgendaForm } from '@agenda/agenda-form/agenda-form';
-import { Season } from '@agenda/agenda.enum';
 import { AgendaService } from '@agenda/agenda.service';
 import { Btn } from '@app/shared/components/btn';
 import { LanguageService } from '@shared/services/lang.service';
@@ -46,20 +45,13 @@ export class AgendaList implements OnInit {
   // DI
   private readonly _router = inject(Router);
   readonly languageSrv = inject(LanguageService);
-  readonly _agendaSrv = inject(AgendaService);
+  private readonly _agendaSrv = inject(AgendaService);
   private readonly _responsiveSrv = inject(ResponsiveService);
 
   // CTRL
   ////
 
   protected cdkAutoHeight = cdkAutoHeight;
-
-  protected seasonDisplayName(season: string): Season {
-    const displayName = (season[0].toUpperCase() +
-      season.slice(1, season.length).toLowerCase()) as keyof typeof Season;
-
-    return Season[displayName];
-  }
 
   protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
     'raise',
@@ -114,7 +106,7 @@ export class AgendaList implements OnInit {
       .subscribe(); // 1-time susbs
   }
 
-  protected calendar(id: string, crops: CropDto[]): never | void {
+  protected calendar(id: string): never | void {
     checkGuidv7(id);
     setTimeout(() => this._router.navigate(['agendas', id]), 250);
   }

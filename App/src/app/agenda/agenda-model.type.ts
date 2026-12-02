@@ -50,6 +50,7 @@ type Municipality = {
   seasons: string[];
 };
 
-type GardenAction = 'irrigation' | 'seeding' | 'harvest'; // FIXME: remove?
+type GardenAction = 'irrigation' | 'seeding' | 'harvest' | 'seedbed' | 'thinning';
+type GardenIcon = '💧' | '🌱' | '🚜' | '☘' | '✂';
 
-export type { Agenda, Crop, GardenAction, Municipality };
+export type { Agenda, Crop, GardenAction, GardenIcon, Municipality };

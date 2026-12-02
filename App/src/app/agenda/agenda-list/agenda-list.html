@@ -31,7 +31,7 @@
       <li
         class="mb-2 p-2 border border-green-500/25 rounded-xl cursor-pointer hover:bg-green-700/5 active:bg-green-500/8"
         *cdkVirtualFor="let agenda of agendas()"
-        (click)="calendar(agenda.id, agenda.crops)"
+        (click)="calendar(agenda.id)"
       >
         <header class="flex justify-between items-center">
           <h2 class="max-w-[270px] md:max-w-[620px] inline-block truncate text-left">
@@ -50,9 +50,6 @@
         <div class="mt-0.5 flex justify-between gap-2">
           <span class="max-w-[180px] md:max-w-[510px] block truncate text-slate-400">
             {{ agenda.municipalityName }}
-          </span>
-          <span class="flex-1 block text-right text-olive-400">
-            {{ languageSrv.toLangSeason('es', seasonDisplayName(agenda.seedingSeason)) }}
           </span>
           <span class="w-[145px] block text-mauve-400 text-right">
             {{ agenda.created | date: 'dd/MM/yyyy HH:mm' }}

@@ -12,6 +12,16 @@ Content-Type: application/json
 }
 
 
+### POST "/auth" - Login (SEED USER 2; Role 'User')
+POST {{Api}}/auth
+Content-Type: application/json
+
+{
+  "email":"{{$dotenv USER_2_EMAIL}}",
+  "password":"{{$dotenv USER_2_PASS}}"
+}
+
+
 ### POST "/auth" - Login (SEED USER 1; Role 'User')
 POST {{Api}}/auth
 Content-Type: application/json
@@ -23,46 +33,30 @@ Content-Type: application/json
 
 
 
-### POST "/agendas"
-###################
+### VARIABLES
 
 
 
 @MunicipalityBarcelona = 01a22484-c995-74e1-8b80-5a84f99f68c1
 
-@TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2U5ZS04NTAxLWNmNzdmOTRhYzBiMCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjJmOTMtOTZjNC03NzYyLThiYzUtM2FjMGQzNGM2MmMzIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTYwOTQ1MzEsImV4cCI6MTc5NjA5NTQzMSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.YnRl0cOMsuHqzMBJS6Yod-PQrXTZ-8SIs3ZJtZgx4xc
+@TokenAdmin = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2U5ZS04NTAxLWNmNzdmOTRhYzBiMCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IlVvY0FkbWluQHlvcG1haWwuY29tIiwianRpIjoiMDFhMjMyZTUtYzNiMy03MjFlLWI4YzUtODMyOTRmODFmYWUxIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJuYmYiOjE3OTYxNTAyNDgsImV4cCI6MTc5NjE1MTE0OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.wTf_Q9heI3SYuzMSuqTJ9ZIM-tQULnfhHJu2jzTUerQ
 
-@TokenUser = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMmY5OS1mNzY3LTcyMzUtOWRiYS1lOGVjZGJkMTM2MzMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MDk0OTQ5LCJleHAiOjE3OTYwOTU4NDksImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.SsoVWUDC-uP2BfeSBClsVAgYmY9vrR-tjtgIki4Wlc8
+@TokenUser2 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtNzNmZC05ZDBhLTMyYzZhOTk3ZWEzYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IkZpaW5rYUB5b3BtYWlsLmNvbSIsImp0aSI6IjAxYTIzMmU1LThiOGUtNzg0OC04MDg5LWY4Yjg0YTE5NjBmZiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlVzZXIiLCJuYmYiOjE3OTYxNTAyMzMsImV4cCI6MTc5NjE1MTEzMywiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.8fAXhWytMbaKPSJ-RghL5GRlITWysU17i9R_mi30pj4
 
-
-### POST "/agendas" - Role 'Admin' -> Forbidden 403
-POST {{Api}}/agendas
-Content-Type: application/json
-Authorization: {{TokenAdmin}}
-
-{
-  "Name":"Agenda TEST",
-  "MunicipalityId":"{{MunicipalityBarcelona}}",
-  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
-}
+@TokenUser1 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMzMwMy1jZDcyLTcwMWUtYmNmMy1iNjA2MDA1NzgwNTQiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MTUyMjE2LCJleHAiOjE3OTYxNTMxMTYsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.eFnI2X3dpGfSzJ7HkDBHGku3g-Ci6mVEbbZ6FuyMthU
 
 
-### POST "/agendas" - Role 'User' -> OK 200
-POST {{Api}}/agendas
-Content-Type: application/json
-Authorization: {{TokenUser}}
 
-{
-  "Name":"Agenda TEST",
-  "MunicipalityId":"{{MunicipalityBarcelona}}",
-  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7ed1-9656-e79106a67b8d"
-}
+### POST "/agendas"
+###################
+# Any user with role "User" can create an agenda
+
 
 
 ### POST "/agendas" - Role 'User' (payload validation) -> (Name required) Bad Request 400
 POST {{Api}}/agendas
 Content-Type: application/json
-Authorization: {{TokenUser}}
+Authorization: {{TokenUser1}}
 
 {
   "MunicipalityId":"{{MunicipalityBarcelona}}",
@@ -73,7 +67,7 @@ Authorization: {{TokenUser}}
 ### POST "/agendas" - Role 'User' (payload validation) -> (Name maxlength) Bad Request 400
 POST {{Api}}/agendas
 Content-Type: application/json
-Authorization: {{TokenUser}}
+Authorization: {{TokenUser1}}
 
 {
   "Name":"Lorem ipsum dolor sit amet consectetur adipisicing elit. In veritatis odio voluptatem delectus ut temporibus culpa tenetur alias. Libero dolor officiis architecto provident quo distinctio minima autem quos eveniet laborum?",
@@ -85,7 +79,7 @@ Authorization: {{TokenUser}}
 ### POST "/agendas" - Role 'User' (payload validation) -> (CropIds required) Bad Request 400
 POST {{Api}}/agendas
 Content-Type: application/json
-Authorization: {{TokenUser}}
+Authorization: {{TokenUser1}}
 
 {
   "Name":"Agenda TEST",
@@ -94,21 +88,50 @@ Authorization: {{TokenUser}}
 }
 
 
-
 ### POST "/agendas" - Role 'User' (payload validation) -> (MunicipalityId required) Bad Request 400
 POST {{Api}}/agendas
 Content-Type: application/json
-Authorization: {{TokenUser}}
+Authorization: {{TokenUser1}}
 
 {
   "Name":"Agenda TEST",
-  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7b39-bbe3-270963b32912"
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7fd0-9cda-76b79d8a8324"
 }
+
+
+### POST "/agendas" - Role 'Admin' -> Forbidden 403
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenAdmin}}
+
+{
+  "Name":"Agenda TEST",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7fd0-9cda-76b79d8a8324"
+}
+
+
+### POST "/agendas" - Role 'User' -> OK 200
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser1}}
+
+{
+  "Name":"Agenda TEST",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7fd0-9cda-76b79d8a8324"
+}
+
+
+
+### The testing agenda must be cerated by USER 1!
+@agendaId = 01a232f1-9274-714a-bbe3-4787d93fb7af
 
 
 
 ### GET "/agendas"
 ##################
+### Agendas created by a user, can only be red by that user
 
 
 
@@ -117,25 +140,61 @@ GET {{Api}}/agendas
 Content-Type: application/json
 Authorization: {{TokenAdmin}}
 
-### GET "/agendas" - Role 'User' --> 200 OK
+### GET "/agendas" - Role 'User' USER2 not logged --> 403 Forbidden
 GET {{Api}}/agendas
 Content-Type: application/json
-Authorization: {{TokenUser}}
+Authorization: {{TokenUser2}}
+
+### GET "/agendas" - Role 'User' USER1 logged --> 200 OK
+GET {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser1}}
 
 
-@agendaId = 01a22f9a-3400-71a6-a905-5478c5869bb7
+
+### GET "/agendas/:id"
+######################
+### Only the user that created the agenda, can read it
+
+
+
+### GET "/agendas/:id" - Role 'Admin' --> 403 Forbidden
+GET {{Api}}/agendas/{{agendaId}}
+Content-Type: application/json
+Authorization: {{TokenAdmin}}
+
+### GET "/agendas/:id" - Role 'User' USER2 not logged --> 403 Forbidden
+GET {{Api}}/agendas/{{agendaId}}
+Content-Type: application/json
+Authorization: {{TokenUser2}}
+
+### GET "/agendas/:id" - Role 'User' USER1 logged --> 200 OK
+GET {{Api}}/agendas/{{agendaId}}
+Content-Type: application/json
+Authorization: {{TokenUser1}}
+
+
+
+### DELETE "/agendas/:id"
+#########################
+### Only the user that created the agenda, can delete it
+
+
 
 ### DELETE "/agendas/:id" - Role 'Admin' --> 403 Forbidden
-#########################
 DELETE {{Api}}/agendas/{{agendaId}}
 Content-Type: application/json
 Authorization: {{TokenAdmin}}
 
-### DELETE "/agendas/:id" - Role 'User' --> 200 OK
-#########################
+### DELETE "/agendas/:id" - Role 'User' USER2 not logged --> 403 Forbidden
 DELETE {{Api}}/agendas/{{agendaId}}
 Content-Type: application/json
-Authorization: {{TokenUser}}
+Authorization: {{TokenUser2}}
+
+### DELETE "/agendas/:id" - Role 'User' USER1 logged --> 200 OK
+DELETE {{Api}}/agendas/{{agendaId}}
+Content-Type: application/json
+Authorization: {{TokenUser1}}
 
 
 

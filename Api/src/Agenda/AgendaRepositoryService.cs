@@ -13,13 +13,13 @@ public class AgendaRepositoryService(
   }
 
   // GET "/agendas"
-  public IEnumerable<Agenda> ReadAllByUserId(Guid id) {
-    return _ctx.Agendas.Where(a => a.UserId == id).OrderByDescending(a => a.Created);
+  public IEnumerable<Agenda> ReadAllByUserId(Guid userId) {
+    return _ctx.Agendas.Where(a => a.UserId == userId).OrderByDescending(a => a.Created);
   }
 
   // GET "/agendas/:id"
-  public Agenda? ReadById(Guid id) {
-    return _ctx.Agendas.Find(id);
+  public Agenda? ReadByUserId(Guid userId, Guid id) {
+    return _ctx.Agendas.Where(a => a.UserId == userId).FirstOrDefault(a => a.Id == id);
   }
 
   // DELETE "/agendas/:id"
@@ -29,6 +29,11 @@ public class AgendaRepositoryService(
 
     _ctx.Agendas.Remove(agenda);
     return _ctx.SaveChanges() > 0; // affectedRows ~1
+  }
+
+  //  AUX
+  public Agenda? ReadById(Guid id) {
+    return _ctx.Agendas.Find(id);
   }
 }
 
