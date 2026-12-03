@@ -43,7 +43,7 @@ Content-Type: application/json
 
 @TokenUser2 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtNzNmZC05ZDBhLTMyYzZhOTk3ZWEzYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IkZpaW5rYUB5b3BtYWlsLmNvbSIsImp0aSI6IjAxYTIzMmU1LThiOGUtNzg0OC04MDg5LWY4Yjg0YTE5NjBmZiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlVzZXIiLCJuYmYiOjE3OTYxNTAyMzMsImV4cCI6MTc5NjE1MTEzMywiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.8fAXhWytMbaKPSJ-RghL5GRlITWysU17i9R_mi30pj4
 
-@TokenUser1 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMzMwMy1jZDcyLTcwMWUtYmNmMy1iNjA2MDA1NzgwNTQiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MTUyMjE2LCJleHAiOjE3OTYxNTMxMTYsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.eFnI2X3dpGfSzJ7HkDBHGku3g-Ci6mVEbbZ6FuyMthU
+@TokenUser1 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyMzliNi0wOTEzLTcwYTYtOTNmZS1lNTE1ODQ5OGUyMDciLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2MjY0NTYwLCJleHAiOjE3OTYyNjU0NjAsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.46tIh6z8xJ1Jo7AcVPO_eVS--GA-6aioPMTrGIxcTR8
 
 
 
@@ -107,25 +107,37 @@ Authorization: {{TokenAdmin}}
 {
   "Name":"Agenda TEST",
   "MunicipalityId":"{{MunicipalityBarcelona}}",
-  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7fd0-9cda-76b79d8a8324"
+  "CropIds":"01a2380d-a17c-7bb5-847d-4c7b91a65e0c, 01a2380d-a17c-7153-befe-07c6ed0b1dcd"
 }
 
 
-### POST "/agendas" - Role 'User' -> OK 200
+### POST "/agendas" - Role 'User' (winter Csa) -> OK 200
 POST {{Api}}/agendas
 Content-Type: application/json
 Authorization: {{TokenUser1}}
 
 {
-  "Name":"Agenda TEST",
+  "Name":"Agenda TEST Winter Csa",
   "MunicipalityId":"{{MunicipalityBarcelona}}",
-  "CropIds":"01a224e8-dd78-71e6-bd04-0f76f2d43ddf, 01a224e8-dd78-7fd0-9cda-76b79d8a8324"
+  "CropIds":"01a2380d-a17c-7aad-bee9-6ebd824be25c, 01a2380d-a17c-7153-befe-07c6ed0b1dcd, 01a2380d-a17c-7431-b956-d5a59b6e3e4e"
+}
+
+### POST "/agendas" - Role 'User' (fall Csa) -> OK 200
+POST {{Api}}/agendas
+Content-Type: application/json
+Authorization: {{TokenUser1}}
+
+{
+  "Name":"Agenda TEST Fall Csa",
+  "MunicipalityId":"{{MunicipalityBarcelona}}",
+  "CropIds":"01a2380d-a17c-7bb5-847d-4c7b91a65e0c"
 }
 
 
 
 ### The testing agenda must be cerated by USER 1!
-@agendaId = 01a232f1-9274-714a-bbe3-4787d93fb7af
+@agendaId1 = 01a2398b-7467-79fd-b141-c99fdfe25198
+@agendaId2 = 01a2398f-fadd-7d1e-a8e8-0d1522612f6f
 
 
 
@@ -159,17 +171,22 @@ Authorization: {{TokenUser1}}
 
 
 ### GET "/agendas/:id" - Role 'Admin' --> 403 Forbidden
-GET {{Api}}/agendas/{{agendaId}}
+GET {{Api}}/agendas/{{agendaId1}}
 Content-Type: application/json
 Authorization: {{TokenAdmin}}
 
 ### GET "/agendas/:id" - Role 'User' USER2 not logged --> 403 Forbidden
-GET {{Api}}/agendas/{{agendaId}}
+GET {{Api}}/agendas/{{agendaId1}}
 Content-Type: application/json
 Authorization: {{TokenUser2}}
 
-### GET "/agendas/:id" - Role 'User' USER1 logged --> 200 OK
-GET {{Api}}/agendas/{{agendaId}}
+### GET "/agendas/:id" - Role 'User' USER1 logged (within) --> 200 OK
+GET {{Api}}/agendas/{{agendaId1}}
+Content-Type: application/json
+Authorization: {{TokenUser1}}
+
+### GET "/agendas/:id" - Role 'User' USER1 logged (year overlap) --> 200 OK
+GET {{Api}}/agendas/{{agendaId2}}
 Content-Type: application/json
 Authorization: {{TokenUser1}}
 
@@ -182,17 +199,17 @@ Authorization: {{TokenUser1}}
 
 
 ### DELETE "/agendas/:id" - Role 'Admin' --> 403 Forbidden
-DELETE {{Api}}/agendas/{{agendaId}}
+DELETE {{Api}}/agendas/{{agendaId1}}
 Content-Type: application/json
 Authorization: {{TokenAdmin}}
 
 ### DELETE "/agendas/:id" - Role 'User' USER2 not logged --> 403 Forbidden
-DELETE {{Api}}/agendas/{{agendaId}}
+DELETE {{Api}}/agendas/{{agendaId1}}
 Content-Type: application/json
 Authorization: {{TokenUser2}}
 
 ### DELETE "/agendas/:id" - Role 'User' USER1 logged --> 200 OK
-DELETE {{Api}}/agendas/{{agendaId}}
+DELETE {{Api}}/agendas/{{agendaId1}}
 Content-Type: application/json
 Authorization: {{TokenUser1}}
 
@@ -204,11 +221,9 @@ Authorization: {{TokenUser1}}
 
 
 @OpenMeteo = https://api.open-meteo.com/v1
-# @POI_Esparreguera = latitude=41.5381&longitude=1.8702
+@POI_Esparreguera = latitude=41.5381&longitude=1.8702
 
 
 ### GET "/forecast"
-################
-
-# GET {{Api}}/forecast?{{POI_Esparreguera}}&daily=et0_fao_evapotranspiration,precipitation_sum&timezone=Europe%2FBerlin
-# Content-Type: application/json
+GET {{Api}}/forecast?{{POI_Esparreguera}}&daily=et0_fao_evapotranspiration,precipitation_sum&timezone=Europe%2FBerlin
+Content-Type: application/json

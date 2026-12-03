@@ -13,7 +13,6 @@ public record AgendaViewDto(
     DateTimeOffset Created,
     string Name,
     string MunicipalityName,
-    double WaterBalanceIdx,
     string SeedingSeason,
     string Clima, // Clima
     CropDto[] Crops

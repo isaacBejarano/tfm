@@ -23,14 +23,12 @@ public record CropDto(
   string HarvestInit,
   string HarvestEnd,
   string DaysToHarvest,
-
-  // TODO: STEP 1 --> show seed, seedbed, thining, harvest days + future and past
-
-
   // action: irrigation
-  // cada crop tiene un Kc diferente y un watering default days diff
-  // TODO: algoritmo 1
-  string WaterDeficit
+  DateTimeOffset[] WateringDays
+
+// cada crop tiene un Kc diferente y un watering default days diff
+// TODO: algoritmo 1 (no hay calculo ETC. solo Water Deficit every X Irrigation Days)
+// string WaterDeficit
 
 // TODO: algoritmo 2
 

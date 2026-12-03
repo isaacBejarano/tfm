@@ -104,63 +104,361 @@ export class Agenda {
             .agenda(agendaId)
             .pipe(
               tap((dto) => {
+                // FIXME: remove MOCK
+                // TODO: test 2 crops within year
                 const MOCK_AGENDA1: AgendaViewDto = {
-                  id: '01a22f01-2799-7571-9115-9385240e4cfb',
-                  created: '2026-12-01T00:28:54.553436+00:00',
-                  name: 'AGENDA 2030',
-                  municipalityName: 'Abadía',
-                  waterBalanceIdx: 22.64,
-                  seedingSeason: this._capitalize('fall'),
+                  id: '01a2398b-7467-79fd-b141-c99fdfe25198',
+                  created: '2026-12-03T01:36:10.34329+00:00',
+                  name: 'Agenda TEST',
+                  municipalityName: 'Barcelona',
+                  seedingSeason: 'winter',
                   clima: 'Csa',
                   crops: [
                     {
-                      id: '0a',
+                      species: 'Capsicum annuum',
+                      id: '01a2380d-a17c-7153-befe-07c6ed0b1dcd',
+                      name: 'Pimiento Dulce',
+                      clima: 'Csa',
+                      seedingSeason: 'winter',
+                      seedingInit: 'jan',
+                      seedingEnd: 'mar',
+                      hasSeedBed: true,
+                      hasThinning: false,
+                      harvestSeason: 'spring',
+                      harvestInit: 'may',
+                      harvestEnd: 'jul',
+                      daysToHarvest: '150',
+                      wateringDays: [
+                        '2026-01-01T00:00:00+01:00',
+                        '2026-01-05T00:00:00+01:00',
+                        '2026-01-09T00:00:00+01:00',
+                        '2026-01-13T00:00:00+01:00',
+                        '2026-01-17T00:00:00+01:00',
+                        '2026-01-21T00:00:00+01:00',
+                        '2026-01-25T00:00:00+01:00',
+                        '2026-01-29T00:00:00+01:00',
+                        '2026-02-02T00:00:00+01:00',
+                        '2026-02-06T00:00:00+01:00',
+                        '2026-02-10T00:00:00+01:00',
+                        '2026-02-14T00:00:00+01:00',
+                        '2026-02-18T00:00:00+01:00',
+                        '2026-02-22T00:00:00+01:00',
+                        '2026-02-26T00:00:00+01:00',
+                        '2026-03-02T00:00:00+01:00',
+                        '2026-03-06T00:00:00+01:00',
+                        '2026-03-10T00:00:00+01:00',
+                        '2026-03-14T00:00:00+01:00',
+                        '2026-03-18T00:00:00+01:00',
+                        '2026-03-22T00:00:00+01:00',
+                        '2026-03-26T00:00:00+01:00',
+                        '2026-03-30T00:00:00+02:00',
+                        '2026-04-03T00:00:00+02:00',
+                        '2026-04-07T00:00:00+02:00',
+                        '2026-04-11T00:00:00+02:00',
+                        '2026-04-15T00:00:00+02:00',
+                        '2026-04-19T00:00:00+02:00',
+                        '2026-04-23T00:00:00+02:00',
+                        '2026-04-27T00:00:00+02:00',
+                        '2026-05-01T00:00:00+02:00',
+                        '2026-05-05T00:00:00+02:00',
+                        '2026-05-09T00:00:00+02:00',
+                        '2026-05-13T00:00:00+02:00',
+                        '2026-05-17T00:00:00+02:00',
+                        '2026-05-21T00:00:00+02:00',
+                        '2026-05-25T00:00:00+02:00',
+                        '2026-05-29T00:00:00+02:00',
+                        '2026-06-02T00:00:00+02:00',
+                        '2026-06-06T00:00:00+02:00',
+                        '2026-06-10T00:00:00+02:00',
+                        '2026-06-14T00:00:00+02:00',
+                        '2026-06-18T00:00:00+02:00',
+                        '2026-06-22T00:00:00+02:00',
+                        '2026-06-26T00:00:00+02:00',
+                        '2026-06-30T00:00:00+02:00',
+                        '2026-07-04T00:00:00+02:00',
+                        '2026-07-08T00:00:00+02:00',
+                        '2026-07-12T00:00:00+02:00',
+                        '2026-07-16T00:00:00+02:00',
+                        '2026-07-20T00:00:00+02:00',
+                        '2026-07-24T00:00:00+02:00',
+                        '2026-07-28T00:00:00+02:00',
+                      ],
+                    },
+                    {
+                      species: 'Capsicum chinense',
+                      id: '01a2380d-a17c-7431-b956-d5a59b6e3e4e',
+                      name: 'Ghost Pepper / Naga Jolokia',
+                      clima: 'Csa',
+                      seedingSeason: 'winter',
+                      seedingInit: 'jan',
+                      seedingEnd: 'mar',
+                      hasSeedBed: true,
+                      hasThinning: false,
+                      harvestSeason: 'spring',
+                      harvestInit: 'jul',
+                      harvestEnd: 'sep',
+                      daysToHarvest: '210',
+                      wateringDays: [
+                        '2026-01-01T00:00:00+01:00',
+                        '2026-01-05T00:00:00+01:00',
+                        '2026-01-09T00:00:00+01:00',
+                        '2026-01-13T00:00:00+01:00',
+                        '2026-01-17T00:00:00+01:00',
+                        '2026-01-21T00:00:00+01:00',
+                        '2026-01-25T00:00:00+01:00',
+                        '2026-01-29T00:00:00+01:00',
+                        '2026-02-02T00:00:00+01:00',
+                        '2026-02-06T00:00:00+01:00',
+                        '2026-02-10T00:00:00+01:00',
+                        '2026-02-14T00:00:00+01:00',
+                        '2026-02-18T00:00:00+01:00',
+                        '2026-02-22T00:00:00+01:00',
+                        '2026-02-26T00:00:00+01:00',
+                        '2026-03-02T00:00:00+01:00',
+                        '2026-03-06T00:00:00+01:00',
+                        '2026-03-10T00:00:00+01:00',
+                        '2026-03-14T00:00:00+01:00',
+                        '2026-03-18T00:00:00+01:00',
+                        '2026-03-22T00:00:00+01:00',
+                        '2026-03-26T00:00:00+01:00',
+                        '2026-03-30T00:00:00+02:00',
+                        '2026-04-03T00:00:00+02:00',
+                        '2026-04-07T00:00:00+02:00',
+                        '2026-04-11T00:00:00+02:00',
+                        '2026-04-15T00:00:00+02:00',
+                        '2026-04-19T00:00:00+02:00',
+                        '2026-04-23T00:00:00+02:00',
+                        '2026-04-27T00:00:00+02:00',
+                        '2026-05-01T00:00:00+02:00',
+                        '2026-05-05T00:00:00+02:00',
+                        '2026-05-09T00:00:00+02:00',
+                        '2026-05-13T00:00:00+02:00',
+                        '2026-05-17T00:00:00+02:00',
+                        '2026-05-21T00:00:00+02:00',
+                        '2026-05-25T00:00:00+02:00',
+                        '2026-05-29T00:00:00+02:00',
+                        '2026-06-02T00:00:00+02:00',
+                        '2026-06-06T00:00:00+02:00',
+                        '2026-06-10T00:00:00+02:00',
+                        '2026-06-14T00:00:00+02:00',
+                        '2026-06-18T00:00:00+02:00',
+                        '2026-06-22T00:00:00+02:00',
+                        '2026-06-26T00:00:00+02:00',
+                        '2026-06-30T00:00:00+02:00',
+                        '2026-07-04T00:00:00+02:00',
+                        '2026-07-08T00:00:00+02:00',
+                        '2026-07-12T00:00:00+02:00',
+                        '2026-07-16T00:00:00+02:00',
+                        '2026-07-20T00:00:00+02:00',
+                        '2026-07-24T00:00:00+02:00',
+                        '2026-07-28T00:00:00+02:00',
+                        '2026-08-01T00:00:00+02:00',
+                        '2026-08-05T00:00:00+02:00',
+                        '2026-08-09T00:00:00+02:00',
+                        '2026-08-13T00:00:00+02:00',
+                        '2026-08-17T00:00:00+02:00',
+                        '2026-08-21T00:00:00+02:00',
+                        '2026-08-25T00:00:00+02:00',
+                        '2026-08-29T00:00:00+02:00',
+                        '2026-09-02T00:00:00+02:00',
+                        '2026-09-06T00:00:00+02:00',
+                        '2026-09-10T00:00:00+02:00',
+                        '2026-09-14T00:00:00+02:00',
+                        '2026-09-18T00:00:00+02:00',
+                        '2026-09-22T00:00:00+02:00',
+                        '2026-09-26T00:00:00+02:00',
+                      ],
+                    },
+                    {
+                      species: 'Solanum lycopersicum',
+                      id: '01a2380d-a17c-7aad-bee9-6ebd824be25c',
+                      name: 'Tomate Green Zebra',
+                      clima: 'Csa',
+                      seedingSeason: 'winter',
+                      seedingInit: 'feb',
+                      seedingEnd: 'may',
+                      hasSeedBed: true,
+                      hasThinning: false,
+                      harvestSeason: 'summer',
+                      harvestInit: 'jun',
+                      harvestEnd: 'sep',
+                      daysToHarvest: '150',
+                      wateringDays: [
+                        '2026-02-01T00:00:00+01:00',
+                        '2026-02-07T00:00:00+01:00',
+                        '2026-02-13T00:00:00+01:00',
+                        '2026-02-19T00:00:00+01:00',
+                        '2026-02-25T00:00:00+01:00',
+                        '2026-03-03T00:00:00+01:00',
+                        '2026-03-09T00:00:00+01:00',
+                        '2026-03-15T00:00:00+01:00',
+                        '2026-03-21T00:00:00+01:00',
+                        '2026-03-27T00:00:00+01:00',
+                        '2026-04-02T00:00:00+02:00',
+                        '2026-04-08T00:00:00+02:00',
+                        '2026-04-14T00:00:00+02:00',
+                        '2026-04-20T00:00:00+02:00',
+                        '2026-04-26T00:00:00+02:00',
+                        '2026-05-02T00:00:00+02:00',
+                        '2026-05-08T00:00:00+02:00',
+                        '2026-05-14T00:00:00+02:00',
+                        '2026-05-20T00:00:00+02:00',
+                        '2026-05-26T00:00:00+02:00',
+                        '2026-06-01T00:00:00+02:00',
+                        '2026-06-07T00:00:00+02:00',
+                        '2026-06-13T00:00:00+02:00',
+                        '2026-06-19T00:00:00+02:00',
+                        '2026-06-25T00:00:00+02:00',
+                        '2026-07-01T00:00:00+02:00',
+                        '2026-07-07T00:00:00+02:00',
+                        '2026-07-13T00:00:00+02:00',
+                        '2026-07-19T00:00:00+02:00',
+                        '2026-07-25T00:00:00+02:00',
+                        '2026-07-31T00:00:00+02:00',
+                        '2026-08-06T00:00:00+02:00',
+                        '2026-08-12T00:00:00+02:00',
+                        '2026-08-18T00:00:00+02:00',
+                        '2026-08-24T00:00:00+02:00',
+                        '2026-08-30T00:00:00+02:00',
+                        '2026-09-05T00:00:00+02:00',
+                        '2026-09-11T00:00:00+02:00',
+                        '2026-09-17T00:00:00+02:00',
+                        '2026-09-23T00:00:00+02:00',
+                      ],
+                    },
+                  ],
+                };
+
+                // TODO: test 1 crop overlap year
+                const MOCK_AGENDA2: AgendaViewDto = {
+                  id: '01a2398f-fadd-7d1e-a8e8-0d1522612f6f',
+                  created: '2026-12-03T01:41:06.909614+00:00',
+                  name: 'Agenda TEST Fall Csa',
+                  municipalityName: 'Barcelona',
+                  seedingSeason: 'fall',
+                  clima: 'Csa',
+                  crops: [
+                    {
                       species: 'Daucus Carota',
+                      id: '01a2380d-a17c-7bb5-847d-4c7b91a65e0c',
                       name: 'Zanahoria Forrajera Morada',
                       clima: 'Csa',
                       seedingSeason: 'fall',
                       seedingInit: 'oct',
                       seedingEnd: 'nov',
-                      hasSeedBed: true,
+                      hasSeedBed: false,
                       hasThinning: true,
                       harvestSeason: 'winter',
                       harvestInit: 'feb',
                       harvestEnd: 'mar',
                       daysToHarvest: '150',
-                      waterDeficit: '2',
-                    },
-                    {
-                      id: '1b',
-                      species: 'Solanum lycopersicum',
-                      name: 'Tomate Green Zebra',
-                      clima: 'Csa',
-                      seedingSeason: 'fall',
-                      seedingInit: 'nov',
-                      seedingEnd: 'dec',
-                      hasSeedBed: true,
-                      hasThinning: true,
-                      harvestSeason: 'winter',
-                      harvestInit: 'jan',
-                      harvestEnd: 'feb',
-                      daysToHarvest: '90',
-                      waterDeficit: '5',
+                      wateringDays: [
+                        '2026-10-01T00:00:00+02:00',
+                        '2026-10-03T00:00:00+02:00',
+                        '2026-10-05T00:00:00+02:00',
+                        '2026-10-07T00:00:00+02:00',
+                        '2026-10-09T00:00:00+02:00',
+                        '2026-10-11T00:00:00+02:00',
+                        '2026-10-13T00:00:00+02:00',
+                        '2026-10-15T00:00:00+02:00',
+                        '2026-10-17T00:00:00+02:00',
+                        '2026-10-19T00:00:00+02:00',
+                        '2026-10-21T00:00:00+02:00',
+                        '2026-10-23T00:00:00+02:00',
+                        '2026-10-25T00:00:00+02:00',
+                        '2026-10-27T00:00:00+01:00',
+                        '2026-10-29T00:00:00+01:00',
+                        '2026-10-31T00:00:00+01:00',
+                        '2026-11-02T00:00:00+01:00',
+                        '2026-11-04T00:00:00+01:00',
+                        '2026-11-06T00:00:00+01:00',
+                        '2026-11-08T00:00:00+01:00',
+                        '2026-11-10T00:00:00+01:00',
+                        '2026-11-12T00:00:00+01:00',
+                        '2026-11-14T00:00:00+01:00',
+                        '2026-11-16T00:00:00+01:00',
+                        '2026-11-18T00:00:00+01:00',
+                        '2026-11-20T00:00:00+01:00',
+                        '2026-11-22T00:00:00+01:00',
+                        '2026-11-24T00:00:00+01:00',
+                        '2026-11-26T00:00:00+01:00',
+                        '2026-11-28T00:00:00+01:00',
+                        '2026-11-30T00:00:00+01:00',
+                        '2026-12-02T00:00:00+01:00',
+                        '2026-12-04T00:00:00+01:00',
+                        '2026-12-06T00:00:00+01:00',
+                        '2026-12-08T00:00:00+01:00',
+                        '2026-12-10T00:00:00+01:00',
+                        '2026-12-12T00:00:00+01:00',
+                        '2026-12-14T00:00:00+01:00',
+                        '2026-12-16T00:00:00+01:00',
+                        '2026-12-18T00:00:00+01:00',
+                        '2026-12-20T00:00:00+01:00',
+                        '2026-12-22T00:00:00+01:00',
+                        '2026-12-24T00:00:00+01:00',
+                        '2026-12-26T00:00:00+01:00',
+                        '2026-12-28T00:00:00+01:00',
+                        '2026-12-30T00:00:00+01:00',
+                        '2027-01-01T00:00:00+01:00',
+                        '2027-01-03T00:00:00+01:00',
+                        '2027-01-05T00:00:00+01:00',
+                        '2027-01-07T00:00:00+01:00',
+                        '2027-01-09T00:00:00+01:00',
+                        '2027-01-11T00:00:00+01:00',
+                        '2027-01-13T00:00:00+01:00',
+                        '2027-01-15T00:00:00+01:00',
+                        '2027-01-17T00:00:00+01:00',
+                        '2027-01-19T00:00:00+01:00',
+                        '2027-01-21T00:00:00+01:00',
+                        '2027-01-23T00:00:00+01:00',
+                        '2027-01-25T00:00:00+01:00',
+                        '2027-01-27T00:00:00+01:00',
+                        '2027-01-29T00:00:00+01:00',
+                        '2027-01-31T00:00:00+01:00',
+                        '2027-02-02T00:00:00+01:00',
+                        '2027-02-04T00:00:00+01:00',
+                        '2027-02-06T00:00:00+01:00',
+                        '2027-02-08T00:00:00+01:00',
+                        '2027-02-10T00:00:00+01:00',
+                        '2027-02-12T00:00:00+01:00',
+                        '2027-02-14T00:00:00+01:00',
+                        '2027-02-16T00:00:00+01:00',
+                        '2027-02-18T00:00:00+01:00',
+                        '2027-02-20T00:00:00+01:00',
+                        '2027-02-22T00:00:00+01:00',
+                        '2027-02-24T00:00:00+01:00',
+                        '2027-02-26T00:00:00+01:00',
+                        '2027-02-28T00:00:00+01:00',
+                        '2027-03-02T00:00:00+01:00',
+                        '2027-03-04T00:00:00+01:00',
+                        '2027-03-06T00:00:00+01:00',
+                        '2027-03-08T00:00:00+01:00',
+                        '2027-03-10T00:00:00+01:00',
+                        '2027-03-12T00:00:00+01:00',
+                        '2027-03-14T00:00:00+01:00',
+                        '2027-03-16T00:00:00+01:00',
+                        '2027-03-18T00:00:00+01:00',
+                        '2027-03-20T00:00:00+01:00',
+                        '2027-03-22T00:00:00+01:00',
+                        '2027-03-24T00:00:00+01:00',
+                        '2027-03-26T00:00:00+01:00',
+                        '2027-03-28T00:00:00+01:00',
+                      ],
                     },
                   ],
                 };
 
-                // this.agenda.set(MOCK_AGENDA1);
+                this.agenda.set(MOCK_AGENDA1); // FIXME: remove MOCK
 
-                // TODO:
-                this.agenda.set({
-                  id: dto.id,
-                  created: new Date(dto.created).toISOString(), // ~today
-                  name: dto.name,
-                  municipalityName: dto.municipalityName,
-                  waterBalanceIdx: dto.waterBalanceIdx,
-                  seedingSeason: this._capitalize(dto.seedingSeason),
-                  clima: dto.clima,
-                  crops: dto.crops,
-                });
+                // this.agenda.set({
+                //   id: dto.id,
+                //   created: new Date(dto.created).toISOString(), // ~today
+                //   name: dto.name,
+                //   municipalityName: dto.municipalityName,
+                //   seedingSeason: this._capitalize(dto.seedingSeason),
+                //   clima: dto.clima,
+                //   crops: dto.crops,
+                // });
               }),
             )
             .subscribe(); // 1-time susbs
@@ -226,7 +524,7 @@ export class Agenda {
     // CropDo from API already share same Clima
     const _tasks: Omit<GardenTask, 'order'>[] = [];
 
-    this.agenda()!.crops.forEach((crop, i) => {
+    this.agenda()!.crops.forEach((crop) => {
       const _seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
       const _seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
       const seedingInit = new Date(this.today.getFullYear(), _seedingInit, 1);
@@ -246,6 +544,7 @@ export class Agenda {
           dateEnd: seedingEnd,
           crops: [crop],
         });
+
       if (crop.hasThinning)
         _tasks.push({
           action: 'thinning',
@@ -253,6 +552,7 @@ export class Agenda {
           dateEnd: seedingEnd,
           crops: [crop],
         });
+
       if (lateOrSameDate(day, seedingInit) && earlyOrSameDate(day, seedingEnd))
         _tasks.push({
           action: 'seeding',
@@ -262,16 +562,22 @@ export class Agenda {
         });
 
       // harvest
-      if (lateOrSameDate(day, harvestInit) && earlyOrSameDate(day, harvestEnd)) {
+      if (lateOrSameDate(day, harvestInit) && earlyOrSameDate(day, harvestEnd))
         _tasks.push({
           action: 'harvest',
           dateInit: harvestInit,
           dateEnd: harvestEnd,
           crops: [crop],
         });
-      }
 
-      // TODO: irrigations
+      // wateringDays
+      if (crop.wateringDays.length > 0)
+        _tasks.push({
+          action: 'irrigation',
+          dateInit: seedingInit,
+          dateEnd: harvestEnd,
+          crops: [crop],
+        });
     });
 
     const renderableTasks: GardenTaskRender[] = [];
@@ -296,23 +602,22 @@ export class Agenda {
       action: 'harvest',
       crops: new Set(),
     };
+    const irrigations: CropWildcard = {
+      order: 4,
+      action: 'irrigation',
+      crops: new Set(),
+    };
 
+    // dateInit & dateEnd limit the scope for rendering certain action for all crops of the agenda
     _tasks
       .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
       .forEach((task) => {
-        if (task.action === 'seeding') {
-          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
-          seedings.crops.add(...newCrops);
-        } else if (task.action === 'seedbed') {
-          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
-          seedbeds.crops.add(...newCrops);
-        } else if (task.action === 'thinning') {
-          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
-          thinnings.crops.add(...newCrops);
-        } else if (task.action === 'harvest') {
-          const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
-          harvests.crops.add(...newCrops);
-        }
+        const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
+        if (task.action === 'seeding') seedings.crops.add(...newCrops);
+        else if (task.action === 'seedbed') seedbeds.crops.add(...newCrops);
+        else if (task.action === 'thinning') thinnings.crops.add(...newCrops);
+        else if (task.action === 'harvest') harvests.crops.add(...newCrops);
+        else if (task.action === 'irrigation') irrigations.crops.add(...newCrops);
       });
 
     // mutate
@@ -320,26 +625,14 @@ export class Agenda {
     seedbeds.crops = Array.from(seedbeds.crops);
     thinnings.crops = Array.from(thinnings.crops);
     harvests.crops = Array.from(harvests.crops);
+    irrigations.crops = Array.from(irrigations.crops);
     renderableTasks.push(seedings);
     renderableTasks.push(seedbeds);
     renderableTasks.push(thinnings);
     renderableTasks.push(harvests);
+    renderableTasks.push(irrigations);
 
     return renderableTasks.filter((task) => task.crops.length > 0);
-
-    // // action: seeding
-    // seedingSeason: string; // RED
-    // seedingInit: string;
-    // seedingEnd: string;
-    // hasSeedBed: boolean; // badge
-    // hasThinning: boolean; // badge
-    // // action: harvest
-    // harvestSeason: string; // GREEN
-    // harvestInit: string;
-    // harvestEnd: string;
-    // daysToHarvest: string;
-    // // action: irrigation
-    // irrigation: string; // BLUE
   }
 
   // UI utils

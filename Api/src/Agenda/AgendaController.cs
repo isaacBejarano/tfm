@@ -14,6 +14,23 @@ public class AgendaController(
   ICropRepositoryService _cropRepoSrv,
   IAgendaRepositoryService _agendaRepoSrv
   ) : ControllerBase {
+  // "20L Pot" (30cm diameter * ~28cm height)
+  private static readonly double _WaterBalanceIdx = 22.64;
+  private static readonly Dictionary<string, int> _Months = new(StringComparer.Ordinal)
+    {
+      { "jan", 1 },
+      { "feb", 2 },
+      { "mar", 3 },
+      { "apr", 4 },
+      { "may", 5 },
+      { "jun", 6 },
+      { "jul", 7 },
+      { "ago", 8 },
+      { "sep", 9 },
+      { "oct", 10 },
+      { "nov", 11 },
+      { "dec", 12 }
+    };
 
   // POST "/agendas"
   [HttpPost]
@@ -137,33 +154,55 @@ public class AgendaController(
           HarvestEnd: crop.HarvestEnd,
           DaysToHarvest: crop.DaysToHarvest,
           // action: irrigation
-          WaterDeficit: crop.Irrigation
+          WateringDays: WateringPlanDefault(crop)
         )
       )
     ];
 
-    double WaterBalanceIdx = 22.64; // for a "20L Pot" (30cm diameter * ~28cm height)
 
     AgendaViewDto item = new(
       Id: agenda.Id,
       Created: agenda.Created,
       Name: agenda.Name,
       MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? "",
-      WaterBalanceIdx,
       SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops should have the same seeson
       Clima: _crops.FirstOrDefault()?.Clima ?? "", // all filtered crops should have the same seeson
       Crops: _crops
     );
 
-
-    // FIXME: los algoritmos los  uieres provados pa q no te los robe la competenbcia --> API computes
-    // TODO: ALGORITHM 1
-
-
     var dto = new ResponseDto<AgendaViewDto>([item], "");
     return StatusCode(StatusCodes.Status200OK, dto);
   }
 
+  // AUX
+
+  // Algor 1 - default
+  private static DateTimeOffset[] WateringPlanDefault(Crop crop) {
+    // watering month limits
+    int seedingMonthInit = _Months.TryGetValue(crop.SeedingInit, out int _SeedingInit) ? _SeedingInit : -1;
+    int harvestMonthEnd = _Months.TryGetValue(crop.HarvestEnd, out int _HarvestEnd) ? _HarvestEnd : -1;
+    if (seedingMonthInit * harvestMonthEnd < 0) throw new ArgumentException("Error en el cálculo de la planificación del riego.");
+
+    // watering date limits
+    DateTime pivot = new(DateTime.Now.Year, seedingMonthInit, 1); // 10
+    bool isOverlapTransYear = seedingMonthInit > harvestMonthEnd;
+    DateTime harvestEnd = new(DateTime.Now.Year + (isOverlapTransYear ? 1 : 0), harvestMonthEnd, 28); // 3
+    int irrigationLapseDays = int.Parse(crop.Irrigation);
+
+    // update pivot towards 'harvestEnd'
+    List<DateTimeOffset> wateringDays = [];
+    while (pivot <= harvestEnd) {
+      wateringDays.Add(pivot); // start irriagtion on 'SeedingInit'
+      pivot = pivot.AddDays(irrigationLapseDays); // inmutable pivot move; then update
+    }
+
+    return [.. wateringDays];
+  }
+
+  // TODO: ALGOR 2 - fine tuning current week
+  private static double IrrigationDailyDeficit(string everyEachDays) {
+    return _WaterBalanceIdx / int.Parse(everyEachDays);
+  }
 
   // DELETE "/agendas/:id"
   [HttpDelete("{id:Guid}")]
