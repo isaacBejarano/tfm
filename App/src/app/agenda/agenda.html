@@ -48,13 +48,13 @@
 
   <div class="p-2">
     <!-- nav week -->
-    <div class="w-full mb-4 md:mb-6 flex justify-center">
+    <nav class="w-full mb-4 md:mb-6 flex justify-center">
       <app-btn
         ariaLabel="Botón para navegar a la semana anterior"
-        [css]="`my-4 ${btnGraySlim}`"
+        [css]="`my-4 ${btnGraySlim} active:shadow-green-400`"
         ($click)="resetWeekMonday('prev')"
       >
-        <svg class="size-5 fill-current" viewBox="0 0 100 100">
+        <svg class="size-5 fill-current active:fill-green-300" viewBox="0 0 100 100">
           <use xlink:href="svg/icon-sprite.xml#icon-chevron-left" />
         </svg>
       </app-btn>
@@ -68,14 +68,14 @@
 
       <app-btn
         ariaLabel="Botón para navegar a la semana siguiente"
-        [css]="`my-4 ${btnGraySlim}`"
+        [css]="`my-4 ${btnGraySlim} active:shadow-green-400`"
         ($click)="resetWeekMonday('next')"
       >
-        <svg class="size-5 fill-current" viewBox="0 0 100 100">
+        <svg class="size-5 fill-current active:fill-green-300" viewBox="0 0 100 100">
           <use xlink:href="svg/icon-sprite.xml#icon-chevron-right" />
         </svg>
       </app-btn>
-    </div>
+    </nav>
 
     <!-- task/day (cards) -->
     <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-7 gap-4">
@@ -84,8 +84,8 @@
           class="p-3 rounded-xl shadow-lg border-1"
           /* currentWeekTasks.some((task) => task?.action) ? 'bg-green-600/5' : '', */
           [class]="[
-            sameDate(day, _today) ? 'border-blue-500/50' : 'border-green-700/15',
-            sameDate(day, _today) ? 'shadow-blue-900/15' : 'shadow-green-900/15',
+            sameDate(day, _today) ? 'border-green-400/50' : 'border-green-700/15',
+            sameDate(day, _today) ? 'shadow-green-800/25' : 'shadow-green-900/15',
           ]"
         >
           <!-- DAY -->
@@ -95,7 +95,7 @@
             </span>
             <span
               class="font-bold text-lg"
-              [class]="sameDate(day, _today) ? 'text-blue-500' : 'text-mauve-400'"
+              [class]="sameDate(day, _today) ? 'text-green-500' : 'text-mauve-400'"
             >
               {{ languageSrv.toLangMonth('es', day | date: 'd MMM' : '') }}
             </span>
@@ -111,19 +111,22 @@
           @let currentWeekTasks = getCurrentWeekTasks(day);
           <ul class="flex flex-col gap-4">
             @for (task of currentWeekTasks; track task.order) {
-              <li [class]="getColor(task.action)">
-                @if (task.crops.every((crop) => crop !== null)) {
+              @if (!areCropsEmpty(task.crops)) {
+                <li [class]="getColor(task.action)">
                   <span class="block font-bold uppercase mb-1">
                     {{ getIcon(task.action) }}
                     {{ languageSrv.toLangGardenAction('es', task.action) }}
                   </span>
+
                   <ol class="pl-4 text-left space-y-0.5">
                     @for (crop of task.crops; track crop.id) {
-                      <li class="list-decimal font-extralight">{{ crop.name }}</li>
+                      @if (!isCropEmpty(crop)) {
+                        <li class="list-decimal font-extralight">{{ crop.name }}</li>
+                      }
                     }
                   </ol>
-                }
-              </li>
+                </li>
+              }
             } @empty {
               <li class="text-mauve-300/75 italic text-left">Ninguna tarea programada para hoy</li>
             }

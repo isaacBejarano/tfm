@@ -73,11 +73,11 @@ export class Agenda {
     thinning: '✂',
   };
   protected readonly colors: Record<GardenAction, string> = {
-    seeding: 'text-lime-300',
+    seeding: 'text-amber-300',
+    seedbed: 'text-green-300',
+    thinning: 'text-rose-300',
     irrigation: 'text-sky-300',
-    harvest: 'text-amber-300',
-    seedbed: 'text-orange-300',
-    thinning: 'text-green-300',
+    harvest: 'text-orange-300',
   };
   protected readonly btnGreenOutlineSlim: string = Btn.style('green', 'outline', 'slim', ['raise']);
   protected readonly btnGreenSlim: string = Btn.style('green', 'transparent', 'slim', ['raise']);
@@ -129,6 +129,7 @@ export class Agenda {
                       harvestInit: 'may',
                       harvestEnd: 'jul',
                       daysToHarvest: '150',
+                      // every 4 days
                       wateringDays: [
                         '2026-01-01T00:00:00+01:00',
                         '2026-01-05T00:00:00+01:00',
@@ -199,6 +200,7 @@ export class Agenda {
                       harvestInit: 'jul',
                       harvestEnd: 'sep',
                       daysToHarvest: '210',
+                      // every 4 days
                       wateringDays: [
                         '2026-01-01T00:00:00+01:00',
                         '2026-01-05T00:00:00+01:00',
@@ -284,6 +286,7 @@ export class Agenda {
                       harvestInit: 'jun',
                       harvestEnd: 'sep',
                       daysToHarvest: '150',
+                      // every 6 days
                       wateringDays: [
                         '2026-02-01T00:00:00+01:00',
                         '2026-02-07T00:00:00+01:00',
@@ -449,7 +452,7 @@ export class Agenda {
                   ],
                 };
 
-                // this.agenda.set(MOCK_AGENDA1); // FIXME: remove MOCK
+                // this.agenda.set(MOCK_AGENDA2); // FIXME: remove MOCK
                 this.agenda.set({
                   id: dto.id,
                   created: new Date(dto.created).toISOString(), // ~today
@@ -612,24 +615,29 @@ export class Agenda {
     _tasks
       .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
       .forEach((task) => {
-        const newCrops: CropRenderable[] = task.crops.map((crop) => ({
+        const taskedCrops: CropRenderable[] = task.crops.map((crop) => ({
           id: crop.id,
           name: crop.name,
         }));
-        if (task.action === 'seeding') seedings.crops.add(...newCrops);
-        else if (task.action === 'seedbed') seedbeds.crops.add(...newCrops);
-        else if (task.action === 'thinning') thinnings.crops.add(...newCrops);
-        else if (task.action === 'harvest') harvests.crops.add(...newCrops);
-        else if (task.action === 'irrigation') {
-          // filter scheduled watering days for crops
-          const wateringDays: number[] = [
-            ...task.crops.flatMap((crop) => crop.wateringDays.map((d) => new Date(d).getTime())),
-          ];
-          const wateredCrops: Array<CropRenderable | null> = task.crops.map((crop) =>
-            wateringDays.includes(day.getTime()) ? { id: crop.id, name: crop.name } : null,
-          );
 
-          // TODO: test again MO AGENDA 1 & 2
+        if (task.action === 'seeding') seedings.crops.add(...taskedCrops);
+        else if (task.action === 'seedbed') seedbeds.crops.add(...taskedCrops);
+        else if (task.action === 'thinning') thinnings.crops.add(...taskedCrops);
+        else if (task.action === 'harvest') harvests.crops.add(...taskedCrops);
+        else if (task.action === 'irrigation') {
+          const wateringDays: number[] = task.crops
+            .map((crop) => crop.wateringDays.map((d) => new Date(d).getTime()))
+            .flat(1);
+
+          // if day matches a watering day, add affected crop to irrigate
+          const wateredCrops: Array<CropRenderable | null> = task.crops
+            .map((crop) =>
+              wateringDays.includes(day.getTime())
+                ? { id: crop.id, name: crop.name }
+                : ({} as CropRenderable),
+            )
+            .flat(1);
+
           irrigations.crops.add(...wateredCrops);
         }
       });
@@ -651,6 +659,14 @@ export class Agenda {
   }
 
   // UI utils
+
+  protected areCropsEmpty(crops: CropRenderable[]): boolean {
+    return crops.every((crop) => Object.keys(crop).length === 0);
+  }
+
+  protected isCropEmpty(crop: CropRenderable): boolean {
+    return Object.keys(crop).length === 0;
+  }
 
   protected isCurrentWeek(): boolean {
     const currentWeekSunday: Date = structuredClone(this.currentWeekMonday()!);
