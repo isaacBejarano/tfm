@@ -4,13 +4,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map, tap } from 'rxjs';
 
-import { AgendaViewDto, CropDto } from '@agenda/agenda-dto.type';
-import { Crop, GardenAction, GardenIcon } from '@agenda/agenda-model.type';
+import { AgendaViewDto, CropDataSrc, CropDto } from '@agenda/agenda-dto.type';
+import { GardenAction, GardenIcon } from '@agenda/agenda-model.type';
 import { AgendaService } from '@agenda/agenda.service';
 import { Btn } from '@app/shared/components/btn';
 import { MONTHS } from '@shared/constants/months';
 import { LanguageService } from '@shared/services/lang.service';
-import { earlyOrSameDate, lateOrSameDate, sameDate } from '@shared/utils/date.util';
+import { earlyOrSameDateTime, lateOrSameDateTime, sameDateTime } from '@shared/utils/date.util';
 import { checkGuidv7 } from '@shared/utils/params.util';
 import { Season } from './agenda.enum';
 
@@ -23,11 +23,10 @@ type GardenTask = {
 };
 
 type GardenTaskRender = Pick<GardenTask, 'order' | 'action'> & {
-  crops: Pick<Crop, 'id' | 'name'>[];
+  crops: CropDataSrc[];
 };
 
 type CropWildcard = Pick<GardenTaskRender, 'order' | 'action'> & { crops: any };
-type CropRenderable = Pick<Crop, 'id' | 'name'>;
 
 @Component({
   selector: 'app-agenda',
@@ -58,7 +57,7 @@ export class Agenda {
   protected readonly today = new Date();
 
   // Utils
-  protected readonly sameDate = sameDate;
+  protected readonly sameDateTime = sameDateTime;
 
   // UI
 
@@ -556,7 +555,7 @@ export class Agenda {
           crops: [crop],
         });
 
-      if (lateOrSameDate(day, seedingInit) && earlyOrSameDate(day, seedingEnd))
+      if (lateOrSameDateTime(day, seedingInit) && earlyOrSameDateTime(day, seedingEnd))
         _tasks.push({
           action: 'seeding',
           dateInit: seedingInit,
@@ -565,7 +564,7 @@ export class Agenda {
         });
 
       // harvest
-      if (lateOrSameDate(day, harvestInit) && earlyOrSameDate(day, harvestEnd))
+      if (lateOrSameDateTime(day, harvestInit) && earlyOrSameDateTime(day, harvestEnd))
         _tasks.push({
           action: 'harvest',
           dateInit: harvestInit,
@@ -613,9 +612,11 @@ export class Agenda {
 
     // 'dateInit' & 'dateEnd' limit the scope for rendering certain action for all crops of the agenda
     _tasks
-      .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
+      .filter(
+        (task) => lateOrSameDateTime(day, task.dateInit) && earlyOrSameDateTime(day, task.dateEnd),
+      )
       .forEach((task) => {
-        const taskedCrops: CropRenderable[] = task.crops.map((crop) => ({
+        const taskedCrops: CropDataSrc[] = task.crops.map((crop) => ({
           id: crop.id,
           name: crop.name,
         }));
@@ -630,11 +631,11 @@ export class Agenda {
             .flat(1);
 
           // if day matches a watering day, add affected crop to irrigate
-          const wateredCrops: Array<CropRenderable | null> = task.crops
+          const wateredCrops: Array<CropDataSrc | null> = task.crops
             .map((crop) =>
               wateringDays.includes(day.getTime())
                 ? { id: crop.id, name: crop.name }
-                : ({} as CropRenderable),
+                : ({} as CropDataSrc),
             )
             .flat(1);
 
@@ -660,11 +661,11 @@ export class Agenda {
 
   // UI utils
 
-  protected areCropsEmpty(crops: CropRenderable[]): boolean {
+  protected areCropsEmpty(crops: CropDataSrc[]): boolean {
     return crops.every((crop) => Object.keys(crop).length === 0);
   }
 
-  protected isCropEmpty(crop: CropRenderable): boolean {
+  protected isCropEmpty(crop: CropDataSrc): boolean {
     return Object.keys(crop).length === 0;
   }
 

@@ -189,18 +189,22 @@ public class AgendaController(
     DateTime harvestEnd = new(DateTime.Now.Year + (isOverlapTransYear ? 1 : 0), harvestMonthEnd, 28); // 3
     int irrigationLapseDays = int.Parse(crop.Irrigation);
 
-    // update pivot towards 'harvestEnd'
+    // [ALGOR 1] Update pivot (seeding init date) towards 'harvestEnd' date & set watered day every crop.Irrigation days
     List<DateTimeOffset> wateringDays = [];
     while (pivot <= harvestEnd) {
       wateringDays.Add(pivot); // start irriagtion on 'SeedingInit'
       pivot = pivot.AddDays(irrigationLapseDays); // inmutable pivot move; then update
     }
 
+    // [ALGOR 2] fine-tune the current week using Open Meteo Crop's Evapotranspiration to define 7-natural-day Water Deficit Plan
+    DateOnly today = new();
+
+
     return [.. wateringDays];
   }
 
   // TODO: ALGOR 2 - fine tuning current week
-  private static double IrrigationDailyDeficit(string everyEachDays) {
+  private static double WaterDailyDeficit(string everyEachDays) {
     return _WaterBalanceIdx / int.Parse(everyEachDays);
   }
 

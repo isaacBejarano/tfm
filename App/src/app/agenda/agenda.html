@@ -84,8 +84,8 @@
           class="p-3 rounded-xl shadow-lg border-1"
           /* currentWeekTasks.some((task) => task?.action) ? 'bg-green-600/5' : '', */
           [class]="[
-            sameDate(day, _today) ? 'border-green-400/50' : 'border-green-700/15',
-            sameDate(day, _today) ? 'shadow-green-800/25' : 'shadow-green-900/15',
+            sameDateTime(day, _today) ? 'border-green-400/50' : 'border-green-700/15',
+            sameDateTime(day, _today) ? 'shadow-green-800/25' : 'shadow-green-900/15',
           ]"
         >
           <!-- DAY -->
@@ -95,12 +95,12 @@
             </span>
             <span
               class="font-bold text-lg"
-              [class]="sameDate(day, _today) ? 'text-green-500' : 'text-mauve-400'"
+              [class]="sameDateTime(day, _today) ? 'text-green-500' : 'text-mauve-400'"
             >
               {{ languageSrv.toLangMonth('es', day | date: 'd MMM' : '') }}
             </span>
 
-            @if (sameDate(day, _today)) {
+            @if (sameDateTime(day, _today)) {
               <div
                 class="size-[24px] absolute top-0 right-0 bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain"
               ></div>
