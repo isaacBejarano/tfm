@@ -27,6 +27,7 @@ type GardenTaskRender = Pick<GardenTask, 'order' | 'action'> & {
 };
 
 type CropWildcard = Pick<GardenTaskRender, 'order' | 'action'> & { crops: any };
+type CropRenderable = Pick<Crop, 'id' | 'name'>;
 
 @Component({
   selector: 'app-agenda',
@@ -94,7 +95,7 @@ export class Agenda {
         filter((route) => route !== null),
         map((route) => route.snapshot.params['id'] as string), // ID of agenda (from URL path var)
         tap((agendaId) => {
-          // flat today's UTC Time before Agenda & currentWeekMonday & _renderWeekGrid setting!
+          // flat today's UTC Time before '_setWeekMonday()', '_renderWeekGrid()' and 'agenda' setup!
           this.today.setHours(0, 0, 0, 0); // mutate to flat UTC Time to 0 so it neglects hour:min:sec comparisons
           this._setWeekMonday();
           this._renderWeekGrid();
@@ -105,7 +106,7 @@ export class Agenda {
             .pipe(
               tap((dto) => {
                 // FIXME: remove MOCK
-                // TODO: test 2 crops within year
+                // TODO: test 2 crops within year + PAST agendas
                 const MOCK_AGENDA1: AgendaViewDto = {
                   id: '01a2398b-7467-79fd-b141-c99fdfe25198',
                   created: '2026-12-03T01:36:10.34329+00:00',
@@ -448,17 +449,16 @@ export class Agenda {
                   ],
                 };
 
-                this.agenda.set(MOCK_AGENDA1); // FIXME: remove MOCK
-
-                // this.agenda.set({
-                //   id: dto.id,
-                //   created: new Date(dto.created).toISOString(), // ~today
-                //   name: dto.name,
-                //   municipalityName: dto.municipalityName,
-                //   seedingSeason: this._capitalize(dto.seedingSeason),
-                //   clima: dto.clima,
-                //   crops: dto.crops,
-                // });
+                // this.agenda.set(MOCK_AGENDA1); // FIXME: remove MOCK
+                this.agenda.set({
+                  id: dto.id,
+                  created: new Date(dto.created).toISOString(), // ~today
+                  name: dto.name,
+                  municipalityName: dto.municipalityName,
+                  seedingSeason: this._capitalize(dto.seedingSeason),
+                  clima: dto.clima,
+                  crops: dto.crops,
+                });
               }),
             )
             .subscribe(); // 1-time susbs
@@ -608,16 +608,30 @@ export class Agenda {
       crops: new Set(),
     };
 
-    // dateInit & dateEnd limit the scope for rendering certain action for all crops of the agenda
+    // 'dateInit' & 'dateEnd' limit the scope for rendering certain action for all crops of the agenda
     _tasks
       .filter((task) => lateOrSameDate(day, task.dateInit) && earlyOrSameDate(day, task.dateEnd))
       .forEach((task) => {
-        const newCrops = task.crops.map((crop) => ({ id: crop.id, name: crop.name }));
+        const newCrops: CropRenderable[] = task.crops.map((crop) => ({
+          id: crop.id,
+          name: crop.name,
+        }));
         if (task.action === 'seeding') seedings.crops.add(...newCrops);
         else if (task.action === 'seedbed') seedbeds.crops.add(...newCrops);
         else if (task.action === 'thinning') thinnings.crops.add(...newCrops);
         else if (task.action === 'harvest') harvests.crops.add(...newCrops);
-        else if (task.action === 'irrigation') irrigations.crops.add(...newCrops);
+        else if (task.action === 'irrigation') {
+          // filter scheduled watering days for crops
+          const wateringDays: number[] = [
+            ...task.crops.flatMap((crop) => crop.wateringDays.map((d) => new Date(d).getTime())),
+          ];
+          const wateredCrops: Array<CropRenderable | null> = task.crops.map((crop) =>
+            wateringDays.includes(day.getTime()) ? { id: crop.id, name: crop.name } : null,
+          );
+
+          // TODO: test again MO AGENDA 1 & 2
+          irrigations.crops.add(...wateredCrops);
+        }
       });
 
     // mutate
@@ -626,6 +640,7 @@ export class Agenda {
     thinnings.crops = Array.from(thinnings.crops);
     harvests.crops = Array.from(harvests.crops);
     irrigations.crops = Array.from(irrigations.crops);
+
     renderableTasks.push(seedings);
     renderableTasks.push(seedbeds);
     renderableTasks.push(thinnings);

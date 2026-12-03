@@ -4,7 +4,7 @@
 
 @if (_today && _agenda && _currentWeekMonday) {
   <header class="md:w-md mt-4 2xl:mb-4 mx-auto flex justify-between items-top gap-2">
-    <div class="flex gap-2 items-center">
+    <div class="flex-1 flex gap-2 items-center">
       <app-btn
         ($click)="back()"
         ariaLabel="Botón para volver a la lista de agendas"
@@ -15,7 +15,7 @@
         </svg>
       </app-btn>
 
-      <ul class="max-w-[235px] md:max-w-[305px] lg:max-xl-[165px]">
+      <ul class="max-w-[235px] md:max-w-[305px] lg:max-xl-[165px] flex-1">
         <li>
           <h1 class="text-green-500 text-lg md:text-2xl truncate">{{ _agenda.name }}</h1>
         </li>
@@ -40,7 +40,7 @@
 
     <app-btn
       label="Semana actual"
-      [css]="`${btnGreenOutlineSlim} flex gap-0.5 mt-2`"
+      [css]="`${btnGreenOutlineSlim} flex gap-0.5 mt-2 mr-2`"
       ($click)="backToCurrentWeek()"
     >
     </app-btn>
@@ -112,15 +112,17 @@
           <ul class="flex flex-col gap-4">
             @for (task of currentWeekTasks; track task.order) {
               <li [class]="getColor(task.action)">
-                <span class="block font-bold uppercase mb-1">
-                  {{ getIcon(task.action) }}
-                  {{ languageSrv.toLangGardenAction('es', task.action) }}
-                </span>
-                <ul class="pl-4 text-left space-y-0.5">
-                  @for (crop of task.crops; track crop.id) {
-                    <li class="list-disc font-extralight">{{ crop.name }}</li>
-                  }
-                </ul>
+                @if (task.crops.every((crop) => crop !== null)) {
+                  <span class="block font-bold uppercase mb-1">
+                    {{ getIcon(task.action) }}
+                    {{ languageSrv.toLangGardenAction('es', task.action) }}
+                  </span>
+                  <ol class="pl-4 text-left space-y-0.5">
+                    @for (crop of task.crops; track crop.id) {
+                      <li class="list-decimal font-extralight">{{ crop.name }}</li>
+                    }
+                  </ol>
+                }
               </li>
             } @empty {
               <li class="text-mauve-300/75 italic text-left">Ninguna tarea programada para hoy</li>
