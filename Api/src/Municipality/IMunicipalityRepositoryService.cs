@@ -5,6 +5,8 @@
 public interface IMunicipalityRepositoryService {
   // GET "municipalities/"
   public IEnumerable<Municipality> ReadAll();
+
+  public Municipality? ReadById(Guid id); // Municipality ID
 }
 
 

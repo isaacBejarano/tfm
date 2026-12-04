@@ -26,5 +26,3 @@ public record CropDto(
   // action: irrigation
   DateTimeOffset[] WateringDays
 );
-
-

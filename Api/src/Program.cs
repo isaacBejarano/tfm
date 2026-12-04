@@ -5,6 +5,7 @@ global using Api.Interfaces;
 global using Api.Models;
 global using Api.Payloads;
 global using Api.Repositories;
+global using Api.Services;
 
 using System.Security.Claims;
 using System.Text;
@@ -25,6 +26,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // IServiceCollection chains
 builder.Services
+  .AddHttpClient() // Transient 'HttpClient' to 3rd Party API call
+  .AddTransient<IAgendaService, AgendaService>()
   // IoC containers
   .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>()
   .AddScoped<IVernacularRepositoryService, VernacularRepositoryService>()

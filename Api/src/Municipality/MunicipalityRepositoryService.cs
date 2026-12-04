@@ -9,7 +9,9 @@ public class MunicipalityRepositoryService(
     return _ctx.Municipalities.OrderBy(m => m.Name);
   }
 
-  // TODO: future (filter by locale "ES")
+  public Municipality? ReadById(Guid id) {
+    return _ctx.Municipalities.Find(id);
+  }
 }
 
 // NOTE: 'Find(id)' searches PK in cached ctx. If not found, then retrieves from DB
