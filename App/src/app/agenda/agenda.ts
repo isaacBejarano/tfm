@@ -472,9 +472,9 @@ export class Agenda {
   // sets 'currentWeekMonday'
   private _setWeekMonday(): void {
     const today: Date = structuredClone(this.today); // e.g. today Wed 28, or Sun 8
-    const dayIdx: number = today.getDay(); // e.g. Wed is index 3 of 7, Sun is 0 <- [Sun..Sat]
+    const dayIdx: number = today.getUTCDay(); // e.g. Wed is index 3 of 7, Sun is 0 <- [Sun..Sat]
     const dayIdxAdjustment: number = dayIdx === 0 ? -6 : 1;
-    const dayOfMonthAsTime: number = today.getDate() - dayIdx + dayIdxAdjustment;
+    const dayOfMonthAsTime: number = today.getUTCDate() - dayIdx + dayIdxAdjustment;
     // e.g.
 
     // Wed 28 - 3 + (day === 0 ? -6 : 1)
@@ -487,8 +487,8 @@ export class Agenda {
     // Sat 8      - 6
     // Mon 2
 
-    today.setDate(dayOfMonthAsTime); // mutate clone to update only its month day
-    today.setHours(0, 0, 0, 0); // mutate clone to flat UTC Time to 0 so it neglects hour:min:sec comparisons
+    today.setUTCDate(dayOfMonthAsTime); // mutate clone to update only its month day
+    today.setUTCHours(0, 0, 0, 0); // mutate clone to flat UTC Time to 0 so it neglects hour:min:sec comparisons
     this.currentWeekMonday.set(today);
   }
 
@@ -507,7 +507,7 @@ export class Agenda {
   private _daysAfterMonday(days: number): Date {
     if (days < 0) throw new Error('ERROR: Added days must be positive or 0.');
     const afterMonday = structuredClone(this.currentWeekMonday()!);
-    afterMonday.setDate(afterMonday.getDate() + days);
+    afterMonday.setUTCDate(afterMonday.getUTCDate() + days);
     return afterMonday;
   }
 
@@ -515,7 +515,7 @@ export class Agenda {
   protected resetWeekMonday(slide: 'prev' | 'next') {
     // setTimeout(() => {
     const monday = structuredClone(this.currentWeekMonday()!);
-    monday.setDate(monday.getDate() + (slide === 'prev' ? -7 : 7));
+    monday.setUTCDate(monday.getUTCDate() + (slide === 'prev' ? -7 : 7));
     this.currentWeekMonday.set(monday);
     this._renderWeekGrid();
     // }, 250);
@@ -529,12 +529,12 @@ export class Agenda {
     this.agenda()!.crops.forEach((crop) => {
       const _seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
       const _seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
-      const seedingInit = new Date(this.today.getFullYear(), _seedingInit, 1);
-      const seedingEnd = new Date(this.today.getFullYear(), _seedingEnd, 28);
-      const harvestInit = new Date(this.today.getFullYear(), _seedingInit - 1, 1);
-      const harvestEnd = new Date(this.today.getFullYear(), _seedingEnd - 1, 28);
-      harvestInit.setDate(harvestInit.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
-      harvestEnd.setDate(harvestEnd.getDate() + Number.parseInt(crop.daysToHarvest)); // mutate
+      const seedingInit = new Date(this.today.getUTCFullYear(), _seedingInit, 1);
+      const seedingEnd = new Date(this.today.getUTCFullYear(), _seedingEnd, 28);
+      const harvestInit = new Date(this.today.getUTCFullYear(), _seedingInit - 1, 1);
+      const harvestEnd = new Date(this.today.getUTCFullYear(), _seedingEnd - 1, 28);
+      harvestInit.setUTCDate(harvestInit.getUTCDate() + Number.parseInt(crop.daysToHarvest)); // mutate
+      harvestEnd.setUTCDate(harvestEnd.getUTCDate() + Number.parseInt(crop.daysToHarvest)); // mutate
 
       if (_seedingInit * _seedingEnd < 0) throw new RangeError('Seeding out of range.');
 
@@ -564,22 +564,25 @@ export class Agenda {
         });
 
       // harvest
-      if (lateOrSameDateTime(day, harvestInit) && earlyOrSameDateTime(day, harvestEnd))
+      if (lateOrSameDateTime(day, harvestInit) && earlyOrSameDateTime(day, harvestEnd)) {
+        console.warn('harvest');
         _tasks.push({
           action: 'harvest',
           dateInit: harvestInit,
           dateEnd: harvestEnd,
           crops: [crop],
         });
+      }
 
       // wateringDays
-      if (crop.wateringDays.length > 0)
+      if (crop.wateringDays.length > 0) {
         _tasks.push({
           action: 'irrigation',
           dateInit: seedingInit,
           dateEnd: harvestEnd,
           crops: [crop],
         });
+      }
     });
 
     const renderableTasks: GardenTaskRender[] = [];
@@ -674,7 +677,7 @@ export class Agenda {
   protected isCurrentWeek(): boolean {
     const currentWeekSunday: Date = structuredClone(this.currentWeekMonday()!);
     const dayOfMonthAsTime: number = currentWeekSunday.getDate() + 6;
-    currentWeekSunday.setDate(dayOfMonthAsTime); // mutate clone to update only its month day
+    currentWeekSunday.setUTCDate(dayOfMonthAsTime); // mutate clone to update only its month day
     return this.today >= this.currentWeekMonday()! && this.today <= currentWeekSunday;
   }
 

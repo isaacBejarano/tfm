@@ -24,5 +24,5 @@ public record CropDto(
   string HarvestEnd,
   string DaysToHarvest,
   // action: irrigation
-  DateTime[] WateringDays
+  DateOnly[] WateringDays
 );

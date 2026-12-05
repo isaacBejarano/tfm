@@ -43,7 +43,8 @@ Content-Type: application/json
 
 @TokenUser2 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtNzNmZC05ZDBhLTMyYzZhOTk3ZWEzYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6IkZpaW5rYUB5b3BtYWlsLmNvbSIsImp0aSI6IjAxYTIzMmU1LThiOGUtNzg0OC04MDg5LWY4Yjg0YTE5NjBmZiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlVzZXIiLCJuYmYiOjE3OTYxNTAyMzMsImV4cCI6MTc5NjE1MTEzMywiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzAxMiIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjQyMDAifQ.8fAXhWytMbaKPSJ-RghL5GRlITWysU17i9R_mi30pj4
 
-@TokenUser1 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyNDQzZi0yMzg0LTdiZGMtODA0ZC1lMTU1ZWRkMGE4M2UiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2NDQxMzE4LCJleHAiOjE3OTY0NDIyMTgsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.xC3poHLl44eoZJxMCmaIIr0-Q-JIgiVuIplN82pCRm8
+@TokenUser1 = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTIyNDg0LWQ1YTQtN2Y2Mi05NzljLWQ5YmU3ZTM3ZGJiMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6Ik90b3lAeW9wbWFpbC5jb20iLCJqdGkiOiIwMWEyNDdlZS1jOWFjLTc5ODYtYTI0Ny03N2RmNjZjMmUyMmYiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwibmJmIjoxNzk2NTAzMTYxLCJleHAiOjE3OTY1MDQwNjEsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMTIiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo0MjAwIn0.GcamZy7V11BE0kLcflicLjEos9Hc0XY5sr3svlTiiTw
+
 
 
 ### POST "/agendas"
@@ -116,7 +117,7 @@ Content-Type: application/json
 Authorization: {{TokenUser1}}
 
 {
-  "Name":"Agenda TEST Winter Csa",
+  "Name":"Agenda DEBUG Winter Csa",
   "MunicipalityId":"{{MunicipalityBarcelona}}",
   "CropIds":"01a2380d-a17c-7aad-bee9-6ebd824be25c, 01a2380d-a17c-7153-befe-07c6ed0b1dcd, 01a2380d-a17c-7431-b956-d5a59b6e3e4e"
 }
@@ -127,16 +128,16 @@ Content-Type: application/json
 Authorization: {{TokenUser1}}
 
 {
-  "Name":"Agenda TEST 2 Fall Csa",
+  "Name":"Agenda DEBUG Fall Csa",
   "MunicipalityId":"{{MunicipalityBarcelona}}",
   "CropIds":"01a2380d-a17c-7bb5-847d-4c7b91a65e0c"
 }
 
 
 
-### The testing agenda must be cerated by USER 1!
-@agendaId1 = 01a2398b-7467-79fd-b141-c99fdfe25198
-@agendaId2 = 01a23db8-eb7c-7079-ad2a-4efb8c497f38
+### The testing agenda must be created by USER 1!
+@agendaId1 = 01a247ef-56a1-7d07-a678-95a6d152a948
+@agendaId2 = 01a247ef-4db8-7363-a69d-9715c1a0fbd2
 
 
 
