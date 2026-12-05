@@ -164,7 +164,7 @@ public class AgendaController(
           HarvestEnd: crop.HarvestEnd,
           DaysToHarvest: crop.DaysToHarvest,
           // action: irrigation
-          WateringDays: await WateringPlanDefault(_agendaSrv, crop, municipalitty.Lat, municipalitty.Lon)
+          WateringDays: await WateringPlan(_agendaSrv, crop, municipalitty.Lat, municipalitty.Lon)
         )
       )
     ]);
@@ -176,7 +176,7 @@ public class AgendaController(
       Name: agenda.Name,
       MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? "",
       SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops should have the same seeson
-      Clima: _crops.FirstOrDefault()?.Clima ?? "", // all filtered crops should have the same seeson
+      Clima: _crops.FirstOrDefault()?.Clima ?? "", // all filtered crops should have the same clima
       Crops: _crops
     );
 
@@ -186,54 +186,86 @@ public class AgendaController(
 
   // AUX
 
-  // Algor 1 - default
-  private static async Task<DateTimeOffset[]> WateringPlanDefault(IAgendaService agendaSrv, Crop crop, string lat, string lon) {
+  private static async Task<DateTime[]> WateringPlan(IAgendaService agendaSrv, Crop crop, string lat, string lon) {
     // watering month limits
     int seedingMonthInit = _Months.TryGetValue(crop.SeedingInit, out int _SeedingInit) ? _SeedingInit : -1;
     int harvestMonthEnd = _Months.TryGetValue(crop.HarvestEnd, out int _HarvestEnd) ? _HarvestEnd : -1;
-    if (seedingMonthInit * harvestMonthEnd < 0) throw new ArgumentException("Error en el cálculo de la planificación del riego.");
+    if (seedingMonthInit * harvestMonthEnd < 0) throw new ArgumentException("Error en el rango de la planificación del riego.");
 
     // watering date limits
-    DateTime pivot = new(DateTime.Now.Year, seedingMonthInit, 1); // 10
+    DateTime seedingInit = new(DateTime.Now.Year, seedingMonthInit, 1); // 10 (oct)
     bool isOverlapTransYear = seedingMonthInit > harvestMonthEnd;
-    DateTime harvestEnd = new(DateTime.Now.Year + (isOverlapTransYear ? 1 : 0), harvestMonthEnd, 28); // 3
-    int irrigationLapseDays = int.Parse(crop.Irrigation);
+    DateTime harvestEnd = new(DateTime.Now.Year + (isOverlapTransYear ? 1 : 0), harvestMonthEnd, 28); // 3 (mar)
+    int irrigationDayCadence = int.Parse(crop.Irrigation);
 
     // [ALGOR 1] Update pivot (seeding init date) towards 'harvestEnd' date & set watered day every crop.Irrigation days
     ////
 
-    List<DateTimeOffset> wateringDays = [];
+    DateTime pivot = seedingInit; // cloned as struct <- start irriagtion on 'SeedingInit
+    List<DateTime> wateringDays = [];
+
     while (pivot <= harvestEnd) {
-      wateringDays.Add(pivot); // start irriagtion on 'SeedingInit'
-      pivot = pivot.AddDays(irrigationLapseDays); // inmutable pivot move; then update
+      wateringDays.Add(pivot);
+      pivot = pivot.AddDays(irrigationDayCadence); // inmutable 'AddDays', then update
     }
 
     // [ALGOR 2] fine-tune the current week using Open Meteo Crop's Evapotranspiration to define 7-natural-day Water Deficit Plan
     ////
 
-    // e.g. convert "1,23" to decimal anglosaxon (invariant) 1.23
-    CultureInfo.CurrentCulture = new CultureInfo("es-ES");
-    double? latitude = double.TryParse($"-{lat}", NumberStyles.Float, CultureInfo.CurrentCulture, out double _latitude) ? _latitude : null;
+    // apply ALGOR 2 to current week only if it is wihtin the planned limits
+    DateTime today = DateTime.UtcNow.Date;
+    if (today < seedingInit || today > harvestEnd) return [.. wateringDays]; // fallback default [ALGOR 1] planning
+    DateTime currentWeekLastDay = today.AddDays(6);
+
+    CultureInfo.CurrentCulture = new CultureInfo("es-ES"); // convert ES "1,23" to decimal anglosaxon (invariant) "1.23"
+    double? latitude = double.TryParse(lat, NumberStyles.Float, CultureInfo.CurrentCulture, out double _latitude) ? _latitude : null;
     double? longitude = double.TryParse(lon, NumberStyles.Float, CultureInfo.CurrentCulture, out double _longitude) ? _longitude : null;
+
     AgendaWateringDto? weekWateringDto = await agendaSrv.GetCurrent7DayIrrigation(latitude, longitude, Country.ES);
+    if (weekWateringDto == null | weekWateringDto!.Daily_units.Et0_fao_evapotranspiration != "mm" | weekWateringDto!.Daily_units.Precipitation_sum != "mm")
+      return [.. wateringDays]; // fallback default [ALGOR 1] planning
 
-    if (weekWateringDto == null) return [.. wateringDays]; // use default [ALGOR 1] planning
+    double[] currentWeekDaysET0 = weekWateringDto.Daily.Et0_fao_evapotranspiration;
+    double[] currentWeekDaysRain = weekWateringDto.Daily.Precipitation_sum;
+    double? Kc = double.TryParse(crop.Kc, NumberStyles.Float, CultureInfo.CurrentCulture, out double _kc) ? _kc : null;
+    if (Kc == null) return [.. wateringDays]; // fallback default [ALGOR 1] planning
 
+    double[] currentWeekDaysETC = [.. weekWateringDto.Daily.Time
+      .Select((_, i) => Math.Round((currentWeekDaysET0[i] * (double)Kc) - currentWeekDaysRain[i], 2))
+    ];
 
-    // TODO: test negative POI, to see if still parses as  Foat
-    var today = DateTimeOffset.UtcNow.Date;
+    // keep only passed default dates. Recalculate only this 7Days + move the future days forward as default.
+    List<DateTime> prevDays = [.. wateringDays.Where(date => date.Date < today)];
 
-    // var json = [];
-    // string jsonString = "{ ... json ... }";
-    // AgendaWateringDto? weatherData = JsonSerializer.Deserialize<AgendaWateringDto>(jsonString);
+    // start watering when last week irrigation cadence is finished
+    DateTime firstWateringDay = prevDays[^1].AddDays(irrigationDayCadence);
+    double waterDeficit = _WaterBalanceIdx;
+    List<DateTime> current7Days = [];
 
-    return [.. wateringDays];
+    // multiple water deficit limit may be reached within the same week -> iterate through all current 7 natural days
+    int i = weekWateringDto.Daily.Time.IndexOf(firstWateringDay.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)); // FIXME: ?? check comparison woorks
+    if (i < 0) return [.. wateringDays]; // fallback default [ALGOR 1] planning
+
+    do {
+      if (waterDeficit >= _WaterBalanceIdx) {
+        current7Days.Add(today.AddDays(i));
+        waterDeficit = currentWeekDaysETC[i]; // restart
+      }
+      else waterDeficit += currentWeekDaysETC[i]; // acc
+      i++;
+    } while (i < currentWeekDaysETC.Length);
+
+    DateTime lastWateredPivot = current7Days[^1].AddDays(irrigationDayCadence);
+    List<DateTime> nextDays = [];
+
+    while (lastWateredPivot <= harvestEnd) {
+      nextDays.Add(lastWateredPivot);
+      lastWateredPivot = lastWateredPivot.AddDays(irrigationDayCadence); // inmutable 'AddDays', then update
+    }
+
+    return [.. prevDays, .. current7Days, .. nextDays];
   }
 
-  // FIXME: ALGOR 2 - fine tuning current week
-  private static double WaterDailyDeficit(string everyEachDays) {
-    return _WaterBalanceIdx / int.Parse(everyEachDays);
-  }
 
   // DELETE "/agendas/:id"
   [HttpDelete("{id:Guid}")]

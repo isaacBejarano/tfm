@@ -643,6 +643,8 @@ export class Agenda {
         }
       });
 
+    // FIXME: API devuelve watering days bien. Pero al inpas de la "current week", la UI deja de pintar riego
+
     // mutate
     seedings.crops = Array.from(seedings.crops);
     seedbeds.crops = Array.from(seedbeds.crops);
