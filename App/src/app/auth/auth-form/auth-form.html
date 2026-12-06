@@ -72,7 +72,7 @@
   </div>
 
   <!-- Name -->
-  @if (!(excludeFields() ?? []).includes('name')) {
+  @if (extendedFields().includes('name')) {
     <div class="pb-2">
       <label class="inline-block mb-1" for="js-name"> Nombre </label>
       <input
@@ -87,26 +87,43 @@
     </div>
   }
 
-  <!-- TODO: API rechaza login si aceptacon de RPGD -->
+  <!-- TODO: API rechaza login sin aceptacon de RPGD -->
   <!-- Accept Privacy Policy -->
-  @if (hasPrivacyPolicy()) {
+  @if (extendedFields().includes('hasRgpd')) {
     <div class="mt-2 mb-4">
-      <input #rgpd type="checkbox" id="js-rgpd" [formField]="form.hasRgpd" />
-      <label class="ml-2 cursor-pointer" for="js-rgpd">
+      <input
+        #rgpd
+        class="accent-green-700"
+        type="checkbox"
+        id="js-rgpd"
+        [formField]="form.hasRgpd"
+      />
+      <label class="ml-2" for="js-rgpd">
         Leer y aceptar la
-        <span class="text-sky-500 underline">Política de Protección de Datos</span>
+        <a class="text-sky-500 underline cursor-pointer" routerLink="rgpd">
+          Política de Protección de Datos
+        </a>
+        y
+        <a class="text-sky-500 underline cursor-pointer" routerLink="cookies">
+          Política de Cookies
+        </a>
       </label>
     </div>
+
+    @let errorsHasRgpd = form.hasRgpd().errors();
+    @if (form.hasRgpd().dirty() && errorsHasRgpd) {
+      <ul>
+        @for (error of errorsHasRgpd; track error.kind) {
+          <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+            @if (['required'].includes(error.kind)) {
+              {{ error.message }}
+            }
+          </li>
+        }
+      </ul>
+    }
   }
 
   <!-- Submit -->
-  <!-- <app-btn type="submit" label="Enviar" [css]="`mt-4 mx-auto block ${btnGray}`" /> -->
-
-  <!-- FIXME: -->
-  <app-btn
-    type="submit"
-    label="AUTOLOGIN"
-    ($click)="autoLogin()"
-    [css]="`mt-4 mx-auto block ${btnRedSlim}`"
-  />
+  <app-btn type="submit" label="Enviar" [css]="`mt-4 mx-auto block ${btnGray}`" />
 </form>

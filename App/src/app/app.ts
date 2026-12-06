@@ -5,8 +5,7 @@ import {
   effect,
   inject,
   OnDestroy,
-  OnInit,
-  signal,
+  signal
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Meta } from '@angular/platform-browser';
@@ -29,7 +28,7 @@ import { env } from '@environments/environment';
   selector: 'app-root',
   templateUrl: './app.html',
 })
-export class App implements OnInit, OnDestroy {
+export class App implements OnDestroy {
   // DI
   private readonly _docu = inject(DOCUMENT);
   private readonly _meta = inject(Meta);
@@ -121,10 +120,6 @@ export class App implements OnInit, OnDestroy {
         }),
       )
       .subscribe();
-  }
-
-  ngOnInit(): void {
-    if (env.isProd) this._http.get(env.domainAPI + '/api/v1/smoke').subscribe(console.warn); // 1-t subs
   }
 
   ngOnDestroy(): void {

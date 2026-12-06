@@ -30,8 +30,17 @@ export const httpResponseMessageInterceptor: HttpInterceptorFn = (req, next) => 
 
 // AUX
 
-const snackbarNotify = (msg: string, isOk: boolean, snackbarSrv: SnackbarService) => {
-  if (msg === '') return;
+const snackbarNotify = (_msg: string, isOk: boolean, snackbarSrv: SnackbarService) => {
+  if (_msg === '') return;
+
+  let msg: string = _msg;
+
+  // Parse API Validation Serialized Mssages
+  try {
+    msg = Object.values<string>(JSON.parse(_msg)).join('. ');
+  } catch (_) {
+    msg = _msg;
+  }
 
   snackbarSrv
     .setIcon(isOk ? 'icon-check' : 'icon-warning')

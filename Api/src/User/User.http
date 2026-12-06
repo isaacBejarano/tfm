@@ -18,7 +18,8 @@ Content-Type: application/json
 {
   "email":"",
   "password":"",
-  "name":""
+  "name":"",
+  "hasRgpd": false
 }
 
 ### POST "/users" - Signup "invalid field:email too short & other fields invalid" --> 400 Bad Request
@@ -28,7 +29,8 @@ Content-Type: application/json
 {
   "email":"12345",
   "password":"",
-  "name":""
+  "name":"",
+  "hasRgpd": false
 }
 
 ### POST "/users" - Signup "invalid field:email pattern & other fields invalid" --> 400 Bad Request
@@ -38,17 +40,19 @@ Content-Type: application/json
 {
   "email":"mysite..1234@yopmail.com",
   "password":"",
-  "name":""
+  "name":"",
+  "hasRgpd": false
 }
 
-### POST "/users" - Signup "field:email OK & invalid field:password required & invalid field:name too short" --> 400 Bad Request
+### POST "/users" - Signup "field:email OK & invalid field:password required & invalid field:name too short" & field:hasRgpd required --> 400 Bad Request
 POST {{Api}}/users
 Content-Type: application/json
 
 {
   "email":"{{$dotenv USER_14_EMAIL}}",
   "password":"",
-  "name":""
+  "name":"",
+  "hasRgpd": false
 }
 
 ### POST "/users" - Signup "invalid field:password too short & other fields OK" --> 400 Bad Request
@@ -58,7 +62,8 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_14_EMAIL}}",
   "password":"",
-  "name":"C"
+  "name":"C",
+  "hasRgpd": true
 }
 
 ### POST "/users" - Signup "invalid field:password too short & field:password required OK" --> 400 Bad Request
@@ -68,7 +73,8 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_14_EMAIL}}",
   "password":"1234567",
-  "name":"C"
+  "name":"C",
+  "hasRgpd": true
 }
 
 ### POST "/users" - Signup "invalid field:password pattern & other fields OK" --> 400 Bad Request
@@ -78,7 +84,19 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_14_EMAIL}}",
   "password":"12345678",
-  "name":"C"
+  "name":"C",
+  "hasRgpd": true
+}
+
+### POST "/users" - Signup "invalid field:hasRgpd & other fields OK" --> 400 Bad Request
+POST {{Api}}/users
+Content-Type: application/json
+
+{
+  "email":"{{$dotenv USER_14_EMAIL}}",
+  "password":"{{$dotenv USER_14_PASS}}",
+  "name":"RGPD",
+  "hasRgpd": false
 }
 
 ### POST "/users" - Signup (no 'name') -> 201 Created
@@ -87,7 +105,8 @@ Content-Type: application/json
 
 {
   "email":"{{$dotenv USER_14_EMAIL}}",
-  "password":"{{$dotenv USER_14_PASS}}"
+  "password":"{{$dotenv USER_14_PASS}}",
+  "hasRgpd": true
 }
 
 ### POST "/users" - Signup creation repeats (all fields) -> 409 Conflict
@@ -97,7 +116,8 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_14_EMAIL}}",
   "password":"{{$dotenv USER_14_PASS}}",
-  "name":"Kazka"
+  "name":"Kazka",
+  "hasRgpd": true
 }
 
 ### POST "/users" - Ad hoc NEW USER 15 -> 201 Created
@@ -107,7 +127,8 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_15_EMAIL}}",
   "password":"{{$dotenv USER_15_PASS}}",
-  "name":"Adhoc User 2"
+  "name":"Adhoc User 2",
+  "hasRgpd": true
 }
 
 ### POST "/users" - Ad hoc NEW USER 16 -> 201 Created
@@ -117,7 +138,8 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_16_EMAIL}}",
   "password":"{{$dotenv USER_16_PASS}}",
-  "name":"Adhoc User 3"
+  "name":"Adhoc User 3",
+  "hasRgpd": true
 }
 
 ### POST "/users" - Ad hoc NEW USER 17 -> 201 Created
@@ -127,7 +149,8 @@ Content-Type: application/json
 {
   "email":"{{$dotenv USER_17_EMAIL}}",
   "password":"{{$dotenv USER_17_PASS}}",
-  "name":"Adhoc User 4"
+  "name":"Adhoc User 4",
+  "hasRgpd": true
 }
 
 

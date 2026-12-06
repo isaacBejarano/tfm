@@ -13,5 +13,4 @@ public class User : Audit {
   public required string Password { get; set; }
   public required string[] Roles { get; set; } = []; // Roles
   public string? Name { get; set; } = "Anónimo";
-  // FIXME: AgendaIds!
 }

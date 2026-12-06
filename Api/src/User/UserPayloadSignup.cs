@@ -29,6 +29,10 @@ public record UserPayloadSignup(
   [DataType(DataType.Password)] // UI like Swagger renders it as [type='password']
   string Password,
 
+  // will only accept (1) ~TRUE
+  [Range(typeof(bool), "true", "true", ErrorMessage = "Para registrate, debes leer y aceptar la 'Política de Protección de Datos' y la 'Política de Cookies'.")]
+  bool HasRgpd,
+
   [MinLength(1, ErrorMessage = "El campo 'Nombre' debe tener al menos 1 carácter.")]
   [MaxLength(25, ErrorMessage = "El campo 'Nombre' debe tener máximo 25 carácteres.")]
   string? Name = null
