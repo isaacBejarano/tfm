@@ -1,5 +1,5 @@
-# (1) TODO: Always .gitignore .env
-# (2) TODO: Always .gitignore named volumes & always use your standarized names
+# (1) Always .gitignore .env
+# (2) Always .gitignore named volumes & always use your standarized names
 #     PostgreSQL standarized Volumne Name = "data-postgres"
 #     MariaDB standarized Volumne Name = "data-maria"
 # (3)

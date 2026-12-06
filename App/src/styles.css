@@ -51,16 +51,8 @@
   }
 }
 
-/* OTHER CSS FILES */
-
 /* CSS components */
 
-/** TODO: (CITE) Loader component based on a CodePen project
- * Title: Single Element Loaders: The Spinner
- * Author: Temani Afif
- * Published: Jun 10, 2022
- * Link: https://css-tricks.com/single-element-loaders-the-spinner/
- */
 .loader {
   aspect-ratio: 1;
   display: grid;

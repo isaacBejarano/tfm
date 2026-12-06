@@ -10,7 +10,6 @@ import { StoreService } from '@shared/services/store.service';
 import { validationBorder } from '@shared/utils/form-field.util';
 import { GUID_EMPTY } from '../../shared/constants/guuid-unit';
 import { UserDto, UserPayloadEdit } from '../user-dto.type';
-// TODO: cerate barrels to import all files from @agenda for example
 
 @Component({
   selector: 'app-profile-form',

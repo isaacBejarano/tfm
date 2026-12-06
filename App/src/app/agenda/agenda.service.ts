@@ -72,7 +72,7 @@ export class AgendaService {
   }
 
   agendaDelete(id: string, name: string): Observable<boolean> {
-    if (!confirm(`Eliminar agenda '${name}'?`)) return of(false); // TODO: turn PROMPT into nice Confirmation Modal
+    if (!confirm(`Eliminar agenda '${name}'?`)) return of(false);
 
     return this._http
       .delete<ResponseDto<Object>>(this._webSrv.API.get() + `/agendas/${id}`, {

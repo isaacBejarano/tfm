@@ -12,6 +12,5 @@ import { Component } from '@angular/core';
   `,
 })
 export class Copyright {
-  // CTRL
-  readonly appName = 'Kübello';
+  readonly appName = 'Kübello'; // Dummy
 }

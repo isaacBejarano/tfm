@@ -64,7 +64,7 @@ public class AuthController(
         audience: _config["AccessToken:Audience"]!,
         claims,
         notBefore: DateTimeOffset.UtcNow.UtcDateTime,
-        expires: DateTimeOffset.UtcNow.AddMinutes(_expires).UtcDateTime, // TODO: FASE 2: set to 1 day (or 1 week)
+        expires: DateTimeOffset.UtcNow.AddMinutes(_expires).UtcDateTime,
         signingCredentials: new SigningCredentials(_secretKey, SecurityAlgorithms.HmacSha256)
     );
 

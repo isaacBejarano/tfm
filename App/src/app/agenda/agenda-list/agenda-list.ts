@@ -51,7 +51,7 @@ export class AgendaList implements OnInit {
   // CTRL
   ////
 
-  protected cdkAutoHeight = cdkAutoHeight;
+  protected readonly cdkAutoHeight = cdkAutoHeight;
 
   protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
     'raise',

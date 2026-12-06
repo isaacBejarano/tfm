@@ -41,7 +41,7 @@ export class UserService {
     checkGuidv7(id);
 
     // cancel deletion
-    if (!confirm(`Eliminar a ${this._store().userProfile?.name ?? 'este usuario'}?`)) return EMPTY; // TODO: turn PROMPT into nice Confirmation Modal
+    if (!confirm(`Eliminar a ${this._store().userProfile?.name ?? 'este usuario'}?`)) return EMPTY;
 
     return this._http
       .delete<ResponseDto<Object>>(this._webSrv.API.get() + `/users/${id}`, {

@@ -5,7 +5,6 @@ import { authUser } from '@app/auth/authorized-user.guard';
 import { authenticated } from '@auth/authenticated.guard';
 import { Home } from '@home/home';
 
-// TODO: review after Arquitecture of Information
 type AppPathFragments = '' | 'rgpd' | 'cookies' | 'users' | 'agendas';
 type AppPaths =
   // PUBLIC
@@ -26,7 +25,7 @@ type AppRote = Omit<Route, 'path'> & {
 type AppRotes = AppRote[];
 const title = 'Kübello';
 const routes: AppRotes = [
-  // PUBLIC -> TODO: allow SEO crowling by adding ActivatedRoute data custom flag "isCanonical" (app.ts)
+  // PUBLIC -> Allow SEO crowling by adding ActivatedRoute data custom flag "isCanonical" (app.ts)
   {
     title,
     path: '',
@@ -53,7 +52,7 @@ const routes: AppRotes = [
     data: { isCanonical: true }, // only public routes!
   },
   //...
-  // PRIVATE -> TODO: add route first fragment to 'robots.txt' to prevent SEO crowling .e.g. /user/, /admin/ (no child routes)
+  // PRIVATE -> Add route first fragment to 'robots.txt' to prevent SEO crowling .e.g. /user/, /admin/ (no child routes)
   {
     title: `${title} | Lista de Usuarios`,
     path: 'users',

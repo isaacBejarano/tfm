@@ -6,5 +6,3 @@ public enum Season {
   Summer,
   Fall,
 }
-
-// TODO: use Map() in FE to translate to ES

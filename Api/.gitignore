@@ -493,7 +493,7 @@ $RECYCLE.BIN/
 *.pem
 *.key
 
-# TODO: Docker Compose standarized volume names
+# Docker Compose standarized volume names
 data-maria/*
 data-postgres/*
 data-postgres-dumps/*

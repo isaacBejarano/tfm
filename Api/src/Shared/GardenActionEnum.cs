@@ -5,5 +5,3 @@ public enum GardenAction {
   Seeding,
   Harvest,
 }
-
-// TODO: use Map() in FE to translate to ES

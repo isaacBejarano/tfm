@@ -20,8 +20,6 @@ public class UserController(
     // HASHING -> payload Password
     ////
 
-    // TODO: extract hashing into SRV? (for Profile CRUD)
-
     var payloadHasher = new PasswordHasher<UserPayloadSignup>(); //
     string payloadPasswordHashed = payloadHasher.HashPassword(payload, payload.Password);
 
@@ -101,8 +99,6 @@ public class UserController(
     }
 
     // dto
-
-    // TODO: extract to SRV utility fun (also used in Progrm.cs)
     string[] userRoles = [.. lowerRoles.Select(r => r.ToString())];
     var dto = new ResponseDto<UserDto>(items, "");
     return StatusCode(StatusCodes.Status200OK, dto);
@@ -118,8 +114,6 @@ public class UserController(
 
     // DB Repo
     ////
-
-    // TODO: refactor - exctract Role VALIDATIONS into a Profile SRV?
 
     // path var -> entity
     User? targetUser = _userRepoSrv.ReadById(id);
@@ -177,8 +171,6 @@ public class UserController(
     // DB Repo
     ////
 
-    // TODO: refactor - exctract Role VALIDATIONS into a Profile SRV?
-
     // path var -> entity
     User? targetUser = _userRepoSrv.ReadById(id);
     if (targetUser == null) {
@@ -204,8 +196,6 @@ public class UserController(
 
     // PATCHING
     ////
-
-    // TODO: extract Hashing VALIDATION into SRV? (for Profile CRUD)?
 
     // payload -> patched class
     UserPatch patch = new() {
@@ -280,8 +270,6 @@ public class UserController(
 
     // DB Repo
     ////
-
-    // TODO: refactor - exctract Role VALIDATIONS into a Profile SRV?
 
     // path var -> entity
     User? targetUser = _userRepoSrv.ReadById(id);

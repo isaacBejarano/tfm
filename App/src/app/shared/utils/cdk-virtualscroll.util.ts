@@ -5,7 +5,7 @@ const cdkAutoHeight = (
   maxHeight: number,
   height: number,
 ): number => {
-  return datasource.length > maxLenght ? maxHeight : datasource.length * height; // 60px height inc. margin
+  return datasource.length > maxLenght ? maxHeight : datasource.length * height;
 };
 
 export { cdkAutoHeight };

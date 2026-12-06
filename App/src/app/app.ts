@@ -96,7 +96,6 @@ export class App implements OnDestroy {
       .subscribe();
 
     // CDK Overlay the Loader
-
     effect(() =>
       this._showLoader()
         ? this._overlayOutletForLoader.attach(new ComponentPortal(Loader))
