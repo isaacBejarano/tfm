@@ -10,6 +10,6 @@ public class Agenda : Audit {
   public required Guid Id { get; set; } // Guid.CreateVersion7()
   public required string Name { get; set; }
   public required Guid MunicipalityId { get; set; } // FK -> 1 Municipality in many Agendas
-  public required string CropIds { get; set; } // FK -> 1 Crop in any Agenda
+  public required string CropIds { get; set; } // FK -> Many Crops in 1 Agenda
   public required Guid UserId { get; set; } // FK -> 1 User has many Agendas
 }

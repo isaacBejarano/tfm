@@ -497,3 +497,6 @@ $RECYCLE.BIN/
 data-maria/*
 data-postgres/*
 data-postgres-dumps/*
+
+# VPS Cronjobs
+**/jobs/*.sh
