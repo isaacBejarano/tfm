@@ -52,16 +52,16 @@ jobs:
           port: ${{ secrets.VPS_SSH_PORT }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: sudo systemctl stop ${{ secrets.VPS_SYSTEMCTL_API }}
-      - name: 2. Stop DB container
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_IP }}
-          username: ${{ secrets.VPS_USER }}
-          port: ${{ secrets.VPS_SSH_PORT }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            cd ${{ secrets.VPS_PATH_DB_COMPOSE }}
-            sudo docker compose down
+      # - name: 2. Stop DB container
+      #   uses: appleboy/ssh-action@v1
+      #   with:
+      #     host: ${{ secrets.VPS_IP }}
+      #     username: ${{ secrets.VPS_USER }}
+      #     port: ${{ secrets.VPS_SSH_PORT }}
+      #     key: ${{ secrets.VPS_SSH_KEY }}
+      #     script: |
+      #       cd ${{ secrets.VPS_PATH_DB_COMPOSE }}
+      #       sudo docker compose down
       - name: 3. Remove API old files
         uses: appleboy/ssh-action@v1
         with:
@@ -106,16 +106,16 @@ jobs:
             sudo chown -R ubuntu:ubuntu ${{ secrets.VPS_PATH_DB_COMPOSE }}
             cd ${{ secrets.VPS_PATH_API }}
             sudo chown -R ubuntu:ubuntu ${{ secrets.VPS_PATH_API }}
-      - name: 7. Restart DB container
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_IP }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_SSH_PORT }}
-          script: |
-            cd ${{ secrets.VPS_PATH_DB_COMPOSE }}
-            sudo docker compose up --detach
+      # - name: 7. Restart DB container
+      #   uses: appleboy/ssh-action@v1
+      #   with:
+      #     host: ${{ secrets.VPS_IP }}
+      #     username: ${{ secrets.VPS_USER }}
+      #     key: ${{ secrets.VPS_SSH_KEY }}
+      #     port: ${{ secrets.VPS_SSH_PORT }}
+      #     script: |
+      #       cd ${{ secrets.VPS_PATH_DB_COMPOSE }}
+      #       sudo docker compose up --detach
       - name: 8. Restart Kübello service
         uses: appleboy/ssh-action@v1
         with:

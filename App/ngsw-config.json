@@ -3,7 +3,7 @@
   "index": "/index.html",
   "assetGroups": [
     {
-      "name": "app",
+      "name": "app-public",
       "installMode": "prefetch",
       "resources": {
         "files": [
@@ -11,19 +11,88 @@
           "/index.csr.html",
           "/index.html",
           "/manifest.webmanifest",
+          "/robots.txt",
+          "/svg/icon-sprite.xml",
+          "/img/*.webp",
           "/*.css",
           "/*.js"
         ]
       }
     },
     {
-      "name": "assets",
+      "name": "app-assets",
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": [
-          "/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
-        ]
+        "files": ["/icons/*.png", "/**/*.(svg|jpg|jpeg|png|webp|avif|gif|otf|ttf|woff|woff2)"]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api-static-sm",
+      "version": 1,
+      "urls": ["https://kubello.duckdns.org/api/v1/agendas/*"],
+      "cacheConfig": {
+        "maxSize": 5,
+        "maxAge": "30d",
+        "timeout": "3s25u",
+        "strategy": "performance"
+      }
+    },
+    {
+      "name": "api-static-sm",
+      "version": 1,
+      "urls": ["https://kubello.duckdns.org/api/v1/users/*"],
+      "cacheConfig": {
+        "maxSize": 500,
+        "maxAge": "7d",
+        "timeout": "3s25u",
+        "strategy": "performance"
+      }
+    },
+    {
+      "name": "api-static-sm",
+      "version": 1,
+      "urls": ["https://kubello.duckdns.org/api/v1/agendas"],
+      "cacheConfig": {
+        "maxSize": 1,
+        "maxAge": "30d",
+        "timeout": "3s25u",
+        "strategy": "freshness"
+      }
+    },
+    {
+      "name": "api-static-lg",
+      "version": 1,
+      "urls": ["https://kubello.duckdns.org/api/v1/municipalities"],
+      "cacheConfig": {
+        "maxSize": 1,
+        "maxAge": "365d",
+        "timeout": "3s25u",
+        "strategy": "performance"
+      }
+    },
+    {
+      "name": "api-on-demand-sm",
+      "version": 1,
+      "urls": ["https://kubello.duckdns.org/api/v1/crops"],
+      "cacheConfig": {
+        "maxSize": 5,
+        "maxAge": "30d",
+        "timeout": "3s25u",
+        "strategy": "performance"
+      }
+    },
+    {
+      "name": "api-on-demand-lg",
+      "version": 1,
+      "urls": ["https://kubello.duckdns.org/api/v1/users"],
+      "cacheConfig": {
+        "maxSize": 1,
+        "maxAge": "7d",
+        "timeout": "3s25u",
+        "strategy": "freshness"
       }
     }
   ]

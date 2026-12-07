@@ -5,8 +5,9 @@ After=network.target
 [Service]
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/var/www/html/Api/src/publish
-ExecStart=/var/www/html/Api/src/publish/Api
+WorkingDirectory=/opt/kbl-api/src
+ExecStart=/opt/kbl-api/src/Api
+Environment=ASPNETCORE_ENVIRONMENT=Production
 Restart=always
 RestartSec=10
 

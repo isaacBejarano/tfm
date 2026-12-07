@@ -1,4 +1,4 @@
-> Solution version: `0.0.1-alfa` 
+> Solution version: `1.0.0-beta.1` 
 
 [![Monorepo CI/CD](https://github.com/isaacBejarano/tfm/actions/workflows/actions.yaml/badge.svg)](https://github.com/isaacBejarano/tfm/actions/workflows/actions.yaml)
 
