@@ -1,6 +1,6 @@
 {
-  "name": "App",
-  "short_name": "App",
+  "name": "Kübello: Agenda Hortícola",
+  "short_name": "Kübello",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
