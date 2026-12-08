@@ -4,6 +4,7 @@
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
+  "id": "./",
   "icons": [
     {
       "src": "icons/icon-72x72.png",
@@ -27,7 +28,7 @@
       "src": "icons/icon-144x144.png",
       "sizes": "144x144",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     },
     {
       "src": "icons/icon-152x152.png",
@@ -56,16 +57,16 @@
   ],
   "screenshots": [
     {
-      "src": "screenshots/agenda-narrow.webp",
-      "sizes": "1280x720",
+      "src": "screenshots/screenshot-narrow.webp",
       "type": "image/webp",
+      "sizes": "1170x2532",
       "label": "Calendar view displaying weekly planned gardening actions",
       "form_factor": "narrow"
     },
     {
-      "src": "screenshots/agenda-wide.webp",
-      "sizes": "1280x720",
+      "src": "screenshots/screenshot-wide.webp",
       "type": "image/webp",
+      "sizes": "1536x1024",
       "label": "Calendar view displaying weekly planned gardening actions",
       "form_factor": "wide"
     }

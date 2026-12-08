@@ -15,7 +15,7 @@ import { Btn } from '@app/shared/components/btn';
       </nav>
 
       <small class="py-2 block text-center text-mauve-400">
-        Copyright (c) {{ year }} Isaac Bejarano
+        Copyright (c) {{ year }} Kübello
       </small>
     </footer>
   `,
