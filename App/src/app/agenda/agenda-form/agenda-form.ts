@@ -44,12 +44,12 @@ export class AgendaForm implements OnInit {
   protected readonly showCropSelector = signal(false);
   protected readonly crops = signal<CropDataSrc[]>([]);
   protected getSeason(): number {
-    const toMonth = new Date().getMonth() + 1;
-    return toMonth < 4
+    const thisMonth = new Date().getMonth() + 1;
+    return thisMonth < 4
       ? Season.Winter
-      : toMonth < 7
+      : thisMonth < 7
         ? Season.Spring
-        : toMonth < 10
+        : thisMonth < 10
           ? Season.Summer
           : Season.Fall;
   }
