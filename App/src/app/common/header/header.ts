@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import { AppPathFragments } from '@app/app.routes';
 import { AuthFormType } from '@app/auth/auth-form/auth-form.type';
 import { Btn } from '@app/shared/components/btn';
+import { NavLink } from '@shared/components/nav-link';
 import { Store, StoreService } from '@shared/services/store.service';
 
 @Component({
-  imports: [Btn],
+  imports: [NavLink, Btn],
   selector: 'app-header',
   templateUrl: './header.html',
 })
@@ -26,11 +27,6 @@ export class Header {
     'raise',
     'fade',
     '3d-rose',
-  ]);
-  protected readonly btnGray: string = Btn.style('gray', 'outline', 'normal', [
-    'raise',
-    'fade',
-    '3d-gray',
   ]);
   protected readonly btnBlue: string = Btn.style('blue', 'outline', 'normal', [
     'raise',

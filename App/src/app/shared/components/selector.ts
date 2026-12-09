@@ -1,12 +1,11 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Component, input, output, signal } from '@angular/core';
 import { FieldTree, form } from '@angular/forms/signals';
-import { RouterLink } from '@angular/router';
 import { checkGuidv7 } from '@shared/utils/params.util';
 
 @Component({
   selector: 'app-selector',
-  imports: [ScrollingModule, RouterLink],
+  imports: [ScrollingModule],
   template: `
     <!-- Virtual Scroll 5 items (won't work with native <select>) -->
     <!-- selector -->
@@ -150,3 +149,32 @@ export class OptionSelector {
     return this.uncomputableIds().includes(id);
   }
 }
+
+/*
+FIXME: ICON IS NAV
+
+access-tree-home
+
+access-tree-home-login-form-invalid
+access-tree-home-login-form-valid
+
+access-tree-home-signup-form-invalid
+access-tree-home-signup-form-valid
+
+access-tree-cookies
+access-tree-copyright
+access-tree-rgpd
+
+access-tree-home-private-role-user
+
+access-tree-home-private-role-admin
+access-tree-user-profile-role-admin
+access-tree-user-profile-edit-role-admin
+access-tree-user-list
+access-tree-user-profile-role-user
+access-tree-user-profile-edit-role-user
+access-tree-agenda-new
+access-tree-agenda-list-empty
+access-tree-agenda-list
+
+*/

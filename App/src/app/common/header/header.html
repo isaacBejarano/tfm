@@ -8,18 +8,22 @@
     <div class="max-w-(--w-desktop) mx-auto p-2">
       <!-- BRAND -->
       <header class="flex md:gap-8">
-        <!-- icon -->
-        <div
-          class="size-[35px] self-center bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain animate-fade-in cursor-pointer"
-          (click)="clearHome()"
-        ></div>
+        <nav>
+          <!-- icon -->
+          <app-nav-link
+            href="javascript:void(0)"
+            class="block size-[35px] self-center bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain animate-fade-in cursor-pointer hover:rotate-5"
+            aria-label="Inicio"
+            (click)="clearHome()"
+          ></app-nav-link>
+        </nav>
 
         <!-- TOP MENU PRIVATE -->
         <nav
           class="ml-4 p-2 flex justify-center gap-4 2xl:gap-6 text-[min(10dvw,12px)] 2xl:text-[min(10dvw,1rem)]"
         >
           @if (userLogged.roles.includes('User')) {
-            <app-btn
+            <app-nav-link
               [route]="routeTo('agendas')"
               label="Agendas"
               [css]="`${btnGreen} flex gap-0.5 items-center`"
@@ -27,9 +31,9 @@
               <svg class="size-5 fill-current" viewBox="0 0 100 100">
                 <use xlink:href="svg/icon-sprite.xml#icon-agenda" />
               </svg>
-            </app-btn>
+            </app-nav-link>
           } @else {
-            <app-btn
+            <app-nav-link
               [route]="routeTo('users')"
               label="Usuarios"
               [css]="`${btnBlue} flex gap-0.5 items-center`"
@@ -37,9 +41,9 @@
               <svg class="size-5 fill-current" viewBox="0 0 100 100">
                 <use xlink:href="svg/icon-sprite.xml#icon-user-list" />
               </svg>
-            </app-btn>
+            </app-nav-link>
           }
-          <app-btn
+          <app-nav-link
             [route]="routeTo('users', userLogged.id)"
             label="Perfil"
             [css]="`${btnBlue} flex gap-0.5 items-center`"
@@ -47,7 +51,7 @@
             <svg class="size-5 fill-current" viewBox="0 0 100 100">
               <use xlink:href="svg/icon-sprite.xml#icon-profile" />
             </svg>
-          </app-btn>
+          </app-nav-link>
           <app-btn label="Salir" [css]="`${btnRose} flex gap-0.5 items-center`" ($click)="logout()">
             <svg class="size-5 fill-current" viewBox="0 0 100 100">
               <use xlink:href="svg/icon-sprite.xml#icon-logout" />
@@ -65,10 +69,14 @@
       <!-- BRAND -->
       <header class="flex md:gap-8 justify-between 2xl:justify-center">
         <!-- icon -->
-        <div
-          class="size-[45px] 2xl:size-[50px] self-center bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain animate-fade-in cursor-pointer hover:rotate-5"
-          (click)="clearHome()"
-        ></div>
+        <nav>
+          <a
+            href="javascript:void(0)"
+            class="block size-[45px] 2xl:size-[50px] self-center bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain animate-fade-in cursor-pointer hover:rotate-5"
+            (click)="clearHome()"
+            aria-label="Inicio"
+          ></a>
+        </nav>
 
         <!-- logo -->
         <div
@@ -83,7 +91,7 @@
 
       <!-- TOP MENU PUBLIC -->
       <nav class="mt-1 p-3 2xl:p-2 flex justify-center gap-4 2xl:gap-6">
-        <app-btn
+        <app-nav-link
           [route]="routeTo('')"
           label="Acceso"
           [css]="`${btnRose} flex gap-0.5 items-center`"
@@ -92,14 +100,15 @@
           <svg class="size-5 fill-current" viewBox="0 0 100 100">
             <use xlink:href="svg/icon-sprite.xml#icon-login" />
           </svg>
-        </app-btn>
+        </app-nav-link>
 
-        <app-btn
+        <app-nav-link
           [route]="routeTo('')"
           label="¡Regístrate!"
-          [css]="btnBlue"
+          [css]="`${btnBlue} flex items-center`"
           ($click)="toggleAuthForms('signup')"
-        />
+        >
+        </app-nav-link>
       </nav>
     </div>
   }
