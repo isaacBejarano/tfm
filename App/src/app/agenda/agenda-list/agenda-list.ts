@@ -1,7 +1,7 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { debounceTime, filter, tap } from 'rxjs';
 
 import { AgendaDto, AgendaPayload } from '@agenda/agenda-dto.type';
@@ -16,7 +16,7 @@ import { checkGuidv7 } from '@shared/utils/params.util';
 @Component({
   selector: 'app-agenda-list',
   templateUrl: './agenda-list.html',
-  imports: [CommonModule, Btn, AgendaForm, ScrollingModule],
+  imports: [CommonModule, Btn, AgendaForm, ScrollingModule, RouterLink],
   styles: `
     :host {
       display: block;
@@ -104,11 +104,6 @@ export class AgendaList implements OnInit {
         tap(() => this._loadAgendaList()),
       )
       .subscribe(); // 1-time susbs
-  }
-
-  protected calendar(id: string): never | void {
-    checkGuidv7(id);
-    setTimeout(() => this._router.navigate(['agendas', id]), 250);
   }
 
   // AUX

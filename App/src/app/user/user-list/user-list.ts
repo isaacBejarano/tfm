@@ -1,18 +1,17 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { tap } from 'rxjs';
 
 import { ResponsiveService } from '@shared/services/responsive.service';
 import { cdkAutoHeight } from '@shared/utils/cdk-virtualscroll.util';
-import { checkGuidv7 } from '@shared/utils/params.util';
 import { UserDto } from '@user/user-dto.type';
 import { UserService } from '@user/user.service';
 
 @Component({
   selector: 'app-user-list',
   templateUrl: './user-list.html',
-  imports: [ScrollingModule],
+  imports: [ScrollingModule, RouterLink],
   styles: `
     :host {
       display: block;
@@ -63,11 +62,6 @@ export class UserList implements OnInit {
       this.cdkHeightResponsive.set(810);
 
     this._loadUserList();
-  }
-
-  protected profile(id: string) {
-    checkGuidv7(id);
-    setTimeout(() => this._router.navigate(['users', id]), 250);
   }
 
   // AUX
