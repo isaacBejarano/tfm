@@ -1,16 +1,18 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Component, input, output, signal } from '@angular/core';
 import { FieldTree, form } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
 import { checkGuidv7 } from '@shared/utils/params.util';
 
 @Component({
   selector: 'app-selector',
-  imports: [ScrollingModule],
+  imports: [ScrollingModule, RouterLink],
   template: `
     <!-- Virtual Scroll 5 items (won't work with native <select>) -->
     <!-- selector -->
-    <div
-      class="p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+    <button
+      type="button"
+      class="w-full p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200/75"
       [class]="cssSelector()"
       (click)="toggleSelector()"
       aria-label="Selector de cultivos"
@@ -26,7 +28,7 @@ import { checkGuidv7 } from '@shared/utils/params.util';
           <use xlink:href="svg/icon-sprite.xml#icon-arrow-back" />
         </svg>
       </span>
-    </div>
+    </button>
 
     <!-- options -->
     @if (dropdown()) {
@@ -41,32 +43,32 @@ import { checkGuidv7 } from '@shared/utils/params.util';
           <li
             class="h-[25px] px-2 flex items-center cursor-pointer rounded-sm hover:bg-stone-500/15 text-mauve-200 hover:text-amber-200/75 active:text-amber-200"
             *cdkVirtualFor="let option of datasrc()"
-            (click)="setOption(option.id)"
-            aria-label="Selección de opción"
           >
-            <span class="block mr-1"> {{ option.name }} </span>
+            <button type="button" (click)="setOption(option.id)">
+              <span class="block mr-1"> {{ option.name }} </span>
 
-            @if (isUncomputableId(option.id)) {
-              <svg class="block size-5 fill-yellow-500" viewBox="0 0 100 100">
-                <use xlink:href="svg/icon-sprite.xml#icon-info" />
-              </svg>
-            } @else if (isInvalidOption()) {
-              <svg
-                class="block size-5 fill-sky-500"
-                viewBox="0 0 100 100"
-                [class.hidden]="!isSelected(option.id)"
-              >
-                <use xlink:href="svg/icon-sprite.xml#icon-info" />
-              </svg>
-            } @else {
-              <svg
-                class="block size-5 fill-green-500"
-                viewBox="0 0 100 100"
-                [class.hidden]="!isSelected(option.id)"
-              >
-                <use xlink:href="svg/icon-sprite.xml#icon-check" />
-              </svg>
-            }
+              @if (isUncomputableId(option.id)) {
+                <svg class="block size-5 fill-yellow-500" viewBox="0 0 100 100">
+                  <use xlink:href="svg/icon-sprite.xml#icon-info" />
+                </svg>
+              } @else if (isInvalidOption()) {
+                <svg
+                  class="block size-5 fill-sky-500"
+                  viewBox="0 0 100 100"
+                  [class.hidden]="!isSelected(option.id)"
+                >
+                  <use xlink:href="svg/icon-sprite.xml#icon-info" />
+                </svg>
+              } @else {
+                <svg
+                  class="block size-5 fill-green-500"
+                  viewBox="0 0 100 100"
+                  [class.hidden]="!isSelected(option.id)"
+                >
+                  <use xlink:href="svg/icon-sprite.xml#icon-check" />
+                </svg>
+              }
+            </button>
           </li>
         </ol>
       </cdk-virtual-scroll-viewport>
