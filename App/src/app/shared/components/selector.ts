@@ -151,10 +151,13 @@ export class OptionSelector {
 }
 
 /*
-FIXME: ICON IS NAV
+FIXME: STEP 1: Check ALL ISSUES
+STEP 2: Check ACC TREE
+STEP 3: Chek TAB
+STEP 4: COMMIT + SCREENSHOTS DE NETLIFY
+Tip: alarga los pixeles de altura para el sceenshot!
 
-access-tree-home
-
+access-tree-home-public
 access-tree-home-login-form-invalid
 access-tree-home-login-form-valid
 
@@ -165,14 +168,17 @@ access-tree-cookies
 access-tree-copyright
 access-tree-rgpd
 
+TODO:
 access-tree-home-private-role-user
-
 access-tree-home-private-role-admin
+
 access-tree-user-profile-role-admin
 access-tree-user-profile-edit-role-admin
 access-tree-user-list
+
 access-tree-user-profile-role-user
 access-tree-user-profile-edit-role-user
+
 access-tree-agenda-new
 access-tree-agenda-list-empty
 access-tree-agenda-list

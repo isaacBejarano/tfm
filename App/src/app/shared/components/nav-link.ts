@@ -12,6 +12,7 @@ import { Btn } from './btn';
       [aria-label]="ariaLabel()"
       [class]="css()"
       (click)="onClick($event)"
+      tabindex="0"
     >
       <span>
         {{ label() }}

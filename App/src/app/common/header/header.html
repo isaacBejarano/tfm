@@ -13,7 +13,7 @@
           <app-nav-link
             href="javascript:void(0)"
             class="block size-[35px] self-center bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain animate-fade-in cursor-pointer hover:rotate-5"
-            aria-label="Inicio"
+            ariaLabel="Inicio"
             (click)="clearHome()"
           ></app-nav-link>
         </nav>
@@ -70,12 +70,13 @@
       <header class="flex md:gap-8 justify-between 2xl:justify-center">
         <!-- icon -->
         <nav>
-          <a
+          <app-nav-link
             href="javascript:void(0)"
             class="block size-[45px] 2xl:size-[50px] self-center bg-[url(/img/favicon.webp)] bg-no-repeat bg-contain animate-fade-in cursor-pointer hover:rotate-5"
             (click)="clearHome()"
-            aria-label="Inicio"
-          ></a>
+            ariaLabel="Inicio"
+            tabindex="0"
+          ></app-nav-link>
         </nav>
 
         <!-- logo -->
@@ -97,7 +98,7 @@
           [css]="`${btnRose} flex gap-0.5 items-center`"
           ($click)="toggleAuthForms('login')"
         >
-          <svg class="size-5 fill-current" viewBox="0 0 100 100">
+          <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de acceso">
             <use xlink:href="svg/icon-sprite.xml#icon-login" />
           </svg>
         </app-nav-link>
