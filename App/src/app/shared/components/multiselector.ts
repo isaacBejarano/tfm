@@ -8,7 +8,7 @@ import { checkGuidv7 } from '@shared/utils/params.util';
   selector: 'app-multi-selector',
   imports: [ScrollingModule],
   template: `
-    <!-- Virtual Scroll 5 items (won't work with native <select>) -->
+    <!-- Virtual Scroll (won't work with native <select>) -->
     <!-- selector -->
     <button
       type="button"
@@ -65,6 +65,17 @@ import { checkGuidv7 } from '@shared/utils/params.util';
     }
   `,
   styles: `
+    /* Firefox */
+    cdk-virtual-scroll-viewport {
+      scrollbar-width: auto; /* auto | thin | none */
+      scrollbar-color: var(--color-stone-600) var(--color-stone-900); /* thumb track */
+    }
+
+    cdk-virtual-scroll-viewport:hover {
+      scrollbar-color: var(--color-stone-500) var(--color-stone-900);
+    }
+
+    /* Chromium */
     cdk-virtual-scroll-viewport::-webkit-scrollbar {
       width: 0.5rem;
       border-radius: 0.5rem;

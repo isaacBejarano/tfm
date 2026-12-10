@@ -8,7 +8,7 @@ import { cdkAutoHeight } from '../utils/cdk-virtualscroll.util';
   selector: 'app-selector',
   imports: [ScrollingModule],
   template: `
-    <!-- Virtual Scroll 5 items (won't work with native <select>) -->
+    <!-- Virtual Scroll (won't work with native <select>) -->
     <!-- selector -->
     <button
       type="button"
@@ -86,7 +86,7 @@ import { cdkAutoHeight } from '../utils/cdk-virtualscroll.util';
   styles: `
     /* Firefox */
     cdk-virtual-scroll-viewport {
-      scrollbar-width: thin; /* auto | thin | none */
+      scrollbar-width: auto; /* auto | thin | none */
       scrollbar-color: var(--color-stone-600) var(--color-stone-900); /* thumb track */
     }
 
@@ -171,14 +171,15 @@ export class OptionSelector {
 }
 
 /*
-STEP 1: Check ALL ISSUES
 FIXME:
+STEP 1: Check ALL ISSUES
+
 STEP 2: Check ACC TREE
 STEP 3: Chek TAB
 STEP 4: COMMIT + SCREENSHOTS DE NETLIFY
+
 Tip: alarga los pixeles de altura para el sceenshot!
 
-TODO:
 access-tree-home-public
 access-tree-home-login-form-invalid
 access-tree-home-login-form-valid
@@ -186,22 +187,27 @@ access-tree-home-login-form-valid
 access-tree-home-signup-form-invalid
 access-tree-home-signup-form-valid
 
+access-tree-rgpd
 access-tree-cookies
 access-tree-copyright
-access-tree-rgpd
 
-access-tree-home-private-role-user
-access-tree-home-private-role-admin
+access-tree-home-private-as-user
+access-tree-home-private-as-admin
 
-access-tree-user-profile-role-admin
-access-tree-user-profile-edit-role-admin
 access-tree-user-list
+access-tree-user-profile-view-as-admin
+access-tree-user-profile-edit-as-admin-invalid
+access-tree-user-profile-edit-as-admin-valid
+
+access-tree-user-profile-view-as-user
+access-tree-user-profile-edit-as-user-invalid
+access-tree-user-profile-edit-as-user-valid
 
 access-tree-agenda-list-empty
-access-tree-user-profile-role-user
-access-tree-user-profile-edit-role-user
-
-access-tree-agenda-new
+access-tree-agenda-new-invalid-1
+access-tree-agenda-new-invalid-2
+access-tree-agenda-new-valid
+TODO:
 access-tree-agenda-list
 access-tree-agenda-vista
 
