@@ -10,24 +10,28 @@ import { checkGuidv7 } from '@shared/utils/params.util';
   template: `
     <!-- Virtual Scroll 5 items (won't work with native <select>) -->
     <!-- selector -->
-    <div
-      class="p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+    <button
+      type="button"
+      class="w-full p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200/75"
       [class]="cssSelector()"
       (click)="toggleSelector()"
-      aria-label="Multiselector de cultivos"
     >
-      <span class="block"> Cultivos: {{ this.idsToArray().length }} </span>
+      <span class="block"> {{ label() }}: {{ this.idsToArray().length }} </span>
       <span
         class="block -rotate-90"
         [class]="{
           'rotate-90': dropdown(),
         }"
       >
-        <svg class="size-5 fill-current" viewBox="0 0 100 100">
+        <svg
+          class="size-5 fill-current"
+          viewBox="0 0 100 100"
+          [aria-label]="iconDropdownArialabel()"
+        >
           <use xlink:href="svg/icon-sprite.xml#icon-arrow-back" />
         </svg>
       </span>
-    </div>
+    </button>
 
     <!-- options -->
     @if (dropdown()) {
@@ -37,23 +41,24 @@ import { checkGuidv7 } from '@shared/utils/params.util';
         [minBufferPx]="10"
         [maxBufferPx]="15"
         [style.height.px]="cdkAutoHeight(datasrc(), 25, 275, 25)"
-        ;
       >
         <ol class="bg-stone-900/50" [class]="cssOptions()">
           <li
             class="h-[25px] px-2 flex items-center cursor-pointer rounded-sm hover:bg-stone-500/15 text-mauve-200 hover:text-amber-200/75 active:text-amber-200"
             *cdkVirtualFor="let option of datasrc()"
-            (click)="setOption(option.id)"
             [attr.aria-label]="isSelectable(option.id)"
           >
-            <span class="block mr-1"> {{ option.name }} </span>
-            <svg
-              class="block size-5 fill-green-500"
-              viewBox="0 0 100 100"
-              [class.hidden]="!isSelected(option.id)"
-            >
-              <use xlink:href="svg/icon-sprite.xml#icon-check" />
-            </svg>
+            <button class="w-full flex gap-0.5" type="button" (click)="setOption(option.id)">
+              <span class="block mr-1"> {{ option.name }} </span>
+              <svg
+                class="block size-5 fill-green-500"
+                viewBox="0 0 100 100"
+                [class.hidden]="!isSelected(option.id)"
+                aria-label="Icono de visto verde"
+              >
+                <use xlink:href="svg/icon-sprite.xml#icon-check" />
+              </svg>
+            </button>
           </li>
         </ol>
       </cdk-virtual-scroll-viewport>
@@ -79,6 +84,8 @@ import { checkGuidv7 } from '@shared/utils/params.util';
 })
 export class MultiOptionSelector {
   // I/O
+  readonly label = input.required<string>();
+  readonly iconDropdownArialabel = input.required<string>();
   readonly cssSelector = input.required<string>();
   readonly cssOptions = input.required<string>();
   readonly field = input.required<FieldTree<string | number, string>>();

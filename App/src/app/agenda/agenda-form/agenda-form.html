@@ -41,6 +41,7 @@
     @if (municipalities().length > 0) {
       <app-selector
         id="js-municipality"
+        iconDropdownArialabel="Selector de cultivos"
         [datasrc]="municipalities()"
         [field]="form.municipalityId"
         [cssSelector]="validationBorder(form.municipalityId)"
@@ -78,6 +79,8 @@
       <label class="inline-block mb-1" for="js-crops"> Cultivos </label>
       <app-multi-selector
         id="js-crops"
+        iconDropdownArialabel="Selector múltiple de cultivos"
+        label="Cultivos"
         [datasrc]="crops()"
         [field]="form.cropIds"
         [cssSelector]="validationBorder(form.cropIds)"
@@ -105,7 +108,7 @@
     label="Crear"
     [css]="`mt-4 mx-auto block ${btnRoseSlim} flex gap-0.5 items-center`"
   >
-    <svg class="size-5 fill-current" viewBox="0 0 100 100">
+    <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de guardar">
       <use xlink:href="svg/icon-sprite.xml#icon-save" />
     </svg>
   </app-btn>

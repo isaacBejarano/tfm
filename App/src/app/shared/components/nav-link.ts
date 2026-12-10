@@ -7,12 +7,11 @@ import { Btn } from './btn';
   imports: [RouterLinkWithHref],
   template: `
     <a
-      [href]="href()"
+      href="javascript:void(0)"
       [routerLink]="route()"
       [aria-label]="ariaLabel()"
       [class]="css()"
       (click)="onClick($event)"
-      tabindex="0"
     >
       <span>
         {{ label() }}
@@ -27,7 +26,6 @@ export class NavLink {
   readonly ariaLabel = input<string>(); // for btn without text (e.g. with icons only)
   readonly label = input<string>();
   readonly route = input<string>();
-  readonly href = input<string>('javascript:void(0)');
   readonly css = input<string>();
   protected readonly $click = output<void>();
 

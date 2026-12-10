@@ -10,7 +10,7 @@
         ariaLabel="Botón para volver a la lista de agendas"
         [css]="btnGreenSlim"
       >
-        <svg class="size-5 fill-current" viewBox="0 0 100 100">
+        <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de volver atrás">
           <use xlink:href="svg/icon-sprite.xml#icon-arrow-back" />
         </svg>
       </app-btn>
@@ -39,7 +39,7 @@
     </div>
 
     <app-btn
-      label="Semana actual"
+      label="Ir a semana actual"
       [css]="`${btnGreenOutlineSlim} flex gap-0.5 mt-2 mr-2`"
       ($click)="backToCurrentWeek()"
     >
@@ -54,7 +54,11 @@
         [css]="`my-4 ${btnGraySlim} active:shadow-green-400`"
         ($click)="resetWeekMonday('prev')"
       >
-        <svg class="size-5 fill-current active:fill-green-300" viewBox="0 0 100 100">
+        <svg
+          class="size-5 fill-current active:fill-green-300"
+          viewBox="0 0 100 100"
+          aria-label="Icono de retroceder"
+        >
           <use xlink:href="svg/icon-sprite.xml#icon-chevron-left" />
         </svg>
       </app-btn>
@@ -71,7 +75,11 @@
         [css]="`my-4 ${btnGraySlim} active:shadow-green-400`"
         ($click)="resetWeekMonday('next')"
       >
-        <svg class="size-5 fill-current active:fill-green-300" viewBox="0 0 100 100">
+        <svg
+          class="size-5 fill-current active:fill-green-300"
+          viewBox="0 0 100 100"
+          aria-label="Icono de avanzar"
+        >
           <use xlink:href="svg/icon-sprite.xml#icon-chevron-right" />
         </svg>
       </app-btn>

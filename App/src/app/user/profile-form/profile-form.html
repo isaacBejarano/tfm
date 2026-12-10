@@ -38,7 +38,7 @@
         ariaLabel="Botón para mostrar y ocultar la contraseña"
         [css]="btnGraySlim"
       >
-        <svg class="size-5 fill-current" viewBox="0 0 100 100">
+        <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de visibilidad">
           <use [attr.xlink:href]="[togglePasswordIcon(password)]" />
         </svg>
       </app-btn>
@@ -64,7 +64,7 @@
     label="Guardar"
     [css]="`mt-4 mx-auto block ${btnRoseSlim} flex gap-0.5 items-center`"
   >
-    <svg class="size-5 fill-current" viewBox="0 0 100 100">
+    <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de guardar">
       <use xlink:href="svg/icon-sprite.xml#icon-save" />
     </svg>
   </app-btn>

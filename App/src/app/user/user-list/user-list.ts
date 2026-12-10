@@ -1,6 +1,6 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { tap } from 'rxjs';
 
 import { ResponsiveService } from '@shared/services/responsive.service';
@@ -38,7 +38,6 @@ import { UserService } from '@user/user.service';
 })
 export class UserList implements OnInit {
   // DI
-  private readonly _router = inject(Router);
   private readonly _userSrv = inject(UserService);
   private readonly _responsiveSrv = inject(ResponsiveService);
 

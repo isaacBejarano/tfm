@@ -5,7 +5,11 @@
   [css]="`m-2 ${btnGraySlim}`"
   ($click)="toggleAgendaNew()"
 >
-  <svg class="size-5 fill-current" viewBox="0 0 100 100">
+  <svg
+    class="size-5 fill-current"
+    viewBox="0 0 100 100"
+    aria-label="Icono interuptor creación/edición de agenda"
+  >
     <use
       [attr.xlink:href]="
         formNew() ? 'svg/icon-sprite.xml#icon-agenda' : 'svg/icon-sprite.xml#icon-agenda-new'
@@ -32,30 +36,31 @@
       <li
         class="mb-2 p-2 border border-green-500/25 rounded-xl cursor-pointer hover:bg-green-700/5 active:bg-green-500/8"
         *cdkVirtualFor="let agenda of agendas()"
-        [routerLink]="['/agendas', agenda.id]"
       >
-        <header class="flex justify-between items-center">
-          <h2 class="max-w-[270px] md:max-w-[620px] inline-block truncate text-left">
-            {{ agenda.name }}
-          </h2>
-          <app-btn
-            [ariaLabel]="`Botón para eliminarla agenda '${agenda.name}'`"
-            [css]="btnRedSlim"
-            ($click)="onDelete(agenda.id, agenda.name)"
-          >
-            <svg class="size-5 fill-current" viewBox="0 0 100 100">
-              <use xlink:href="svg/icon-sprite.xml#icon-trash" />
-            </svg>
-          </app-btn>
-        </header>
-        <div class="mt-0.5 flex justify-between gap-2">
-          <span class="max-w-[180px] md:max-w-[510px] block truncate text-slate-400">
-            {{ agenda.municipalityName }}
-          </span>
-          <span class="w-[145px] block text-mauve-400 text-right">
-            {{ agenda.created | date: 'dd/MM/yyyy HH:mm' }}
-          </span>
-        </div>
+        <a [routerLink]="['/agendas', agenda.id]">
+          <div class="flex justify-between items-center">
+            <h2 class="max-w-[270px] md:max-w-[620px] inline-block truncate text-left">
+              {{ agenda.name }}
+            </h2>
+            <app-btn
+              [ariaLabel]="`Botón para eliminarla agenda '${agenda.name}'`"
+              [css]="btnRedSlim"
+              ($click)="onDelete(agenda.id, agenda.name)"
+            >
+              <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de eliminar">
+                <use xlink:href="svg/icon-sprite.xml#icon-trash" />
+              </svg>
+            </app-btn>
+          </div>
+          <div class="mt-0.5 flex justify-between gap-2">
+            <span class="max-w-[180px] md:max-w-[510px] block truncate text-slate-400">
+              {{ agenda.municipalityName }}
+            </span>
+            <span class="w-[145px] block text-mauve-400 text-right">
+              {{ agenda.created | date: 'dd/MM/yyyy HH:mm' }}
+            </span>
+          </div>
+        </a>
       </li>
     </ol>
   </cdk-virtual-scroll-viewport>
