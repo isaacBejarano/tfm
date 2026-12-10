@@ -131,7 +131,7 @@ export class AgendaForm implements OnInit {
         .setIcon('icon-info')
         .setMsg('No hay datos climáticos para este municipio')
         .notify()
-        .during(2500);
+        .during(4000);
 
       this.showCropSelector.set(false);
     }
@@ -162,7 +162,7 @@ export class AgendaForm implements OnInit {
               .setIcon('icon-info')
               .setMsg(`En ${seasonES.toLowerCase()}, no hay cultivos para '${municipalitiy.name}'`)
               .notify()
-              .during(2500);
+              .during(4000);
 
             this.form.cropIds().controlValue.set('');
             this.form.municipalityId().controlValue.set('');
