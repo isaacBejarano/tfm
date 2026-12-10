@@ -6,7 +6,7 @@ on:
       - master
 
 jobs:
-  # JOB 1 - API Test -> https://docs.github.com/es/actions/tutorials/build-and-test-code/net
+  # JOB 1 - API Test
   cicd-dotnet-test:
     runs-on: ubuntu-22.04
     defaults:
@@ -25,7 +25,7 @@ jobs:
       - run: dotnet build src/Api.csproj --no-restore --configuration Release
       - run: dotnet build tests/Api.Tests.csproj --no-restore --configuration Release
       - run: dotnet test --project=tests/Api.Tests.csproj --no-build --configuration Release
-  # JOB 2 - API Deploy (OCI to VPS) -> https://github.com/appleboy/scp-action/tree/master/ & https://github.com/appleboy/ssh-action/tree/v1/
+  # JOB 2 - API Deploy (OCI to VPS)
   cicd-dotnet-deploy:
     runs-on: ubuntu-22.04
     needs: cicd-dotnet-test
