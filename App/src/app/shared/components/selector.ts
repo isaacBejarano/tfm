@@ -84,7 +84,7 @@ import { cdkAutoHeight } from '../utils/cdk-virtualscroll.util';
     }
   `,
   styles: `
-    // Firefox
+    /* Firefox */
     cdk-virtual-scroll-viewport {
       scrollbar-width: thin; /* auto | thin | none */
       scrollbar-color: var(--color-stone-600) var(--color-stone-900); /* thumb track */
@@ -94,7 +94,7 @@ import { cdkAutoHeight } from '../utils/cdk-virtualscroll.util';
       scrollbar-color: var(--color-stone-500) var(--color-stone-900);
     }
 
-    // Chromium
+    /* Chromium */
     cdk-virtual-scroll-viewport::-webkit-scrollbar {
       width: 0.5rem;
       border-radius: 0.5rem;
@@ -171,12 +171,14 @@ export class OptionSelector {
 }
 
 /*
-FIXME: STEP 1: Check ALL ISSUES
+STEP 1: Check ALL ISSUES
+FIXME:
 STEP 2: Check ACC TREE
 STEP 3: Chek TAB
 STEP 4: COMMIT + SCREENSHOTS DE NETLIFY
 Tip: alarga los pixeles de altura para el sceenshot!
 
+TODO:
 access-tree-home-public
 access-tree-home-login-form-invalid
 access-tree-home-login-form-valid
@@ -201,8 +203,6 @@ access-tree-user-profile-edit-role-user
 
 access-tree-agenda-new
 access-tree-agenda-list
-
 access-tree-agenda-vista
-TODO:
 
 */
