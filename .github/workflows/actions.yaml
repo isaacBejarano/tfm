@@ -7,8 +7,24 @@ on:
 
 jobs:
   # JOB 1 - API Test
+  actions-appleboy:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: Api
+    steps:
+      - name: appleboy is working :)
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_IP }}
+          username: ${{ secrets.VPS_USER }}
+          port: ${{ secrets.VPS_SSH_PORT }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: whoami
+  # JOB 2 - API Test
   cicd-dotnet-test:
     runs-on: ubuntu-22.04
+    needs: actions-appleboy
     defaults:
       run:
         working-directory: Api
@@ -25,7 +41,7 @@ jobs:
       - run: dotnet build src/Api.csproj --no-restore --configuration Release
       - run: dotnet build tests/Api.Tests.csproj --no-restore --configuration Release
       - run: dotnet test --project=tests/Api.Tests.csproj --no-build --configuration Release
-  # JOB 2 - API Deploy (OCI to VPS)
+  # JOB 3 - API Deploy (OCI to VPS)
   cicd-dotnet-deploy:
     runs-on: ubuntu-22.04
     needs: cicd-dotnet-test
@@ -142,7 +158,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_SSH_PORT }}
           script: sudo systemctl reload caddy
-  # JOB 3 - App Test (OCI will deploy via Netlify)
+  # JOB 4 - App Test (OCI will deploy via Netlify)
   cicd-angular:
     runs-on: ubuntu-22.04
     needs: cicd-dotnet-deploy
