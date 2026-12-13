@@ -12,6 +12,5 @@ import { Component } from '@angular/core';
   `,
 })
 export class Cookies {
-  // CTRL
-  readonly appName = 'Kübello';
+  readonly appName = 'Kübello'; // Dummy
 }
