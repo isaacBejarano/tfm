@@ -25,17 +25,17 @@ export class Header {
 
   protected readonly btnRose: string = Btn.style('rose', 'outline', 'normal', [
     'raise',
-    'fade',
+    // 'fade',
     '3d-rose',
   ]);
   protected readonly btnBlue: string = Btn.style('blue', 'outline', 'normal', [
     'raise',
-    'fade',
+    // 'fade',
     '3d-blue',
   ]);
   protected readonly btnGreen: string = Btn.style('green', 'outline', 'normal', [
     'raise',
-    'fade',
+    // 'fade',
     '3d-green',
   ]);
 
