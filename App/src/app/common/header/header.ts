@@ -46,9 +46,7 @@ export class Header {
   }
 
   logout() {
-    this._storeSrv.setState('accesToken', '');
-    this._storeSrv.setState('userLogged', null);
-    this._storeSrv.setState('formAuth', '');
+    this._storeSrv.resetAll();
     setTimeout(() => this._router.navigate(['']), 250);
   }
 

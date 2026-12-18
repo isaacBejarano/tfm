@@ -27,4 +27,11 @@ export class StoreService {
   setState<K extends keyof Store>(key: K, value: Store[K]) {
     this._store.update((s) => ({ ...s, [key]: value }));
   }
+
+  resetAll() {
+    this.setState('accesToken', '');
+    this.setState('userLogged', null);
+    this.setState('userProfile', null);
+    this.setState('formAuth', '');
+  }
 }
