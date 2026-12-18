@@ -21,7 +21,7 @@
 
 @if (formNew()) {
   <div class="p-2">
-    <h2 class="text-xl text-mauve-400 text-center">Nueva Agenda</h2>
+    <h2 class="text-xl text-mauve-300 text-center">Nueva Agenda</h2>
     <app-agenda-form class="mt-8" ($agendaPayload)="onCreate($event)" />
   </div>
 } @else if (agendas().length > 0) {
@@ -55,7 +55,7 @@
           </app-btn>
         </div>
         <div class="mt-0.5 flex justify-between gap-2">
-          <span class="max-w-[180px] md:max-w-[510px] block truncate text-slate-400">
+          <span class="max-w-[180px] md:max-w-[510px] block truncate text-green-200/75">
             {{ agenda.municipalityName }}
           </span>
           <span class="w-[145px] block text-mauve-400 text-right">

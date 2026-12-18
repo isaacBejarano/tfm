@@ -5,15 +5,15 @@
   novalidate
 >
   <p class="pb-2">
-    Estación:
+    <span class="text-lg"> Estación: </span>
     <span class="ml-1 text-amber-200"> {{ languageSrv.toLangSeason('es', getSeason()) }}</span>
   </p>
 
   <!-- Name -->
   <div class="pb-2">
-    <label class="inline-block mb-1" for="js-name"> Título </label>
+    <label class="inline-block mb-1 text-lg" for="js-name"> Título </label>
     <input
-      class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+      class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200"
       #title
       id="js-name"
       [formField]="form.name"
@@ -25,7 +25,7 @@
     @if (form.name().dirty() && errorsTitle) {
       <ul>
         @for (error of errorsTitle; track error.kind) {
-          <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+          <li class="px-3 py-1 my-0.5 text-red-300 font-light bg-red-500/10 rounded-sm">
             @if (['required', 'maxLength'].includes(error.kind)) {
               {{ error.message }}
             }
@@ -37,7 +37,7 @@
 
   <!-- Municipality -->
   <div class="pb-2">
-    <label class="inline-block mb-1" for="js-municipality"> Municipio </label>
+    <label class="inline-block mb-1 text-lg" for="js-municipality"> Municipio </label>
     @if (municipalities().length > 0) {
       <app-selector
         id="js-municipality"
@@ -53,7 +53,7 @@
     } @else {
       <!-- Placeholder Input to avoid container div shift -->
       <input
-        class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+        class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200"
         type="text"
         autocomplete="off"
         disabled
@@ -63,7 +63,7 @@
     @if (form.municipalityId().dirty() && errorsMunicipality) {
       <ul>
         @for (error of errorsMunicipality; track error.kind) {
-          <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+          <li class="px-3 py-1 my-0.5 text-red-300 font-light bg-red-500/10 rounded-sm">
             @if (['required'].includes(error.kind)) {
               {{ error.message }}
             }
@@ -76,7 +76,7 @@
   <!-- Crops -->
   <div>
     @if (showCropSelector() && crops().length > 0) {
-      <label class="inline-block mb-1" for="js-crops"> Cultivos </label>
+      <label class="inline-block mb-1 text-lg" for="js-crops"> Cultivos </label>
       <app-multi-selector
         id="js-crops"
         iconDropdownArialabel="Selector múltiple de cultivos"
@@ -91,7 +91,7 @@
       @if (form.cropIds().dirty() && errorsCrops) {
         <ul>
           @for (error of errorsCrops; track error.kind) {
-            <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+            <li class="px-3 py-1 my-0.5 text-red-300 font-light bg-red-500/10 rounded-sm">
               @if (['required'].includes(error.kind)) {
                 {{ error.message }}
               }

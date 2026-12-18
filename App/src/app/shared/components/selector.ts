@@ -12,7 +12,7 @@ import { cdkAutoHeight } from '../utils/cdk-virtualscroll.util';
     <!-- selector -->
     <button
       type="button"
-      class="w-full p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+      class="w-full p-1 flex justify-between cursor-pointer rounded-sm hover:bg-stone-500/15 text-amber-200"
       [class]="cssSelector()"
       (click)="toggleSelector()"
     >

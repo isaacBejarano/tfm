@@ -6,9 +6,9 @@
 >
   <!-- Name -->
   <div class="pb-2">
-    <label class="inline-block mb-1" for="js-name"> Nombre </label>
+    <label class="inline-block mb-1 text-lg" for="js-name"> Nombre </label>
     <input
-      class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+      class="w-full p-1 rounded-sm hover:bg-stone-500/15 text-amber-200"
       #name
       id="js-name"
       type="text"
@@ -20,10 +20,10 @@
 
   <!-- Password -->
   <div class="pb-2">
-    <label class="inline-block mb-1" for="js-password"> Contraseña </label>
+    <label class="inline-block mb-1 text-lg" for="js-password"> Contraseña </label>
     <div class="relative">
       <input
-        class="w-full p-1 mr-2 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
+        class="w-full p-1 mr-2 rounded-sm hover:bg-stone-500/15 text-amber-200"
         #password
         id="js-password"
         type="password"
@@ -52,7 +52,7 @@
     @if (form.password().dirty() && errorsPassword) {
       <ul>
         @for (error of errorsPassword; track error.kind) {
-          <li class="px-3 py-1 my-0.5 text-amber-200 font-light bg-red-500/10 rounded-sm">
+          <li class="px-3 py-1 my-0.5 text-red-300 font-light bg-red-500/10 rounded-sm">
             @if (['required', 'minLength', 'pattern'].includes(error.kind)) {
               {{ error.message }}
             }
