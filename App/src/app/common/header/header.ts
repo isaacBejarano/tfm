@@ -23,21 +23,42 @@ export class Header {
   // CTRL
   ////
 
-  protected readonly btnRose: string = Btn.style('rose', 'outline', 'normal', [
-    'raise',
-    'fade',
-    '3d-rose',
-  ]);
-  protected readonly btnBlue: string = Btn.style('blue', 'outline', 'normal', [
-    'raise',
-    'fade',
-    '3d-blue',
-  ]);
-  protected readonly btnGreen: string = Btn.style('green', 'outline', 'normal', [
-    'raise',
-    'fade',
-    '3d-green',
-  ]);
+  protected readonly btnRose: string = NavLink.style(
+    'rose',
+    'pill',
+    'big',
+    ['raise', 'fade', '3d-rose'],
+    {
+      md: {
+        shape: 'normal',
+        look: 'outline',
+      },
+    },
+  );
+  protected readonly btnBlue: string = NavLink.style(
+    'blue',
+    'pill',
+    'big',
+    ['raise', 'fade', '3d-blue'],
+    {
+      md: {
+        shape: 'normal',
+        look: 'outline',
+      },
+    },
+  );
+  protected readonly btnGreen: string = NavLink.style(
+    'green',
+    'pill',
+    'big',
+    ['raise', 'fade', '3d-green'],
+    {
+      md: {
+        shape: 'normal',
+        look: 'outline',
+      },
+    },
+  );
 
   readonly store: Signal<Store> = this._storeSrv.state;
 

@@ -2,6 +2,11 @@ import { Component, input, output } from '@angular/core';
 import { RouterLinkWithHref } from '@angular/router';
 import { Btn } from './btn';
 
+type BtnOrLinkColor = 'gray' | 'rose' | 'blue' | 'green' | 'red';
+type BtnOrLinkLook = 'pill' | 'outline' | 'transparent';
+type BtnOrLinkShape = 'big' | 'normal' | 'slim';
+type BtnOrLinkFX = 'raise' | 'fade' | '3d-rose' | '3d-blue' | '3d-gray' | '3d-green' | '3d-red';
+
 @Component({
   selector: 'app-nav-link',
   imports: [RouterLinkWithHref],
@@ -22,12 +27,12 @@ import { Btn } from './btn';
 })
 export class NavLink {
   // I/O
+  protected readonly $click = output<void>();
   readonly type = input<'button' | 'submit'>('button');
-  readonly ariaLabel = input<string>(); // for btn without text (e.g. with icons only)
+  readonly ariaLabel = input<string>(); // for links without text (e.g. with icons only)
   readonly label = input<string>();
   readonly route = input<string>();
   readonly css = input<string>();
-  protected readonly $click = output<void>();
 
   // DUMMY
   ////
@@ -46,12 +51,16 @@ export class NavLink {
   };
 
   static style(
-    color: 'gray' | 'rose' | 'blue' | 'green' | 'red',
-    look: 'outline' | 'transparent' = 'outline',
-    shape: 'normal' | 'slim' = 'normal',
-    effects: ('raise' | 'fade' | '3d-rose' | '3d-blue' | '3d-gray' | '3d-green' | '3d-red')[] = [
-      'raise',
-    ],
+    color: BtnOrLinkColor,
+    look: BtnOrLinkLook = 'outline',
+    shape: BtnOrLinkShape = 'normal',
+    effects: BtnOrLinkFX[] = ['raise'],
+    responsive?: {
+      md?: {
+        shape: BtnOrLinkShape;
+        look: BtnOrLinkLook;
+      };
+    },
   ): string {
     const colors = {
       gray: `${Btn.borderColors['gray']} hover:border-mauve-500 hover:shadow-mauve-500 hover:shadow-sm active:text-white text-mist-300 hover:text-mist-200`,
@@ -62,15 +71,29 @@ export class NavLink {
     };
 
     const looks = {
+      pill: 'border rounded-full',
       outline: 'border rounded-xl',
       transparent: 'rounded-xl',
-      // solid...
+      // ...
+    };
+    const looksMd = {
+      pill: '',
+      outline: 'md:border md:rounded-xl',
+      transparent: '',
+      // ...
     };
 
     const shapes = {
+      big: 'px-5 py-4',
       normal: 'px-3 py-2',
       slim: 'px-2 py-1',
-      // slim, fat...
+      // ...
+    };
+    const shapesMd = {
+      big: '',
+      normal: 'md:px-3 md:py-2',
+      slim: '',
+      // ...
     };
 
     const effectAssoc = [
@@ -104,6 +127,10 @@ export class NavLink {
       .map((assoc) => (assoc ? assoc[1] : ''))
       .join(' ');
 
-    return `cursor-pointer ${colors[color]} ${looks[look]} ${shapes[shape]} ${fxToString}`;
+    const responsiveMd = responsive?.md
+      ? `${shapesMd[responsive.md.shape]} ${looksMd[responsive.md.look]}`
+      : '';
+
+    return `cursor-pointer ${colors[color]} ${looks[look]} ${shapes[shape]} ${fxToString} ${responsiveMd}`;
   }
 }
