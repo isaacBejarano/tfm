@@ -2,7 +2,8 @@
 
 <app-btn
   ariaLabel="Botón para crear una nueva agenda"
-  [css]="`m-2 ${btnGraySlim}`"
+  [label]="formNew() ? '' : 'Nueva Agenda'"
+  [css]="`ml-2 mb-4 flex gap-0.5 items-center ${btnGraySlim}`"
   ($click)="toggleAgendaNew()"
 >
   <svg
@@ -12,7 +13,7 @@
   >
     <use
       [attr.xlink:href]="
-        formNew() ? 'svg/icon-sprite.xml#icon-agenda' : 'svg/icon-sprite.xml#icon-agenda-new'
+        formNew() ? 'svg/icon-sprite.xml#icon-arrow-back' : 'svg/icon-sprite.xml#icon-agenda-new'
       "
     />
   </svg>
