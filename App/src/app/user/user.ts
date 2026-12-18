@@ -40,12 +40,25 @@ export class User {
   // CTRL
   ////
 
-  protected readonly btnBlueSlim: string = Btn.style('blue', 'transparent', 'normal', ['raise']);
-  protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
-    'raise',
-    '3d-gray',
-  ]);
-  protected readonly btnRedSlim: string = Btn.style('red', 'outline', 'slim', ['raise', '3d-red']);
+  protected readonly btnBack: string = Btn.style('blue', 'pill', 'equal', ['raise'], {
+    md: {
+      look: 'transparent',
+      shape: 'equal',
+    },
+  });
+  protected readonly btnEdit: string = Btn.style('gray', 'pill', 'normal', ['raise', '3d-gray'], {
+    md: {
+      look: 'outline',
+      shape: 'slim',
+    },
+  });
+  protected readonly btnDelete: string = Btn.style('red', 'pill', 'normal', ['raise', '3d-red'], {
+    md: {
+      look: 'outline',
+      shape: 'slim',
+    },
+  });
+
   protected readonly formPatch = signal<boolean>(false);
 
   constructor() {

@@ -3,7 +3,7 @@
 <app-btn
   ariaLabel="Botón para crear una nueva agenda"
   [label]="formNew() ? '' : 'Nueva Agenda'"
-  [css]="`ml-2 mb-4 flex gap-0.5 items-center ${btnGraySlim}`"
+  [css]="`ml-2 mb-4 flex gap-0.5 items-center ${btnAgendaToggler}`"
   ($click)="toggleAgendaNew()"
 >
   <svg
@@ -46,7 +46,7 @@
           </h2>
           <app-btn
             [ariaLabel]="`Botón para eliminarla agenda '${agenda.name}'`"
-            [css]="btnRedSlim"
+            [css]="btnDelete"
             ($click)="onDelete(agenda.id, agenda.name)"
           >
             <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de eliminar">

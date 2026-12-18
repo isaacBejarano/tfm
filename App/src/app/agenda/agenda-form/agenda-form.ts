@@ -86,12 +86,12 @@ export class AgendaForm implements OnInit {
 
   // UI utils
   readonly validationBorder = validationBorder;
-  protected readonly btnGray: string = Btn.style('gray', 'outline', 'normal', ['raise', '3d-gray']);
-  protected readonly btnRoseSlim: string = Btn.style('rose', 'outline', 'slim', [
-    'raise',
-    '3d-rose',
-  ]);
-
+  protected readonly btnCreate: string = Btn.style('rose', 'pill', 'equal', ['raise', '3d-rose'], {
+    md: {
+      look: 'outline',
+      shape: 'slim',
+    },
+  });
   // I/O
   protected readonly $agendaPayload = output<AgendaPayload>();
 

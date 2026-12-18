@@ -79,18 +79,10 @@ export class AuthForm implements OnInit {
 
   readonly validationBorder = validationBorder;
 
-  protected readonly btnGraySlim: string = Btn.style(
-    'gray',
-    'pill',
-    'circle',
-    ['raise', '3d-gray'],
-    {
-      md: {
-        look: 'outline',
-        shape: 'slim',
-      },
-    },
-  );
+  protected readonly btnPassVisibility: string = Btn.style('gray', 'pill', 'equal', [
+    'raise',
+    '3d-gray',
+  ]);
 
   protected readonly btnGray: string = Btn.style('gray', 'pill', 'big', ['raise', '3d-gray'], {
     md: {

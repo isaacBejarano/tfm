@@ -11,7 +11,7 @@
         <app-btn
           ($click)="back()"
           ariaLabel="Botón para volver a la lista de usuarios"
-          [css]="btnBlueSlim"
+          [css]="btnBack"
         >
           <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de ir atrás">
             <use xlink:href="svg/icon-sprite.xml#icon-arrow-back" />
@@ -22,7 +22,7 @@
       <app-btn
         ($click)="action('patch', profile.id)"
         [ariaLabel]="`Botón para editar al usuario '${profile.name}'`"
-        [css]="btnGraySlim"
+        [css]="btnEdit"
       >
         <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de editar">
           <use xlink:href="svg/icon-sprite.xml#icon-edit" />
@@ -32,7 +32,7 @@
       <app-btn
         ($click)="action('delete', profile.id)"
         [ariaLabel]="`Botón para eliminar la cuenta del usuario '${profile.name}'`"
-        [css]="btnRedSlim"
+        [css]="btnDelete"
       >
         <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de eliminar">
           <use xlink:href="svg/icon-sprite.xml#icon-trash" />

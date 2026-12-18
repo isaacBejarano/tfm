@@ -53,11 +53,25 @@ export class AgendaList implements OnInit {
 
   protected readonly cdkAutoHeight = cdkAutoHeight;
 
-  protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
-    'raise',
-    '3d-gray',
-  ]);
-  protected readonly btnRedSlim: string = Btn.style('red', 'outline', 'slim', ['raise', '3d-red']);
+  protected readonly btnAgendaToggler: string = Btn.style(
+    'gray',
+    'pill',
+    'normal',
+    ['raise', '3d-gray'],
+    {
+      md: {
+        look: 'outline',
+        shape: 'slim',
+      },
+    },
+  );
+
+  protected readonly btnDelete: string = Btn.style('red', 'pill', 'normal', ['raise', '3d-red'], {
+    md: {
+      look: 'outline',
+      shape: 'slim',
+    },
+  });
 
   readonly formNew = signal<boolean>(false);
   protected readonly agendas = signal<AgendaDto[]>([]);

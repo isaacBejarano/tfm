@@ -4,7 +4,7 @@ import { Btn } from './btn';
 
 type BtnOrLinkColor = 'gray' | 'rose' | 'blue' | 'green' | 'red';
 type BtnOrLinkLook = 'pill' | 'outline' | 'transparent';
-type BtnOrLinkShape = 'big' | 'circle' | 'normal' | 'slim';
+type BtnOrLinkShape = 'big' | 'equal' | 'normal' | 'slim';
 type BtnOrLinkFX = 'raise' | 'fade' | '3d-rose' | '3d-blue' | '3d-gray' | '3d-green' | '3d-red';
 
 @Component({
@@ -85,14 +85,14 @@ export class NavLink {
 
     const shapes = {
       big: 'px-5 py-4',
-      circle: 'p-3',
+      equal: 'p-3',
       normal: 'px-3 py-2',
       slim: 'px-2 py-1',
       // ...
     };
     const shapesMd = {
       big: 'md:px-5 md:py-4',
-      circle: 'md:p-3',
+      equal: 'md:p-3',
       normal: 'md:px-3 md:py-2',
       slim: 'md:px-2 md:py-1',
       // ...

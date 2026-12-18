@@ -56,18 +56,19 @@ export class ProfileForm implements OnInit {
 
   readonly validationBorder = validationBorder;
 
-  // private readonly _store: Signal<Store> = this._storeSrv.state;
-  private readonly _profile: UserDto | null = this._storeSrv.state().userProfile;
-
-  protected readonly btnRoseSlim: string = Btn.style('rose', 'outline', 'slim', [
-    'raise',
-    '3d-rose',
-  ]);
-  protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
+  protected readonly btnPassVisibility: string = Btn.style('gray', 'pill', 'equal', [
     'raise',
     '3d-gray',
   ]);
-  protected readonly btnGray: string = Btn.style('gray', 'outline', 'normal', ['raise', '3d-gray']);
+
+  protected readonly btnCreate: string = Btn.style('rose', 'pill', 'equal', ['raise', '3d-rose'], {
+    md: {
+      look: 'outline',
+      shape: 'slim',
+    },
+  });
+
+  private readonly _profile: UserDto | null = this._storeSrv.state().userProfile;
 
   protected readonly $userPayload = output<UserPayloadEdit & { id: string }>();
   private readonly _debounceForm$$ = new BehaviorSubject<(UserPayloadEdit & { id: string }) | null>(

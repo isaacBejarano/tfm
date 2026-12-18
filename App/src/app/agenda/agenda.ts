@@ -81,7 +81,7 @@ export class Agenda {
   protected readonly btnCurrentWeek: string = Btn.style(
     'green',
     'pill',
-    'circle',
+    'normal',
     ['raise', '3d-green'],
     {
       md: {
@@ -90,10 +90,10 @@ export class Agenda {
       },
     },
   );
-  protected readonly btnBack: string = Btn.style('green', 'pill', 'circle', ['raise'], {
+  protected readonly btnBack: string = Btn.style('green', 'pill', 'equal', ['raise'], {
     md: {
       look: 'transparent',
-      shape: 'circle',
+      shape: 'equal',
     },
   });
   protected readonly btnWeekNav: string = Btn.style(

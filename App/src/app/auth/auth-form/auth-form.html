@@ -35,7 +35,7 @@
   <!-- Password -->
   <div class="pb-2">
     <label class="inline-block mb-1" for="js-password"> Contraseña </label>
-    <div class="flex items-center">
+    <div class="relative">
       <input
         class="w-full p-1 mr-2 rounded-sm hover:bg-stone-500/15 text-amber-200/75"
         #password
@@ -49,9 +49,13 @@
       <app-btn
         ($click)="togglePasswordType(password)"
         ariaLabel="Botón para mostrar y ocultar la contraseña"
-        [css]="btnGraySlim"
+        [css]="`${btnPassVisibility} absolute -right-0 inset-y-0 z-1 bg-stone-900/50 flex items-center rounded-none`"
       >
-        <svg class="size-5 fill-current" viewBox="0 0 100 100" aria-label="Icono de visibilidad">
+        <svg
+          class="size-7 md:size-5 fill-current"
+          viewBox="0 0 100 100"
+          aria-label="Icono de visibilidad"
+        >
           <use [attr.xlink:href]="[togglePasswordIcon(password)]" />
         </svg>
       </app-btn>
