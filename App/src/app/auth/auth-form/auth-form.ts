@@ -10,6 +10,8 @@ import { REGEX_EMAIL, REGEX_PASSWORD } from '@shared/constants/regex';
 import { validationBorder } from '@shared/utils/form-field.util';
 import { UserPayloadLogin, UserPayloadSignup } from '@user/user-dto.type';
 
+export type AuthFormType = 'login' | 'signup' | '';
+
 @Component({
   selector: 'app-auth-form',
   templateUrl: './auth-form.html',
@@ -77,11 +79,25 @@ export class AuthForm implements OnInit {
 
   readonly validationBorder = validationBorder;
 
-  protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
-    'raise',
-    '3d-gray',
-  ]);
-  protected readonly btnGray: string = Btn.style('gray', 'outline', 'normal', ['raise', '3d-gray']);
+  protected readonly btnGraySlim: string = Btn.style(
+    'gray',
+    'pill',
+    'circle',
+    ['raise', '3d-gray'],
+    {
+      md: {
+        look: 'outline',
+        shape: 'slim',
+      },
+    },
+  );
+
+  protected readonly btnGray: string = Btn.style('gray', 'pill', 'big', ['raise', '3d-gray'], {
+    md: {
+      look: 'outline',
+      shape: 'normal',
+    },
+  });
 
   protected readonly $userPayload = output<UserPayloadLogin | UserPayloadSignup>();
   private readonly _debounceForm$$ = new BehaviorSubject<

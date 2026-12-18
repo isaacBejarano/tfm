@@ -2,8 +2,8 @@ import { Component, inject, input, Signal } from '@angular/core';
 
 import { Router } from '@angular/router';
 import { AppPathFragments } from '@app/app.routes';
-import { AuthFormType } from '@app/auth/auth-form/auth-form.type';
 import { Btn } from '@app/shared/components/btn';
+import { AuthFormType } from '@auth/auth-form/auth-form';
 import { NavLink } from '@shared/components/nav-link';
 import { Store, StoreService } from '@shared/services/store.service';
 

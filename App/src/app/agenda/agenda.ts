@@ -78,12 +78,36 @@ export class Agenda {
     irrigation: 'text-sky-300',
     harvest: 'text-orange-300',
   };
-  protected readonly btnGreenOutlineSlim: string = Btn.style('green', 'outline', 'slim', ['raise']);
-  protected readonly btnGreenSlim: string = Btn.style('green', 'transparent', 'slim', ['raise']);
-  protected readonly btnGraySlim: string = Btn.style('gray', 'outline', 'slim', [
-    'raise',
-    '3d-gray',
-  ]);
+  protected readonly btnCurrentWeek: string = Btn.style(
+    'green',
+    'pill',
+    'circle',
+    ['raise', '3d-green'],
+    {
+      md: {
+        look: 'outline',
+        shape: 'slim',
+      },
+    },
+  );
+  protected readonly btnBack: string = Btn.style('green', 'pill', 'circle', ['raise'], {
+    md: {
+      look: 'transparent',
+      shape: 'circle',
+    },
+  });
+  protected readonly btnWeekNav: string = Btn.style(
+    'gray',
+    'pill',
+    'normal',
+    ['raise', '3d-gray'],
+    {
+      md: {
+        look: 'outline',
+        shape: 'slim',
+      },
+    },
+  );
 
   constructor() {
     this._router.events
@@ -223,7 +247,6 @@ export class Agenda {
           dateEnd: harvestEnd,
           crops: [crop],
         });
-
 
       // wateringDays
       if (crop.wateringDays.length > 0)
