@@ -7,12 +7,12 @@ import { NavLink } from './nav-link';
   imports: [RouterLinkWithHref],
   template: `
     <button
-      [type]="type()"
-      [aria-label]="ariaLabel()"
-      [disabled]="disabled()"
       [routerLink]="route()"
+      [aria-label]="ariaLabel()"
       [class]="css()"
       (click)="onClick($event)"
+      [type]="type()"
+      [disabled]="disabled()"
     >
       <span>
         {{ label() }}

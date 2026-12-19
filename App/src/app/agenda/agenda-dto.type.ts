@@ -1,7 +1,7 @@
 import { Agenda } from '@agenda/agenda-model.type';
 
 // payloads
-type AgendaPayload = Omit<Agenda, 'id' | 'created' | 'userId'>;
+type AgendaPayload = Omit<Agenda, 'id' | 'created' | 'userId'> & { seedingSeason: string };
 
 // dtos
 type CropDto = {

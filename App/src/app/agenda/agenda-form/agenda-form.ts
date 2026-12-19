@@ -54,19 +54,16 @@ export class AgendaForm implements OnInit {
           : Season.Fall;
   }
 
+  // I/O
+  protected readonly $agendaPayload = output<AgendaPayload>();
+
   // MODEL
   private readonly _defaultAgenda = signal<AgendaPayload>({
     name: '',
     municipalityId: '',
     cropIds: '', // serialized
+    seedingSeason: Season[this.getSeason()],
   });
-
-  constructor() {
-    this._defaultAgenda.update((agenda) => {
-      const userId = this._store().userLogged?.id ?? '';
-      return { ...agenda, userId };
-    });
-  }
 
   // FORM
   protected readonly form = form(this._defaultAgenda, (field) => {
@@ -92,8 +89,6 @@ export class AgendaForm implements OnInit {
       shape: 'slim',
     },
   });
-  // I/O
-  protected readonly $agendaPayload = output<AgendaPayload>();
 
   // UX -> block rapid multiple submit
   private readonly _debounceForm$$ = new BehaviorSubject<AgendaPayload | null>(null);

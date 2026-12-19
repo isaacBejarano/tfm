@@ -34,14 +34,14 @@ namespace Api.Migrations
                     b.Property<DateTimeOffset>("Created")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("CropIds")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<Guid>("MunicipalityId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SeedingSeason")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -52,6 +52,12 @@ namespace Api.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("MunicipalityId");
+
+                    b.HasIndex("SeedingSeason");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("tfm_agendas");
                 });
@@ -123,6 +129,12 @@ namespace Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Clima");
+
+                    b.HasIndex("SeedingSeason");
+
+                    b.HasIndex("Species");
+
                     b.ToTable("tfm_crops");
                 });
 
@@ -181,6 +193,8 @@ namespace Api.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Clima");
 
                     b.ToTable("tfm_municipalities");
                 });
@@ -256,7 +270,90 @@ namespace Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Cultivar");
+
+                    b.HasIndex("VernacularName");
+
                     b.ToTable("tfm_vernaculars");
+                });
+
+            modelBuilder.Entity("tfm_agendas_crops", b =>
+                {
+                    b.Property<Guid>("AgendasId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CropsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("AgendasId", "CropsId");
+
+                    b.HasIndex("CropsId");
+
+                    b.ToTable("tfm_agendas_crops");
+                });
+
+            modelBuilder.Entity("tfm_vernaculars_crops", b =>
+                {
+                    b.Property<Guid>("CropsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("VernacularsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("CropsId", "VernacularsId");
+
+                    b.HasIndex("VernacularsId");
+
+                    b.ToTable("tfm_vernaculars_crops");
+                });
+
+            modelBuilder.Entity("Api.Models.Agenda", b =>
+                {
+                    b.HasOne("Api.Models.Municipality", "Municipality")
+                        .WithMany()
+                        .HasForeignKey("MunicipalityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Municipality");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("tfm_agendas_crops", b =>
+                {
+                    b.HasOne("Api.Models.Agenda", null)
+                        .WithMany()
+                        .HasForeignKey("AgendasId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.Crop", null)
+                        .WithMany()
+                        .HasForeignKey("CropsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("tfm_vernaculars_crops", b =>
+                {
+                    b.HasOne("Api.Models.Crop", null)
+                        .WithMany()
+                        .HasForeignKey("CropsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.Vernacular", null)
+                        .WithMany()
+                        .HasForeignKey("VernacularsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

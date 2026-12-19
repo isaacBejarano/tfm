@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Security.Claims;
-using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
@@ -12,7 +11,6 @@ namespace Api.Controllers;
 public class AgendaController(
   // DI
   IMunicipalityRepositoryService _municipalityRepoSrv,
-  IVernacularRepositoryService _vernacularRepoSrv,
   ICropRepositoryService _cropRepoSrv,
   IAgendaRepositoryService _agendaRepoSrv,
   IAgendaService _agendaSrv
@@ -49,12 +47,21 @@ public class AgendaController(
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
+    var cropIds = payload.CropIds.Split().Distinct().Select(id => new Guid(id)).ToList();
+    List<Crop> crops = [.. _cropRepoSrv.ReadAll().Where(crop => cropIds.Contains(crop.Id))];
+
+    if (crops.Count != cropIds.Count) {
+      var cropsErr = new ResponseDto<object>([], "ERROR en los ID de cultivos selecionados.");
+      return StatusCode(StatusCodes.Status400BadRequest, cropsErr);
+    }
+
     // DB Repo - payload->model
     Agenda model = new() {
       Name = payload.Name,
-      MunicipalityId = new Guid(payload.MunicipalityId),
-      CropIds = payload.CropIds,
+      SeedingSeason = payload.SeedingSeason,
       UserId = new Guid(loggedUserId),
+      MunicipalityId = new Guid(payload.MunicipalityId),
+      Crops = crops,
       Id = Guid.CreateVersion7(),
       Created = DateTimeOffset.UtcNow
     };
@@ -130,33 +137,28 @@ public class AgendaController(
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
-    Municipality[] municipalities = [.. _municipalityRepoSrv.ReadAll()];
-    Vernacular[] vernaculars = [.. _vernacularRepoSrv.ReadAll()];
-    Crop[] crops = [.. _cropRepoSrv.ReadAll()];
     Agenda? agenda = _agendaRepoSrv.ReadByUserId(new Guid(loggedUserId), id);
-    if ((municipalities.Length * vernaculars.Length * crops.Length) == 0 || agenda == null) {
-      var modelErr = new ResponseDto<AgendaViewDto>([], "ERROR. No se encontró el recurso.");
-      return StatusCode(StatusCodes.Status409Conflict, modelErr);
-    }
-
-    Municipality? municipalitty = _municipalityRepoSrv.ReadById(agenda.MunicipalityId);
-    if (municipalitty == null) {
-      var modelErr = new ResponseDto<AgendaViewDto>([], "ERROR. No se encontró el municipio.");
+    if (agenda == null) {
+      var modelErr = new ResponseDto<AgendaViewDto>([], "ERROR en el ID de aganda.");
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
     // RES
     ////
 
-    CropDto[] _crops = await Task.WhenAll([..crops
-      .Where(crop => agenda.CropIds.Contains(crop.Id.ToString()))
-      .Select(async crop =>
-        new CropDto(
+    CropDto[] _crops = await Task.WhenAll([..agenda.Crops
+      .Select(async crop => {
+        Vernacular? vernacular = crop.Vernaculars
+          .FirstOrDefault(v => v.Species == crop.Species && v.Locale.Equals(Country.ES.GetDisplayName(), StringComparison.CurrentCultureIgnoreCase));
+
+        var wateringDays = await WateringPlan(_agendaSrv, crop, agenda.Municipality.Lat, agenda.Municipality.Lon);
+
+        return new CropDto(
           Species: crop.Species,
-          // cultivar datarc
-          Id: crop.Id,
-          Name: vernaculars.FirstOrDefault(v => v.Species == crop.Species && v.Locale == Country.ES.GetDisplayName())?.Cultivar ?? "",
           Clima: crop.Clima,
+          // cultivar datasrc
+          Id: crop.Id,
+          Name: vernacular?.Cultivar ?? "",
           // action: seeding
           SeedingSeason: crop.SeedingSeason,
           SeedingInit: crop.SeedingInit,
@@ -169,8 +171,9 @@ public class AgendaController(
           HarvestEnd: crop.HarvestEnd,
           DaysToHarvest: crop.DaysToHarvest,
           // action: irrigation
-          WateringDays: await WateringPlan(_agendaSrv, crop, municipalitty.Lat, municipalitty.Lon)
-        )
+          WateringDays: wateringDays
+        );
+      }
       )
     ]);
 
@@ -179,9 +182,9 @@ public class AgendaController(
       Id: agenda.Id,
       Created: agenda.Created,
       Name: agenda.Name,
-      MunicipalityName: municipalities.FirstOrDefault(m => m.Id == agenda.MunicipalityId)?.Name ?? "",
-      SeedingSeason: _crops.FirstOrDefault()?.SeedingSeason ?? "", // all filtered crops should have the same seeson
-      Clima: _crops.FirstOrDefault()?.Clima ?? "", // all filtered crops should have the same clima
+      MunicipalityName: agenda.Municipality.Name,
+      SeedingSeason: agenda.SeedingSeason ?? "", // all filtered crops should have the same seeson
+      Clima: agenda.Crops.FirstOrDefault()?.Clima ?? "", // all filtered crops should have the same clima
       Crops: _crops
     );
 

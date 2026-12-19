@@ -19,7 +19,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         _storeSrv.resetAll();
         _router.navigate(['']);
       }
-      return EMPTY;
+      return EMPTY; // Use EMPTY only once! (for the last piped error catched from response)
     }),
   );
 };

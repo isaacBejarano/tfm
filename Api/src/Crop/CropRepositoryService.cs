@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace Api.Repositories;
 
 
@@ -6,15 +8,10 @@ public class CropRepositoryService(
 ) : ICropRepositoryService {
   // GET "crops/"
   public IEnumerable<Crop> ReadAll() {
-    return _ctx.Crops.OrderBy(c => c.Species);
-  }
-}
-
-public class VernacularRepositoryService(
-  SessionContext _ctx // DI
-) : IVernacularRepositoryService {
-  public IEnumerable<Vernacular> ReadAll() {
-    return _ctx.Vernaculars.OrderBy(c => c.Species);
+    return _ctx.Crops
+      .Include(c => c.Vernaculars)
+      .Include(c => c.Agendas)
+      .OrderBy(c => c.Species);
   }
 }
 

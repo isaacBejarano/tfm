@@ -7,6 +7,7 @@ global using Api.Payloads;
 global using Api.Repositories;
 global using Api.Services;
 
+
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
@@ -30,7 +31,6 @@ builder.Services
   .AddTransient<IAgendaService, AgendaService>()
   // IoC containers
   .AddScoped<IMunicipalityRepositoryService, MunicipalityRepositoryService>()
-  .AddScoped<IVernacularRepositoryService, VernacularRepositoryService>()
   .AddScoped<ICropRepositoryService, CropRepositoryService>()
   .AddScoped<IAgendaRepositoryService, AgendaRepositoryService>()
   .AddScoped<IUserRepositoryService, UserRepositoryService>()

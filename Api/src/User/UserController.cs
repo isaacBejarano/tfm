@@ -29,7 +29,7 @@ public class UserController(
     // payload -> model
     User model = new() {
       Id = Guid.CreateVersion7(),
-      Email = payload.Email,
+      Email = payload.Email.Trim().ToLowerInvariant(),
       Password = payloadPasswordHashed,
       Name = payload.Name,
       Created = DateTimeOffset.UtcNow,

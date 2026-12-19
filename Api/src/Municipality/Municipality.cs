@@ -1,14 +1,12 @@
 
 using System.ComponentModel.DataAnnotations.Schema;
 using CsvHelper;
-using Microsoft.EntityFrameworkCore;
 
 namespace Api.Models;
 
 [Table("tfm_municipalities")]
-[PrimaryKey(nameof(Id))]
 public class Municipality : Audit {
-  public required Guid Id { get; set; } // Guid.CreateVersion7()
+  public required Guid Id { get; set; }
   public required string Name { get; set; }
   public required string Country { get; set; } // Enum Country ISO 3166-2
   // Weather

@@ -8,6 +8,9 @@ public record AgendaPayload(
   [MaxLength(50, ErrorMessage = "El campo 'Título' debe tener máximo 50 carácteres.")]
   string Name,
 
+  [Required(ErrorMessage = "El campo 'SeedingSeason' es obligatorio.")]
+  string SeedingSeason,
+
   [Required(ErrorMessage = "El campo 'Municipio' es obligatorio.")]
   string MunicipalityId,
 

@@ -8,10 +8,9 @@ namespace Api.Controllers;
 [Route("api/v1/crops")]
 [ApiController]
 public class CropController(
-  // DI
-  IVernacularRepositoryService _vernacularRepoSrv,
-  ICropRepositoryService _cropRepoSrv
+  ICropRepositoryService _cropRepoSrv  // DI
   ) : ControllerBase {
+
   // GET api/crops
   [HttpPost]
   [Authorize(Roles = $"{nameof(UserRole.User)}")]
@@ -24,7 +23,6 @@ public class CropController(
     ////
 
     // DB Repo - clone models
-    Vernacular[] related = [.. _vernacularRepoSrv.ReadAll()];
     Crop[] crops = [
       .. _cropRepoSrv.ReadAll()
         .Where(c => c.Clima == payload.Clima && c.SeedingSeason == payload.Season)
@@ -37,10 +35,10 @@ public class CropController(
 
     if (crops.Length > 0) {
       items = [.. crops.Select(crop => {
-      Vernacular? _vernacular = related.FirstOrDefault(vernacular =>
-        vernacular.Species == crop.Species && vernacular.Locale == Country.ES.GetDisplayName());
+        Vernacular? vernacular = crop.Vernaculars
+          .FirstOrDefault(v => v.Species == crop.Species && v.Locale.Equals(Country.ES.GetDisplayName(), StringComparison.CurrentCultureIgnoreCase));
 
-        return new CropDataSrc(Id: crop.Id, Name: _vernacular?.Cultivar ?? "");
+        return new CropDataSrc(Id: crop.Id, Name: vernacular?.Cultivar ?? "");
     })];
     }
 

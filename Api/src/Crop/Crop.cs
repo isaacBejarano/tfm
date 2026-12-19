@@ -7,12 +7,14 @@ namespace Api.Models;
 
 
 [Table("tfm_crops")]
-[PrimaryKey(nameof(Id))]
 public class Crop : Audit {
-  public required Guid Id { get; set; } // Guid.CreateVersion7()
+  public required Guid Id { get; set; }
   public required string Kc { get; set; }
-  public required string Clima { get; set; } // Enum Clima
+
+  // UNIQUE
+  public required string Clima { get; set; }
   public required string Species { get; set; }
+
   // action: seeding
   public required string SeedingSeason { get; set; }
   public required string SeedingInit { get; set; }
@@ -26,6 +28,9 @@ public class Crop : Audit {
   public required string DaysToHarvest { get; set; }
   // action: irrigation
   public required string Irrigation { get; set; }
+  // [*..*] bridge tables
+  public ICollection<Vernacular> Vernaculars { get; set; } = [];
+  public ICollection<Agenda> Agendas { get; set; } = [];
 }
 
 [CsvRecord]
@@ -60,13 +65,13 @@ public partial class CsvCrop {
 
 
 [Table("tfm_vernaculars")]
-[PrimaryKey(nameof(Id))]
 public class Vernacular : Audit {
-  public required Guid Id { get; set; } // Guid.CreateVersion7()
+  public required Guid Id { get; set; }
   public required string Species { get; set; }
-  public required string VernacularName { get; set; } // for filtering future catalogue
+  public required string VernacularName { get; set; }
   public required string Cultivar { get; set; }
   public required string Locale { get; set; }
+  public ICollection<Crop> Crops { get; set; } = []; // [*..*] bridge table
 }
 
 [CsvRecord]

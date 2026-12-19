@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(
-      withInterceptors([loaderInterceptor, httpResponseMessageInterceptor, authInterceptor]),
+      withInterceptors([loaderInterceptor, authInterceptor, httpResponseMessageInterceptor]),
     ),
     // PWA
     provideServiceWorker('ngsw-worker.js', {

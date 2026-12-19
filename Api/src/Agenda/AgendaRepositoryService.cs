@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace Api.Repositories;
 
 
@@ -19,7 +21,11 @@ public class AgendaRepositoryService(
 
   // GET "/agendas/:id"
   public Agenda? ReadByUserId(Guid userId, Guid id) {
-    return _ctx.Agendas.Where(a => a.UserId == userId).FirstOrDefault(a => a.Id == id);
+    return _ctx.Agendas
+      .Include(a => a.Municipality)
+      .Include(a => a.Crops)
+      .ThenInclude(crop => crop.Vernaculars) // only if Crop included!
+      .FirstOrDefault(a => a.UserId == userId && a.Id == id);
   }
 
   // DELETE "/agendas/:id"

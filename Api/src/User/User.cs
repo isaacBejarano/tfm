@@ -6,11 +6,10 @@ namespace Api.Models;
 
 [Table("tfm_users")]
 [PrimaryKey(nameof(Id))]
-[Index(nameof(Email), IsUnique = true)]
 public class User : Audit {
-  public required Guid Id { get; set; } // Guid.CreateVersion7()
+  public required Guid Id { get; set; }
   public required string Email { get; set; }
   public required string Password { get; set; }
-  public required string[] Roles { get; set; } = []; // Roles
+  public required string[] Roles { get; set; } = [];
   public string? Name { get; set; } = "Anónimo";
 }

@@ -24,7 +24,7 @@ public class AuthController(
     ////
 
     // DB Repo (payload -> model)
-    User? user = _userRepoSrv.ReadByEmail(payload.Email);
+    User? user = _userRepoSrv.ReadByEmail(payload.Email.Trim().ToLowerInvariant());
     if (user == null) {
       var modelErr = new ResponseDto<object>([], "Credenciales incorrectas.");
       return StatusCode(StatusCodes.Status400BadRequest, modelErr);

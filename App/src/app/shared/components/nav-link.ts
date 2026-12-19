@@ -12,11 +12,11 @@ type BtnOrLinkFX = 'raise' | 'fade' | '3d-rose' | '3d-blue' | '3d-gray' | '3d-gr
   imports: [RouterLinkWithHref],
   template: `
     <a
-      href="javascript:void(0)"
       [routerLink]="route()"
       [aria-label]="ariaLabel()"
       [class]="css()"
       (click)="onClick($event)"
+      href="javascript:void(0)"
     >
       <span>
         {{ label() }}

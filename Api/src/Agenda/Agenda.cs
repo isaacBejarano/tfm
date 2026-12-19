@@ -1,15 +1,17 @@
 
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
 
 namespace Api.Models;
 
 [Table("tfm_agendas")]
-[PrimaryKey(nameof(Id))]
 public class Agenda : Audit {
-  public required Guid Id { get; set; } // Guid.CreateVersion7()
+  public required Guid Id { get; set; }
   public required string Name { get; set; }
-  public required Guid MunicipalityId { get; set; } // FK -> 1 Municipality in many Agendas
-  public required string CropIds { get; set; } // FK -> Many Crops in 1 Agenda
-  public required Guid UserId { get; set; } // FK -> 1 User has many Agendas
+  public required string SeedingSeason { get; set; }
+  public required Guid UserId { get; set; } // FK -> 1 same User has many Agendas (1-to-many) [1..*]
+  public User User { get; set; } = null!; // discovery
+  public required Guid MunicipalityId { get; set; } // FK -> 1 same Municipality in many Agendas (1-to-many) [1..*]
+  public Municipality Municipality { get; set; } = null!; // discovery
+  // [*..*] bridge table
+  public ICollection<Crop> Crops { get; set; } = [];
 }

@@ -6,7 +6,7 @@ import {
   HttpStatusCode,
 } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { catchError, EMPTY, filter, tap } from 'rxjs';
+import { catchError, filter, tap, throwError } from 'rxjs';
 
 import { SnackbarService } from '@app/common/snackbar/snackbar.service';
 import { ResponseDto } from '@shared/types/dto.type';
@@ -23,7 +23,7 @@ export const httpResponseMessageInterceptor: HttpInterceptorFn = (req, next) => 
     catchError((error: HttpErrorResponse) => {
       let msg: string = error?.error?.msg ?? clientErrorMsg(error.status);
       snackbarNotify(msg, error.ok, _snackbarSrv);
-      return EMPTY;
+      return throwError(() => error);
     }),
   );
 };
