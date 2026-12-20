@@ -47,7 +47,7 @@ public class AgendaController(
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
-    var cropIds = payload.CropIds.Split().Distinct().Select(id => new Guid(id)).ToList();
+    var cropIds = payload.CropIds.Split(",").Distinct().Select(id => new Guid(id)).ToList();
     List<Crop> crops = [.. _cropRepoSrv.ReadAll().Where(crop => cropIds.Contains(crop.Id))];
 
     if (crops.Count != cropIds.Count) {
@@ -149,7 +149,10 @@ public class AgendaController(
     CropDto[] _crops = await Task.WhenAll([..agenda.Crops
       .Select(async crop => {
         Vernacular? vernacular = crop.Vernaculars
-          .FirstOrDefault(v => v.Species == crop.Species && v.Locale.Equals(Country.ES.GetDisplayName(), StringComparison.CurrentCultureIgnoreCase));
+          .FirstOrDefault(v => v.Species == crop.Species
+            && v.VarietyCode.Trim().ToLower().EndsWith("aaa") // defaults to first cultivar in version Beta
+            && v.Locale.Equals(Country.ES.GetDisplayName(), StringComparison.CurrentCultureIgnoreCase) // default for version Beta
+          );
 
         var wateringDays = await WateringPlan(_agendaSrv, crop, agenda.Municipality.Lat, agenda.Municipality.Lon);
 
@@ -173,8 +176,7 @@ public class AgendaController(
           // action: irrigation
           WateringDays: wateringDays
         );
-      }
-      )
+      })
     ]);
 
 

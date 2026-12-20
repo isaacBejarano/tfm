@@ -35,9 +35,13 @@ public class CropController(
 
     if (crops.Length > 0) {
       items = [.. crops.Select(crop => {
+        // By default, retriev ethe first cultivar name (VarietyCode affixed '-aaa')
         Vernacular? vernacular = crop.Vernaculars
-          .FirstOrDefault(v => v.Species == crop.Species && v.Locale.Equals(Country.ES.GetDisplayName(), StringComparison.CurrentCultureIgnoreCase));
-
+          .FirstOrDefault(v =>
+            v.Species == crop.Species
+            && v.VarietyCode.Trim().ToLower().EndsWith("aaa")
+            && v.Locale.Equals(Country.ES.GetDisplayName(), StringComparison.CurrentCultureIgnoreCase)
+          );
         return new CropDataSrc(Id: crop.Id, Name: vernacular?.Cultivar ?? "");
     })];
     }

@@ -244,7 +244,8 @@ public static class ApiSeeder {
                 Species = csv.Species,
                 VernacularName = csv.Name,
                 Cultivar = csv.Cultivar,
-                Locale = Utils.Enums.CheckCountryIsoSerialized(csv.Locale),
+                Locale = Utils.Enums.CheckLocaleIsoSerialized(csv.Locale),
+                VarietyCode = csv.VarietyCode,
                 //
                 Id = Guid.CreateVersion7(),
                 Created = DateTimeOffset.UtcNow
@@ -294,11 +295,10 @@ public static class ApiSeeder {
                 .ToList();
 
               Crop crop = new() {
-                Vernaculars = relatedVernaculars, // FIXME: many to many
-                // VernacularId = Guid.Empty, // FK FIXME: unnused
-                // AgendaId = Guid.Empty, // FIXME: ???
+                Vernaculars = relatedVernaculars,
                 Species = csv.Species,
                 Kc = csv.Kc,
+                Hemisphere = Utils.Enums.CheckHemisphereSerialized(csv.Hemisphere),
                 Clima = Utils.Enums.CheckClimaSerialized(csv.Clima),
                 DaysToHarvest = csv.DaysToHarvest,
                 Irrigation = csv.Irrigation,

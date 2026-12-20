@@ -1,7 +1,6 @@
 
 using System.ComponentModel.DataAnnotations.Schema;
 using CsvHelper;
-using Microsoft.EntityFrameworkCore;
 
 namespace Api.Models;
 
@@ -10,6 +9,7 @@ namespace Api.Models;
 public class Crop : Audit {
   public required Guid Id { get; set; }
   public required string Kc { get; set; }
+  public required string Hemisphere { get; set; }
 
   // UNIQUE
   public required string Clima { get; set; }
@@ -61,6 +61,8 @@ public partial class CsvCrop {
   public string HarvestInit { get; set; } = "";
   [CsvColumn(Index = 12)]
   public string HarvestEnd { get; set; } = "";
+  [CsvColumn(Index = 13)]
+  public string Hemisphere { get; set; } = "";
 }
 
 
@@ -71,6 +73,7 @@ public class Vernacular : Audit {
   public required string VernacularName { get; set; }
   public required string Cultivar { get; set; }
   public required string Locale { get; set; }
+  public required string VarietyCode { get; set; }
   public ICollection<Crop> Crops { get; set; } = []; // [*..*] bridge table
 }
 
@@ -84,4 +87,6 @@ public partial class CsvVernacular {
   public string Cultivar { get; set; } = "";
   [CsvColumn(Index = 3)]
   public string Locale { get; set; } = "";
+  [CsvColumn(Index = 4)]
+  public string VarietyCode { get; set; } = "";
 }

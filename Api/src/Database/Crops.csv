@@ -12,10 +12,10 @@ Beta Vulgaris,"1,05",BSk,90,2,spring,apr,may,FALSE,TRUE,summer,jun,jul,north
 Beta Vulgaris,"1,05",Csa,90,2,spring,apr,may,FALSE,TRUE,summer,jun,jul,north
 Beta Vulgaris,"1,05",Csb,90,2,spring,apr,may,FALSE,TRUE,summer,jun,jul,north
 Capsicum chinense,"1,05",BSh,160,4,winter,jan,mar,TRUE,FALSE,spring,may,jun,north
-Capsicum chinense,"1,05",Csa,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,ago,north
-Capsicum chinense,"1,05",Csb,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,ago,north
-Capsicum chinense,"1,05",Cfa,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,ago,north
-Capsicum chinense,"1,05",Cfb,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,ago,north
+Capsicum chinense,"1,05",Csa,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,aug,north
+Capsicum chinense,"1,05",Csb,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,aug,north
+Capsicum chinense,"1,05",Cfa,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,aug,north
+Capsicum chinense,"1,05",Cfb,200,4,winter,jan,mar,TRUE,FALSE,spring,jul,aug,north
 Capsicum annuum,"1,05",Csa,150,4,winter,jan,mar,TRUE,FALSE,spring,may,jun,north
 Capsicum annuum,"1,05",Csb,150,4,winter,jan,mar,TRUE,FALSE,spring,may,jun,north
 Capsicum annuum,"1,05",Cfa,150,4,winter,jan,mar,TRUE,FALSE,spring,may,jun,north
@@ -27,6 +27,6 @@ Solanum lycopersicum,"1,15",Csb,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,n
 Solanum lycopersicum,"1,15",Cfa,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,north
 Solanum lycopersicum,"1,15",Cfb,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,north
 Brassica Rapa,"0,95",Csa,90,5,fall,oct,nov,FALSE,TRUE,winter,dec,jan,north
-Brassica Rapa,"0,95",Csb,90,6,summer,ago,sep,FALSE,TRUE,fall,oct,nov,north
+Brassica Rapa,"0,95",Csb,90,6,summer,aug,sep,FALSE,TRUE,fall,oct,nov,north
 Brassica Rapa,"0,95",Cfa,90,4,fall,oct,nov,FALSE,TRUE,winter,dec,jan,north
-Brassica Rapa,"0,95",Cfb,90,8,summer,ago,sep,FALSE,TRUE,fall,oct,nov,north
+Brassica Rapa,"0,95",Cfb,90,8,summer,aug,sep,FALSE,TRUE,fall,oct,nov,north

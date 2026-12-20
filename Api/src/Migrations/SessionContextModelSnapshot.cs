@@ -100,6 +100,10 @@ namespace Api.Migrations
                     b.Property<bool>("HasThinning")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("Hemisphere")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Irrigation")
                         .IsRequired()
                         .HasColumnType("text");
@@ -264,13 +268,18 @@ namespace Api.Migrations
                     b.Property<DateTimeOffset?>("Updated")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("VarietyCode")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("VernacularName")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Cultivar");
+                    b.HasIndex("Cultivar")
+                        .IsUnique();
 
                     b.HasIndex("VernacularName");
 
