@@ -240,7 +240,6 @@ public static class ApiSeeder {
           try {
             foreach (var csv in reader.GetRecords<CsvVernacular>()) {
               Vernacular vernacular = new() {
-                // CropId = Guid.Empty, // FIXME: ???
                 Species = csv.Species,
                 VernacularName = csv.Name,
                 Cultivar = csv.Cultivar,

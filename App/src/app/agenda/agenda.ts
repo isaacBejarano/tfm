@@ -63,7 +63,7 @@ export class Agenda {
 
   protected readonly Season = Season;
   protected readonly currentWeekGrid = signal<Date[]>([]);
-  protected readonly currentWeekMonday = signal<Date | null>(null);
+  protected readonly currentWeekMonday = signal<Date>(new Date());
   protected readonly icons: Record<GardenAction, GardenIcon> = {
     seeding: '🌱',
     irrigation: '💧',
@@ -119,9 +119,8 @@ export class Agenda {
         map((route) => route.snapshot.params['id'] as string), // ID of agenda (from URL path var)
         tap((agendaId) => {
           // flat today's UTC Time before '_setWeekMonday()', '_renderWeekGrid()' and 'agenda' setup!
-          this.today.setHours(0, 0, 0, 0); // mutate to flat UTC Time to 0 so it neglects hour:min:sec comparisons
-          this._setWeekMonday();
-          this._renderWeekGrid();
+          this.today.setHours(1, 0, 0, 0); // mutate to flat UTC Time to 1AM to neglect hour:min:sec:ms comparisons
+          this.backToCurrentWeek();
 
           checkGuidv7(agendaId);
           this._agendaSrv
@@ -145,12 +144,20 @@ export class Agenda {
       .subscribe();
   }
 
-  // sets 'currentWeekMonday'
+  protected backToCurrentWeek() {
+    setTimeout(() => {
+      this._setWeekMonday();
+      this._renderWeekGrid();
+    }, 250);
+  }
+
+  // sets Current Week Monday
   private _setWeekMonday(): void {
-    const today: Date = structuredClone(this.today); // e.g. today Wed 28, or Sun 8
-    const dayIdx: number = today.getUTCDay(); // e.g. Wed is index 3 of 7, Sun is 0 <- [Sun..Sat]
+    const clonedMonday = new Date(this.today); // e.g. today Wed 28, or Sun 8
+    // clonedMonday.setHours(1); // mutate <- avoid today's 00:00 as yesterday!
+    const dayIdx: number = clonedMonday.getUTCDay(); // e.g. Wed is index 3 of 7, Sun is 0 <- [Sun..Sat] is [0..6]
     const dayIdxAdjustment: number = dayIdx === 0 ? -6 : 1;
-    const dayOfMonthAsTime: number = today.getUTCDate() - dayIdx + dayIdxAdjustment;
+    const dayOfMonthAsTime: number = clonedMonday.getUTCDate() - dayIdx + dayIdxAdjustment;
     // e.g.
 
     // Wed 28 - 3 + (day === 0 ? -6 : 1)
@@ -163,98 +170,132 @@ export class Agenda {
     // Sat 8      - 6
     // Mon 2
 
-    today.setUTCDate(dayOfMonthAsTime); // mutate clone to update only its month day
-    today.setUTCHours(0, 0, 0, 0); // mutate clone to flat UTC Time to 0 so it neglects hour:min:sec comparisons
-    this.currentWeekMonday.set(today);
-  }
-
-  // days in Agenda View grid must render after 'currentWeekMonday'
-  private _renderWeekGrid() {
-    const daysAfterWeekMonday: Date[] = [];
-
-    for (let i = 0; i < 7; i++) {
-      daysAfterWeekMonday.push(this._daysAfterMonday(i));
-    }
-
-    this.currentWeekGrid.set(daysAfterWeekMonday);
-  }
-
-  // planning is future -> +int
-  private _daysAfterMonday(days: number): Date {
-    if (days < 0) throw new Error('ERROR: Added days must be positive or 0.');
-    const afterMonday = structuredClone(this.currentWeekMonday()!);
-    afterMonday.setUTCDate(afterMonday.getUTCDate() + days);
-    return afterMonday;
+    clonedMonday.setUTCDate(dayOfMonthAsTime); // mutate clone to update only its month day
+    // clonedMonday.setHours(0); // mutate <- now that 'dayOfMonthAsTime' was calculated, set today as 00:00
+    this.currentWeekMonday.set(clonedMonday);
   }
 
   // nav to other week grids
   protected resetWeekMonday(slide: 'prev' | 'next') {
-    // setTimeout(() => {
-    const monday = structuredClone(this.currentWeekMonday()!);
-    monday.setUTCDate(monday.getUTCDate() + (slide === 'prev' ? -7 : 7));
-    this.currentWeekMonday.set(monday);
+    const clonedMonday = new Date(this.currentWeekMonday());
+    const dayOfMonthAsTime: number = clonedMonday.getUTCDate() + (slide === 'prev' ? -7 : 7);
+    clonedMonday.setUTCDate(dayOfMonthAsTime);
+    this.currentWeekMonday.set(clonedMonday);
     this._renderWeekGrid();
-    // }, 250);
   }
 
-  // protected getCurrentWeekTasks(day: Date): GardenTaskRender[] {
+  // days in Agenda View to render after Current Week Monday
+  private _renderWeekGrid() {
+    const currentWeekDays: Date[] = [];
+
+    for (let i = 0; i < 7; i++) {
+      const afterMonday = new Date(this.currentWeekMonday());
+      afterMonday.setUTCDate(afterMonday.getUTCDate() + i);
+      currentWeekDays.push(afterMonday);
+    }
+
+    this.currentWeekGrid.set(currentWeekDays);
+  }
+
   protected getCurrentWeekTasks(day: Date): any {
     // CropDo from API already share same Clima
-    const _tasks: Omit<GardenTask, 'order'>[] = [];
+    const _tasks: Array<
+      Omit<GardenTask, 'order' | 'crops'> & {
+        crops: [
+          {
+            id: string;
+            name: string;
+            wateringDays?: string[];
+          },
+        ];
+      }
+    > = [];
 
     this.agenda()!.crops.forEach((crop) => {
-      const _seedingInit: number = MONTHS.get(crop.seedingInit) ?? -1;
-      const _seedingEnd: number = MONTHS.get(crop.seedingEnd) ?? -1;
-      const seedingInit = new Date(this.today.getUTCFullYear(), _seedingInit, 1);
-      const seedingEnd = new Date(this.today.getUTCFullYear(), _seedingEnd, 28);
-      const harvestInit = new Date(this.today.getUTCFullYear(), _seedingInit - 1, 1);
-      const harvestEnd = new Date(this.today.getUTCFullYear(), _seedingEnd - 1, 28);
-      harvestInit.setUTCDate(harvestInit.getUTCDate() + Number.parseInt(crop.daysToHarvest)); // mutate
-      harvestEnd.setUTCDate(harvestEnd.getUTCDate() + Number.parseInt(crop.daysToHarvest)); // mutate
+      const _seedingMonthInit: number = MONTHS.get(crop.seedingInit) ?? -1; // oct
+      const _seedingMonthEnd: number = MONTHS.get(crop.seedingEnd) ?? -1; // nov
+      if (_seedingMonthInit * _seedingMonthEnd < 0) throw new RangeError('Seeding out of range.');
 
-      if (_seedingInit * _seedingEnd < 0) throw new RangeError('Seeding out of range.');
+      const _harvestMonthInit: number = MONTHS.get(crop.harvestInit) ?? -1;
+      const _harvestMonthEnd: number = MONTHS.get(crop.harvestEnd) ?? -1;
+      if (_harvestMonthInit * _harvestMonthEnd < 0) throw new RangeError('Seeding out of range.');
 
-      // seeding -> seedbed, thinning
+      // seeding range
+      const seedingDateInit = new Date(this.today.getUTCFullYear(), _seedingMonthInit, 1); // 2026/10/01
+      const seedingDateEnd = new Date(this.today.getUTCFullYear(), _seedingMonthEnd, 28); // 2026/11/28
+
+      // harvest overlaped year?
+      const clonedDasysToHarvestInit = new Date(seedingDateInit);
+      const clonedDasysToHarvestEnd = new Date(seedingDateEnd);
+      // mutate
+      clonedDasysToHarvestInit.setUTCDate(
+        clonedDasysToHarvestInit.getUTCDate() + Number.parseInt(crop.daysToHarvest),
+      );
+      clonedDasysToHarvestEnd.setUTCDate(
+        clonedDasysToHarvestEnd.getUTCDate() + Number.parseInt(crop.daysToHarvest),
+      );
+
+      // harvest range
+      const harvestDateInit = new Date(
+        clonedDasysToHarvestInit.getUTCFullYear(),
+        _harvestMonthInit,
+        1,
+      );
+      const harvestDateEnd = new Date(
+        clonedDasysToHarvestEnd.getUTCFullYear(),
+        _harvestMonthEnd,
+        28,
+      );
+
+      // mutate <- avoid that day's 00:00 as yesterday!
+      seedingDateInit.setHours(1);
+      seedingDateEnd.setHours(1);
+      harvestDateInit.setHours(1);
+      harvestDateEnd.setHours(1);
+
+      // seedbed
       if (crop.hasSeedBed)
         _tasks.push({
           action: 'seedbed',
-          dateInit: seedingInit,
-          dateEnd: seedingEnd,
-          crops: [crop],
+          dateInit: seedingDateInit,
+          dateEnd: seedingDateEnd,
+          crops: [{ id: crop.id, name: crop.name }],
         });
 
+      // thinning
       if (crop.hasThinning)
         _tasks.push({
           action: 'thinning',
-          dateInit: seedingInit,
-          dateEnd: seedingEnd,
-          crops: [crop],
+          dateInit: seedingDateInit,
+          dateEnd: seedingDateEnd,
+          crops: [{ id: crop.id, name: crop.name }],
         });
 
-      if (lateOrSameDateTime(day, seedingInit) && earlyOrSameDateTime(day, seedingEnd))
+      // seeding
+      if (lateOrSameDateTime(day, seedingDateInit) && earlyOrSameDateTime(day, seedingDateEnd))
         _tasks.push({
           action: 'seeding',
-          dateInit: seedingInit,
-          dateEnd: seedingEnd,
-          crops: [crop],
+          dateInit: seedingDateInit,
+          dateEnd: seedingDateEnd,
+          crops: [{ id: crop.id, name: crop.name }],
         });
 
       // harvest
-      if (lateOrSameDateTime(day, harvestInit) && earlyOrSameDateTime(day, harvestEnd))
+      if (lateOrSameDateTime(day, harvestDateInit) && earlyOrSameDateTime(day, harvestDateEnd))
         _tasks.push({
           action: 'harvest',
-          dateInit: harvestInit,
-          dateEnd: harvestEnd,
-          crops: [crop],
+          dateInit: harvestDateInit,
+          dateEnd: harvestDateEnd,
+          crops: [{ id: crop.id, name: crop.name }],
         });
 
-      // wateringDays
+      // irrigation
       if (crop.wateringDays.length > 0)
         _tasks.push({
           action: 'irrigation',
-          dateInit: seedingInit,
-          dateEnd: harvestEnd,
-          crops: [crop],
+          dateInit: seedingDateInit,
+          dateEnd: harvestDateEnd,
+          crops: [{ id: crop.id, name: crop.name, wateringDays: crop.wateringDays }],
         });
     });
 
@@ -303,7 +344,7 @@ export class Agenda {
         else if (task.action === 'harvest') harvests.crops.add(...taskedCrops);
         else if (task.action === 'irrigation') {
           const wateringDays: number[] = task.crops
-            .map((crop) => crop.wateringDays.map((d) => new Date(d).getTime()))
+            .map((crop) => crop.wateringDays!.map((d) => new Date(d).getTime()))
             .flat(1);
 
           // if day matches a watering day, add affected crop to irrigate
@@ -346,10 +387,10 @@ export class Agenda {
   }
 
   protected isCurrentWeek(): boolean {
-    const currentWeekSunday: Date = structuredClone(this.currentWeekMonday()!);
+    const currentWeekSunday = new Date(this.currentWeekMonday());
     const dayOfMonthAsTime: number = currentWeekSunday.getDate() + 6;
     currentWeekSunday.setUTCDate(dayOfMonthAsTime); // mutate clone to update only its month day
-    return this.today >= this.currentWeekMonday()! && this.today <= currentWeekSunday;
+    return this.today >= this.currentWeekMonday() && this.today <= currentWeekSunday;
   }
 
   protected getIcon(action: GardenAction): GardenIcon {
@@ -364,14 +405,6 @@ export class Agenda {
     setTimeout(() => this._router.navigate(['agendas']), 250);
   }
 
-  protected backToCurrentWeek() {
-    setTimeout(() => {
-      this._setWeekMonday();
-      this._renderWeekGrid();
-    }, 250);
-  }
-
-  // AUX
   private _capitalize(text: string): string {
     return text[0].toUpperCase() + text.slice(1, text.length).toLowerCase();
   }
