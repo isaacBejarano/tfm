@@ -1,7 +1,7 @@
 namespace Api.Repositories;
 
 
-public class UserRepositoryService(
+public sealed class UserRepositoryService(
   SessionContext _ctx // DI
 ) : IUserRepositoryService {
 

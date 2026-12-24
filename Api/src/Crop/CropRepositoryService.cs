@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Api.Repositories;
 
 
-public class CropRepositoryService(
+public sealed class CropRepositoryService(
   SessionContext _ctx // DI
 ) : ICropRepositoryService {
   // GET "crops/"

@@ -1,7 +1,7 @@
 namespace Api.Repositories;
 
 
-public class MunicipalityRepositoryService(
+public sealed class MunicipalityRepositoryService(
   SessionContext _ctx // DI
 ) : IMunicipalityRepositoryService {
   // GET "municipalities/"

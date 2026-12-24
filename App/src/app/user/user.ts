@@ -143,7 +143,7 @@ export class User {
 
 /* CRUD PERMISSIONS
  *
- * Role 'User'  can -RUD itself -✅✅✅
+ * Role 'User'  can CRUD itself ✅✅✅✅
  * Role 'Admin' can -RUD role 'User' -✅✅✅
  * Role 'Admin' can -RU- itself -✅✅-
  * Role 'Super' can -RUD role 'User' -✅✅✅

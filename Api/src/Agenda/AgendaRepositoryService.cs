@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Api.Repositories;
 
 
-public class AgendaRepositoryService(
+public sealed class AgendaRepositoryService(
   SessionContext _ctx // DI
 ) : IAgendaRepositoryService {
 
