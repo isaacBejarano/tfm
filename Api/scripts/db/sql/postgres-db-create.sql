@@ -11,20 +11,8 @@ CREATE USER isk;
 
 DROP DATABASE IF EXISTS db_tfm;
 
-CREATE DATABASE db_tfm
-    WITH
-    OWNER = isk
-    ENCODING = 'UTF8'
-    LC_COLLATE = 'en_US.utf8'
-    LC_CTYPE = 'en_US.utf8'
-    LOCALE_PROVIDER = 'libc'
-    TABLESPACE = pg_default
-    CONNECTION LIMIT = -1
-    IS_TEMPLATE = False;
+CREATE DATABASE db_tfm WITH OWNER = isk ENCODING = 'UTF8' LC_COLLATE = 'en_US.utf8' LC_CTYPE = 'en_US.utf8' LOCALE_PROVIDER = 'libc' TABLESPACE = pg_default CONNECTION LIMIT = -1 IS_TEMPLATE = False;
 
-ALTER DATABASE db_tfm
-    SET lc_numeric TO 'en_US.utf8'; -- e.g. 1,000.00
-ALTER DATABASE db_tfm
-    SET lc_time TO 'en_US.utf8'; -- e.g. 2026/10/21
-ALTER DATABASE db_tfm
-    SET lc_monetary TO 'en_US.utf8'; -- e.g. 1,000.00 €
+ALTER DATABASE db_tfm SET lc_numeric TO 'en_US.utf8'; -- e.g. 1,000.00
+ALTER DATABASE db_tfm SET lc_time TO 'en_US.utf8'; -- e.g. 2026/10/21
+ALTER DATABASE db_tfm SET lc_monetary TO 'en_US.utf8'; -- e.g. 1,000.00 €
