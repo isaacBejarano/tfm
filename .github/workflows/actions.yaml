@@ -177,4 +177,4 @@ jobs:
       - run: npm run build --if-present
       - run: npm run test
 
-# NOTE: Paste RSA content to GitHub secret 'VPS_SSH_KEY'
+# NOTE: Paste RSA content to GitHub secret 'VPS_SSH_KEY' (fix 1)
