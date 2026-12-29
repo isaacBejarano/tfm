@@ -215,12 +215,12 @@ That same password must be use later when using a Postgres CLI like `pgAdmin` to
 First, *dry-run* the Docker `compose.dev.yaml` from the `Api/` foder:
 
 ```bash
-docker compose --file compose.dev.yaml up --detach --dry-run
+sudo docker compose --file compose.dev.yaml up --detach --dry-run
 ```
 If no errors occurred during the simulation, then execute...
 
 ```bash
-docker compose --file compose.dev.yaml up --detach
+sudo docker compose --file compose.dev.yaml up --detach
 ```
 
 Once the virtualized server is running, access to any created DB is granted. The default DB is 'postgres'. Further DB must be created by the **Backend**, by using the **PSQL Terminal** or by using a **Client** like `pgAdmin`.
@@ -228,7 +228,7 @@ Once the virtualized server is running, access to any created DB is granted. The
 Connect to default `postgres` Maintenance DB running inside the composed container `kubello-db psql`.
 
 ```bash
-docker exec -it kubello-db psql --username postgres 
+sudo docker exec -it kubello-db psql --username postgres 
 ```
 List DB on the **PSQL Terminal** with `\l`.
 Then exit the PSQL Terminal with `\q`.
@@ -237,14 +237,14 @@ In this project, a custom DB for the projec's API was created with the **SQL scr
 To connect to it (DB `db_tfm`) with the master user `postgres`, one can log in to that DB using a Postgres Client like `PgAdmin` (version 4) or you can us the `PSQL` **CLI** via Terminal.
 
 ```bash
-docker exec -it kubello-db psql --username postgres --dbname db_tfm
+sudo docker exec -it kubello-db psql --username postgres --dbname db_tfm
 ```
 ...and keep using **PSQL comands** like the previous `\l` or `\q`.
 
 To stop the cointanier and remove volumes, pass in the `-v` **flag**. 
 
 ```bash
-docker compose --file compose.dev.yaml down -v
+sudo docker compose --file compose.dev.yaml down -v
 ```
 
 To remove local volume "db-postgres/" persitence, execute command at `Api/` root level. This might be needed when the `POSTGRES_PASSWORD` has changed in the `.env` file. If a volume exists locally, the old password might still exist. Delete local volume folder before mouting the new one with the new password. 
