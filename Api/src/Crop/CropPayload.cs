@@ -7,8 +7,5 @@ namespace Api.Payloads;
 
 public record CropPayload(
   [Required(ErrorMessage = "El campo 'Clima' es obligatorio.")]
-  string Clima, // Enum Season
-
-  [Required(ErrorMessage = "El campo 'Season' es obligatorio.")]
-  string Season // Enum Season
+  string Clima // Enum Season
 );

@@ -8,10 +8,12 @@ namespace Api.Controllers;
 [Route("api/v1/crops")]
 [ApiController]
 public class CropController(
-  ICropRepositoryService _cropRepoSrv  // DI
+  // DI
+  ICropRepositoryService _cropRepoSrv,
+  IAgendaService _agendaSrv
   ) : ControllerBase {
 
-  // GET api/crops
+  // POST api/crops
   [HttpPost]
   [Authorize(Roles = $"{nameof(UserRole.User)}")]
   public ActionResult<ResponseDto<CropDataSrc>> CropList([FromBody] CropPayload payload) {
@@ -19,14 +21,17 @@ public class CropController(
     // Authorized 'User' as 'ClaimsPrincipal' inspects its JWT CLAIMS
     ////
 
-    // CACHE Priority
-    ////
+    int currentMonthIdx = DateTime.Now.Month;
 
     // DB Repo - clone models
     Crop[] crops = [
       .. _cropRepoSrv.ReadAll()
-        .Where(c => c.Clima == payload.Clima && c.SeedingSeason == payload.Season)
+        .Where(c => c.Clima == payload.Clima
+          && currentMonthIdx >= _agendaSrv.GetMonthIdx(c.SeedingInit)
+          && currentMonthIdx <= _agendaSrv.GetMonthIdx(c.SeedingEnd)
+        )
     ];
+
 
     // RES
     ////

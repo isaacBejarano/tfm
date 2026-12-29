@@ -4,7 +4,7 @@ Daucus Carota,"1,05",BSh,150,2,fall,oct,nov,FALSE,TRUE,winter,jan,feb,north
 Daucus Carota,"1,05",BSk,150,2,summer,jul,sep,FALSE,TRUE,fall,oct,dec,north
 Daucus Carota,"1,05",BSk,150,2,fall,oct,nov,FALSE,TRUE,winter,jan,feb,north
 Daucus Carota,"1,05",Csa,150,2,summer,jul,sep,FALSE,TRUE,fall,oct,dec,north
-Daucus Carota,"1,05",Csa,150,2,fall,oct,nov,FALSE,TRUE,winter,jan,feb,north
+Daucus Carota,"1,05",Csa,150,2,fall,oct,dec,FALSE,TRUE,winter,jan,feb,north
 Daucus Carota,"1,05",Csb,150,2,summer,jul,sep,FALSE,TRUE,fall,oct,dec,north
 Daucus Carota,"1,05",Csb,150,2,fall,oct,nov,FALSE,TRUE,winter,jan,feb,north
 Beta Vulgaris,"1,05",BSh,90,2,spring,apr,may,FALSE,TRUE,summer,jun,jul,north
@@ -26,7 +26,7 @@ Solanum lycopersicum,"1,15",Csa,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,n
 Solanum lycopersicum,"1,15",Csb,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,north
 Solanum lycopersicum,"1,15",Cfa,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,north
 Solanum lycopersicum,"1,15",Cfb,150,6,winter,feb,may,TRUE,FALSE,summer,jun,sep,north
-Brassica Rapa,"0,95",Csa,90,5,fall,oct,nov,FALSE,TRUE,winter,dec,jan,north
+Brassica Rapa,"0,95",Csa,90,5,fall,nov,dec,FALSE,TRUE,winter,jan,feb,north
 Brassica Rapa,"0,95",Csb,90,6,summer,aug,sep,FALSE,TRUE,fall,oct,nov,north
-Brassica Rapa,"0,95",Cfa,90,4,fall,oct,nov,FALSE,TRUE,winter,dec,jan,north
+Brassica Rapa,"0,95",Cfa,90,4,fall,nov,dec,FALSE,TRUE,winter,jan,feb,north
 Brassica Rapa,"0,95",Cfb,90,8,summer,aug,sep,FALSE,TRUE,fall,oct,nov,north

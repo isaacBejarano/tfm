@@ -31,6 +31,7 @@ public class AgendaController(
       return StatusCode(StatusCodes.Status409Conflict, modelErr);
     }
 
+    // FIXME:
     var cropIds = payload.CropIds.Split(",").Distinct().Select(id => new Guid(id)).ToList();
     List<Crop> crops = [.. _cropRepoSrv.ReadAll().Where(crop => cropIds.Contains(crop.Id))];
 

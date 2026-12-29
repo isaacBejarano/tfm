@@ -140,14 +140,8 @@ export class AgendaForm implements OnInit {
       return;
     }
 
-    const season: string = Season[this.getSeason()].toLowerCase();
-    const payload = {
-      clima: municipalitiy.clima,
-      season: municipalitiy.seasons.includes(season) ? season : '',
-    };
-
     this._agendaSrv
-      .cropList(payload)
+      .cropList(municipalitiy.clima)
       .pipe(
         tap((crops) => {
           if (crops.count === 0) {

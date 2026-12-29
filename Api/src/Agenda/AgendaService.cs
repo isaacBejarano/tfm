@@ -17,7 +17,7 @@ public sealed class AgendaService(IHttpClientFactory _httpClientFactory) : IAgen
     { "may", 5 },
     { "jun", 6 },
     { "jul", 7 },
-    { "ago", 8 },
+    { "aug", 8 },
     { "sep", 9 },
     { "oct", 10 },
     { "nov", 11 },
@@ -105,6 +105,7 @@ public sealed class AgendaService(IHttpClientFactory _httpClientFactory) : IAgen
   }
 
   //  AUX
+
   public async Task<AgendaWateringDto?> GetCurrent7DayIrrigation(Country country, double? lat, double? lon) {
     string url = "";
     // timezone 'Europe Berlin'
@@ -118,7 +119,7 @@ public sealed class AgendaService(IHttpClientFactory _httpClientFactory) : IAgen
       return await clientOpenMeteo.GetFromJsonAsync<AgendaWateringDto>(url, new JsonSerializerOptions(JsonSerializerDefaults.Web));
     }
     catch (Exception) {
-      throw;
+      throw new TimeoutException("Error en llamada a API de terceros.");
     }
   }
 
@@ -128,5 +129,14 @@ public sealed class AgendaService(IHttpClientFactory _httpClientFactory) : IAgen
     if (double.TryParse(num, NumberStyles.Float, _CurrentCulture, out double doubleES)) return doubleES;
     if (double.TryParse(num, NumberStyles.Float, CultureInfo.InvariantCulture, out double doubleEN)) return doubleEN;
     return null;
+  }
+
+  // UTILS
+
+  public int GetMonthIdx(string month) {
+    if (string.IsNullOrWhiteSpace(month)) throw new ArgumentException("ERROR: el mes no puede ser nulo.");
+    string[] months = [.. _Months.Keys];
+    if (!months.Contains(month)) throw new ArgumentException("ERROR en el índice del mes.");
+    return _Months[month];
   }
 }
