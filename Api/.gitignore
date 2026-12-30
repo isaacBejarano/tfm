@@ -498,5 +498,8 @@ data-maria/*
 data-postgres/*
 data-postgres-dumps/*
 
+# Docker Compose volume backups (dumps)
+/**/dumps/*
+
 # VPS Cronjobs
 **/jobs/*.sh

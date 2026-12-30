@@ -256,3 +256,97 @@ This command will remove all peristed data from your local volume!
 ```bash
 sudo rm -r data-postgres
 ```
+<br>
+
+
+# 💾 Local DB backup from remote VPS
+
+## 👉 Make a local **DUMP** from the remote DB
+
+To do it, just use the SSH connection commands used normally to connect securely to the VPS, with the remote `user`, `ip`, `VPS ssh port` and `RSA Private Key` **.pem** file. Then use the **Docker** commands with `sudo` for permissions, as a string.
+
+1. Be sure to navigate to the local folder where the `RSA Private Key` **.pem** file is. 
+
+2. Be sure to create a local folder to allocate the DB dumps. In this project the folder for these is `/tfm/Api/scripts/db/dumps`. That folder `/dumps` has been added to the `.gitignore` file.
+
+3. Test that conection to remote container works and that virtualized DB container name shows on terminal.
+    ```bash
+    ssh <user>@<ip> -i <RSA Private Key> -p <port> \
+      "sudo docker ps --format '{{.Names}}'"
+    ```
+4. Make the dump, and save it to the backups folder specified in the project. Use global path (i.e. `/home/<user>/<projects-folder>/tfm/Api/scripts/db/dumps`).
+    ```bash
+    ssh <user>@<ip> -i <RSA Private Key> -p <port> \
+      "sudo docker exec -i <container-name> pg_dump --username postgres --dbname <db-name> -F tar" \
+      > "<local-path-to-dumps-folder>/backup_db_tfm_$(date +%Y%m%d_%H%M).tar"
+    ```
+
+5. Check the dump wasn't corrupted. Use global path (i.e. `/home/<user>/<projects-folder>/tfm/Api/scripts/db/dumps`).
+   The first 10 `.dat` files will show. If the first `toc.dat` shows, the dump souldn't be corrupted.
+    ```bash
+    tar -tf <local-path-to-dumps-folder>/<dump-name>*.tar | head -n 10
+    ```
+
+    Additionally, one can use this command to print a message after the tar check succeeds.
+    ```bash
+    tar -tf <local-path-to-dumps-folder>/<dump-name>.tar > /dev/null && echo "OK" || echo "ERROR"
+    ```
+
+## 👉 **RESTORE** the remote DB with the local dump
+
+  1. Be sure to close any connection to the Postgres Server from the VPS before applying the restore. Otherwise, it wil fail! 
+  
+  2. In the **VPS**, stop the API `systemctl` service runing the API.
+      ```bash
+      sudo systemctl stop <api-service>
+      ```
+  
+  3. In the **VPS**, check the API service stopped. 
+      ```bash
+      sudo systemctl status <api-service>
+      ```
+  
+  4. In the **VPS**, you can also use the following command to check the API's port does not show. 
+      ```bash
+      sudo ss -tlp
+      ```
+  
+  5. Now, in the **local machine**, be sure to navigate to the local folder where the `RSA Private Key` **.pem** file is. 
+  
+  6. Now, in the **local machine**, from the folder where the `RSA Private Key` **.pem** file is, execute:
+      ```bash
+      ssh <user>@<ip> -i <RSA Private Key> -p <port> \
+      "sudo docker exec -i <container-name> pg_restore --username postgres --dbname postgres -c -C" \
+       < "<local-path-to-dumps-folder>/<dump-name>.tar"
+      ```
+  
+  7. Now, in the **VPS**, enter the DB from within the container...
+      ```bash
+      sudo docker exec -it <cotainer-name> psql --username postgres --dbname <db-name>
+      ```
+  
+  8. And use **PSQL** commands to check the records from the targeted backup (dump) were restored correctly:
+      - `\l` 
+      - `\c` 
+      - `\d` 
+      - `\d tfm_users` 
+      - 
+        ```SQL
+        SELECT * FROM tfm_users;
+        ```
+      - And quit **PSQL** with `\q`.
+
+  9. Still in the **VPS**, start the API `systemctl` service to run the API again.
+      ```bash
+      sudo systemctl start <api-service>
+      ```
+  
+  10. And check the API service is running. 
+      ```bash
+      sudo systemctl status <api-service>
+      ```
+  
+  11. You can also use the following command to check the API's port does not show. 
+      ```bash
+      sudo ss -tlp
+      ```
